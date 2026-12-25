@@ -20,10 +20,12 @@ from nspclient import Core  # noqa: E402
 import cases as CASES  # noqa: E402
 
 BENCH = {"P2a": "P2a ", "P2b": "P2b ", "P2c": "P2c ", "P3": "P3  ", "P4": "P4  ", "P7a": "P7a ", "P7b": "P7b ",
-         "P8": "P8  ", "P9": "P9  "}
+         "P8": "P8  ", "P9": "P9  ", "P10": "P10 "}
 GCM = ["fillRect", "drawRect", "drawLine", "drawArc", "fillArc", "fillPolygon", "drawPolyLine", "drawString",
        "getStringWidth", "getStringHeight", "setColorRGB", "setFont", "setPen", "clipRect", "drawImage"]
 OUT = os.path.join(ROOT, "mixes_v03")
+AT_N = None   # --at-n RESULTS.json: count each case at the n of that handheld run (P10: a run on a large heap covers
+              # part of one collector cycle, so the counts per iteration depend on n)
 
 
 def flat(c, prefix=""):
@@ -79,6 +81,8 @@ def bench(probe):
     for i, cid in enumerate(ids, 1):
         cs = spec[cid]
         n1, n2 = cs["cn"]
+        if AT_N and ("b." + cid) in AT_N:      # v0.5: count at the handheld's own n (one timed run, as it ran)
+            n1, n2 = 1, max(2, int(float(AT_N["b." + cid].split(",")[0])))
         c.must("exec MIXF = CASES[%d].mk()" % i)
         c.must("exec MIXF(%d, GCN)" % n1)                       # warm-up
         a = counts(c, "MIXF(%d, GCN)" % n1)
@@ -112,6 +116,9 @@ def p5():
 def main():
     global OUT
     a = sys.argv[1:]
+    global AT_N
+    if "--at-n" in a:
+        i = a.index("--at-n"); AT_N = json.load(open(a[i + 1]))["kv"]; a = a[:i] + a[i + 2:]
     if "--dir" in a:
         i = a.index("--dir"); OUT = os.path.join(ROOT, a[i + 1]); a = a[:i] + a[i + 2:]
     only = a or list(BENCH) + ["P5"]

@@ -1,0 +1,1450 @@
+{
+ "cases": {
+  "cat_h0_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 0 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 634.3411294922989,
+    "alloc|calls": 10.001711351968055,
+    "kx|ADD|whole": 5.0,
+    "misc|DMISS": 0.0011409013120365088,
+    "misc|GC_FREE": 7.050770108385625,
+    "misc|GC_UNIT": 502.9138619509412,
+    "misc|NEWSTR": 9.998859098687964,
+    "misc|NEWSTR_BYTE": 178.75185396463206,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.37706788362806,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h0_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 0 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 690.4187107815173,
+    "alloc|calls": 10.000570450656019,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.998859098687964,
+    "misc|NEWSTR_BYTE": 178.75185396463206,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.37706788362806,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h2_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 2 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 428.778384279476,
+    "alloc|calls": 9.998908296943231,
+    "kx|ADD|whole": 5.0,
+    "misc|DMISS": 0.001091703056768559,
+    "misc|GC_FREE": 1.4448689956331877,
+    "misc|GC_UNIT": 978.0829694323144,
+    "misc|NEWSTR": 9.998908296943231,
+    "misc|NEWSTR_BYTE": 178.8056768558952,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.40393013100436,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h2_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 2 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 428.7233314318311,
+    "alloc|calls": 9.998859098687964,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.998859098687964,
+    "misc|NEWSTR_BYTE": 178.75185396463206,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.37706788362806,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h4_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 4 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 428.5933375235701,
+    "alloc|calls": 9.998742928975487,
+    "kx|ADD|whole": 5.0,
+    "misc|GC_UNIT": 1062.637335009428,
+    "misc|NEWSTR": 9.998742928975487,
+    "misc|NEWSTR_BYTE": 178.6247642991829,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.31363922061595,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h4_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 4 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 428.9697270471464,
+    "alloc|calls": 9.999007444168734,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.999007444168734,
+    "misc|NEWSTR_BYTE": 178.99454094292804,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.49826302729528,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h6_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 6 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 428.66706372840974,
+    "alloc|calls": 9.998808814770697,
+    "kx|ADD|whole": 5.0,
+    "misc|GC_UNIT": 1051.9690291840382,
+    "misc|NEWSTR": 9.998808814770697,
+    "misc|NEWSTR_BYTE": 178.69684335914235,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.34961286480046,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "cat_h6_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 6 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 428.7233314318311,
+    "alloc|calls": 9.998859098687964,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.998859098687964,
+    "misc|NEWSTR_BYTE": 178.75185396463206,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 159.37706788362806,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 15.0
+   },
+   "px": false
+  },
+  "clo_h0_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 0 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|GC_FREE": 4.834889690836713,
+    "misc|GC_UNIT": 224.38275233453626,
+    "misc|STACKSLOT": 0.0030879124967446705,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h0_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 0 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|CMISS": -7.629802006637928e-05,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h2_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 2 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|GC_FREE": 1.0190755208333333,
+    "misc|GC_UNIT": 158.64427083333334,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h2_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 2 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|CMISS": -4.3404661660662356e-05,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h4_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 4 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|GC_FREE": 1.9588022645112884,
+    "misc|GC_UNIT": 308.9966577996044,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h4_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 4 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|CMISS": -8.680932332132471e-05,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h6_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 6 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|CMISS": -8.138020833333333e-05,
+    "misc|GC_FREE": 3.3986002604166665,
+    "misc|GC_UNIT": 498.8899739583333,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "clo_h6_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 6 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 240.0,
+    "alloc|calls": 5.0,
+    "misc|CMISS": -8.680932332132471e-05,
+    "misc|UPVAL": 5.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 5.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "draw_h0_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 0 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 181.19570405727924,
+    "alloc|calls": 5.854415274463007,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.00477326968973747,
+    "misc|GC_UNIT": 457.527446300716,
+    "misc|NEWSTR": 5.854415274463007,
+    "misc|NEWSTR_BYTE": 34.83532219570406,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h0_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 0 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 181.19570405727924,
+    "alloc|calls": 5.854415274463007,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|NEWSTR": 5.854415274463007,
+    "misc|NEWSTR_BYTE": 34.83532219570406,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h2_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 2 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 181.46621621621622,
+    "alloc|calls": 5.862612612612613,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.0045045045045045045,
+    "misc|GC_UNIT": 732.018018018018,
+    "misc|NEWSTR": 5.862612612612613,
+    "misc|NEWSTR_BYTE": 34.9009009009009,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h2_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 2 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 181.19570405727924,
+    "alloc|calls": 5.854415274463007,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|NEWSTR": 5.854415274463007,
+    "misc|NEWSTR_BYTE": 34.83532219570406,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h4_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 4 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 181.19570405727924,
+    "alloc|calls": 5.854415274463007,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.00477326968973747,
+    "misc|GC_UNIT": 1068.4677804295943,
+    "misc|NEWSTR": 5.854415274463007,
+    "misc|NEWSTR_BYTE": 34.83532219570406,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h4_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 4 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 181.6048034934498,
+    "alloc|calls": 5.866812227074236,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|NEWSTR": 5.866812227074236,
+    "misc|NEWSTR_BYTE": 34.93449781659389,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h6_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 6 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 180.7984496124031,
+    "alloc|calls": 5.8423772609819125,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.00516795865633075,
+    "misc|GC_UNIT": 1119.0490956072351,
+    "misc|NEWSTR": 5.8423772609819125,
+    "misc|NEWSTR_BYTE": 34.7390180878553,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "draw_h6_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 6 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 181.19570405727924,
+    "alloc|calls": 5.854415274463007,
+    "kx|ADD|whole": 6.0,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|NEWSTR": 5.854415274463007,
+    "misc|NEWSTR_BYTE": 34.83532219570406,
+    "misc|NUM2STR": 3.0,
+    "nx|ADD": 6.0,
+    "nx|CONCAT_BYTE": 24.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 6.0,
+    "op|CALL": 3.0,
+    "op|CONCAT": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "empty_10_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "fmt_h0_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 0 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|DMISS": 0.00027285129604365623,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h0_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 0 MB, the collector stopped",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h2_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 2 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|DMISS": 0.00026860059092130003,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h2_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 2 MB, the collector stopped",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h4_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 4 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h4_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 4 MB, the collector stopped",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h6_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 6 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "fmt_h6_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 6 MB, the collector stopped",
+   "nsp": {
+    "cf|string.format": [
+     2.0,
+     18.0
+    ],
+    "cf|string.format:%g": [
+     2.0,
+     0.0
+    ],
+    "cf|string.format:%s": [
+     2.0,
+     14.0
+    ],
+    "kx|ADD|whole": 2.0,
+    "misc|CALLSLOT": 30.0,
+    "misc|VARARG": 2.0,
+    "misc|VARARG_ARG": 6.0,
+    "nx|ADD": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 2.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 2.0,
+    "op|MOVE": 8.0
+   },
+   "px": false
+  },
+  "get_h0": {
+   "R": 20,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 0 MB",
+   "nsp": {
+    "key|get|str": 20.0,
+    "misc|DMISS": 1.705117056285914e-05,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 20.0
+   },
+   "px": false
+  },
+  "get_h2": {
+   "R": 20,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 2 MB",
+   "nsp": {
+    "key|get|str": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 20.0
+   },
+   "px": false
+  },
+  "get_h4": {
+   "R": 20,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 4 MB",
+   "nsp": {
+    "key|get|str": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 20.0
+   },
+   "px": false
+  },
+  "get_h6": {
+   "R": 20,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 6 MB",
+   "nsp": {
+    "key|get|str": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 20.0
+   },
+   "px": false
+  },
+  "heap_h0": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 0 MB (0 records); its mk grows the heap",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "heap_h2": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 2 MB (4592 records); its mk grows the heap",
+   "nsp": {
+    "misc|CMISS": -1.4209248231303827e-06,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "heap_h4": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 4 MB (9184 records); its mk grows the heap",
+   "nsp": {
+    "misc|CMISS": -1.4532201177980227e-06,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "heap_h6": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 6 MB (13776 records); its mk grows the heap",
+   "nsp": {
+    "misc|CMISS": -1.4209248231303827e-06,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "set_h0": {
+   "R": 20,
+   "body": "o.x = c",
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 0 MB",
+   "nsp": {
+    "key|set|str": 20.0,
+    "misc|DMISS": 9.920880974230511e-05,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 20.0
+   },
+   "px": false
+  },
+  "set_h2": {
+   "R": 20,
+   "body": "o.x = c",
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 2 MB",
+   "nsp": {
+    "key|set|str": 20.0,
+    "misc|DMISS": 9.300162752848175e-05,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 20.0
+   },
+   "px": false
+  },
+  "set_h4": {
+   "R": 20,
+   "body": "o.x = c",
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 4 MB",
+   "nsp": {
+    "key|set|str": 20.0,
+    "misc|DMISS": 8.525149190110827e-05,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 20.0
+   },
+   "px": false
+  },
+  "set_h6": {
+   "R": 20,
+   "body": "o.x = c",
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 6 MB",
+   "nsp": {
+    "key|set|str": 20.0,
+    "misc|DMISS": 9.094009321359554e-05,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 20.0
+   },
+   "px": false
+  },
+  "str_h0_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 0 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 498.6039987100935,
+    "alloc|calls": 10.000967429861335,
+    "kx|ADD|whole": 5.0,
+    "misc|GC_FREE": 5.797162205740084,
+    "misc|GC_UNIT": 337.1325378910029,
+    "misc|NEWSTR": 9.99935504675911,
+    "misc|NEWSTR_BYTE": 47.84875846501129,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 26.425024185746533,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h0_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 0 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 445.7694292163818,
+    "alloc|calls": 10.000322476620445,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.99935504675911,
+    "misc|NEWSTR_BYTE": 47.84875846501129,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 26.425024185746533,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h2_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 2 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 493.67418263810595,
+    "alloc|calls": 9.999624201428034,
+    "kx|ADD|whole": 5.0,
+    "misc|GC_FREE": 7.704246523863209,
+    "misc|GC_UNIT": 868.0375798571965,
+    "misc|NEWSTR": 9.99924840285607,
+    "misc|NEWSTR_BYTE": 46.6662908680947,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 25.83389703119128,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h2_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 2 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 466.9032570138665,
+    "alloc|calls": 9.999677523379555,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.99935504675911,
+    "misc|NEWSTR_BYTE": 47.84875846501129,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 26.425024185746533,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h4_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 4 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 487.63441251364134,
+    "alloc|calls": 9.999636231356858,
+    "kx|ADD|whole": 5.0,
+    "misc|DMISS": 0.0007275372862859222,
+    "misc|GC_UNIT": 909.8493997817388,
+    "misc|NEWSTR": 9.999272462713714,
+    "misc|NEWSTR_BYTE": 46.9330665696617,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 25.967260822117133,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h4_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 4 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 297.27995831886074,
+    "alloc|calls": 9.999305314345259,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.999305314345259,
+    "misc|NEWSTR_BYTE": 47.297325460229246,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 26.149357415769366,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h6_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 6 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 295.0776785714286,
+    "alloc|calls": 9.999107142857143,
+    "kx|ADD|whole": 5.0,
+    "misc|GC_UNIT": 734.0964285714285,
+    "misc|NEWSTR": 9.999107142857143,
+    "misc|NEWSTR_BYTE": 45.1,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 25.050892857142856,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "str_h6_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 6 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 297.6477009593119,
+    "alloc|calls": 9.999338405557394,
+    "kx|ADD|whole": 5.0,
+    "misc|NEWSTR": 9.999338405557394,
+    "misc|NEWSTR_BYTE": 47.66424082037711,
+    "misc|NUM2STR": 5.0,
+    "nx|ADD": 5.0,
+    "nx|CONCAT_BYTE": 26.33278200463116,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 5.0,
+    "op|CONCAT": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "tab_h0_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 0 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00011574074074074075,
+    "misc|DMISS": 14.993981481481482,
+    "misc|GC_FREE": 4.608564814814815,
+    "misc|GC_UNIT": 578.5601851851852,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h0_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 0 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00011445576284765938,
+    "misc|DMISS": 14.996680782877418,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h2_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 2 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00018604651162790697,
+    "misc|DMISS": 14.994232558139535,
+    "misc|GC_FREE": 0.9715348837209302,
+    "misc|GC_UNIT": 500.23293023255815,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h2_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 2 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00011445576284765938,
+    "misc|DMISS": 14.996680782877418,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h4_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 4 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00017358097552508245,
+    "misc|DMISS": 14.995139732685297,
+    "misc|GC_FREE": 1.6625585835792398,
+    "misc|GC_UNIT": 745.155354973095,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h4_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 4 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00011445576284765938,
+    "misc|DMISS": 14.99656632711457,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h6_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 6 MB, the collector at its default, a cycle from the start",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00018583906337112061,
+    "misc|DMISS": 14.994610667162238,
+    "misc|GC_FREE": 2.5883664746329678,
+    "misc|GC_UNIT": 1078.944434120052,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "tab_h6_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 6 MB, the collector stopped",
+   "nsp": {
+    "alloc|bytes": 720.0,
+    "alloc|calls": 10.0,
+    "key|set|str": 10.0,
+    "misc|CMISS": 0.00011445576284765938,
+    "misc|DMISS": 14.996451871351722,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P10",
+ "tag": "P10 "
+}

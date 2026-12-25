@@ -36,7 +36,7 @@
 const TValue *luaV_tonumber (const TValue *obj, TValue *n) {
   lua_Number num;
   if (ttisnumber(obj)) return obj;
-  if (ttisstring(obj) && luaO_str2d(svalue(obj), &num)) {
+  if (ttisstring(obj) && nsp_str2d_ti(svalue(obj), &num)) {  /* nspemu v0.6: the handheld rules */
     nsp_misc(NSPM_STR2NUM, 1);  /* nspemu */
     setnvalue(n, num);
     return n;

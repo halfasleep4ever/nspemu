@@ -22,6 +22,7 @@
 #include "lstring.h"
 #include "ltable.h"
 #include "lzio.h"
+#include "lnspemu.h"
 
 
 
@@ -204,6 +205,10 @@ static void read_numeral (LexState *ls, SemInfo *seminfo) {
   buffreplace(ls, '.', ls->decpoint);  /* follow locale for decimal point */
   if (!luaO_str2d(luaZ_buffer(ls->buff), &seminfo->r))  /* format error? */
     trydecpoint(ls, seminfo); /* try to update decimal point separator */
+  /* nspemu v0.6 (PN4): a literal the stock lexer accepts gets the handheld value (1e307 = the largest double);
+     one the handheld rule rejects (a hex float) is malformed. Malformed literals ("1e") stay errors: not measured. */
+  if (!nsp_str2d_ti(luaZ_buffer(ls->buff), &seminfo->r))
+    luaX_lexerror(ls, "malformed number", TK_NUMBER);
 }
 
 

@@ -1,0 +1,1759 @@
+{
+ "cases": {
+  "cat_h0_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 596.5015005,
+    "alloc_calls": 10.00333444,
+    "concat_bytes": 161.3034345,
+    "gc_units": 420.7482494,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 0 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h0_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 596.5015005,
+    "alloc_calls": 10.00133378,
+    "concat_bytes": 161.3034345,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 0 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h2_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 432.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 161.3034345,
+    "gc_units": 702.1727242,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 2 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h2_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 607.4278093,
+    "alloc_calls": 10.00033344,
+    "concat_bytes": 161.3034345,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 2 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h4_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 432.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 161.3034345,
+    "gc_units": 979.6438813,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 4 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h4_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 432.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 161.3034345,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 4 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h6_d": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 432.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 161.3034345,
+    "gc_units": 974.3701234,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 6 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "cat_h6_s": {
+   "R": 5,
+   "body": "j = j + 1; c = p .. j .. q",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 432.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 161.3034345,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a 3-piece concat, a new 30-character string, heap 6 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 15
+   }
+  },
+  "clo_h0_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5,
+    "gc_units": 245.1377126
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 0 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h0_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 0 MB, the collector stopped",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h2_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5,
+    "gc_units": 543.9493164
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 2 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h2_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 2 MB, the collector stopped",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h4_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5,
+    "gc_units": 579.4384795
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 4 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h4_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 4 MB, the collector stopped",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h6_d": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5,
+    "gc_units": 579.4384795
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 6 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "clo_h6_s": {
+   "R": 5,
+   "body": "c = function() return j end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 240,
+    "alloc_calls": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new closure with 1 upvalue, heap 6 MB, the collector stopped",
+   "ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 5,
+    "FORLOOP": 1,
+    "MOVE": 5
+   }
+  },
+  "draw_h0_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 288.8595318,
+    "alloc_calls": 5.799331104,
+    "concat_bytes": 24,
+    "gc_units": 568.5083612,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 0 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h0_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 288.8595318,
+    "alloc_calls": 5.799331104,
+    "concat_bytes": 24,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 0 MB, the collector stopped",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h2_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 179.2675585,
+    "alloc_calls": 5.795986622,
+    "concat_bytes": 24,
+    "gc_units": 801.4983278,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 2 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h2_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 179.2675585,
+    "alloc_calls": 5.795986622,
+    "concat_bytes": 24,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 2 MB, the collector stopped",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h4_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 179.2675585,
+    "alloc_calls": 5.795986622,
+    "concat_bytes": 24,
+    "gc_units": 1239.866221,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 4 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h4_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 179.2675585,
+    "alloc_calls": 5.795986622,
+    "concat_bytes": 24,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 4 MB, the collector stopped",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h6_d": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 179.2675585,
+    "alloc_calls": 5.795986622,
+    "concat_bytes": 24,
+    "gc_units": 1239.866221,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 6 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "draw_h6_s": {
+   "R": 3,
+   "body": "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 179.2675585,
+    "alloc_calls": 5.795986622,
+    "concat_bytes": 24,
+    "num2str": 3
+   },
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "drawString of a new 8-character string each call, heap 6 MB, the collector stopped",
+   "ops": {
+    "ADD": 6,
+    "ADD#num": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 6,
+    "CALL": 3,
+    "CONCAT": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "empty_10_end": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "fmt_h0_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 110.4118039,
+    "alloc_calls": 2.000666889,
+    "gc_units": 72.63221074
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 0 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h0_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 110.4118039,
+    "alloc_calls": 2.000666889
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 0 MB, the collector stopped",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h2_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 77.63287763,
+    "alloc_calls": 2,
+    "gc_units": 202.4221407
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 2 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h2_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 77.63287763,
+    "alloc_calls": 2
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 2 MB, the collector stopped",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h4_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 77.63287763,
+    "alloc_calls": 2,
+    "gc_units": 246.1273758
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 4 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h4_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 77.63287763,
+    "alloc_calls": 2
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 4 MB, the collector stopped",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h6_d": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 77.63287763,
+    "alloc_calls": 2,
+    "gc_units": 246.1273758
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 6 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "fmt_h6_s": {
+   "R": 2,
+   "body": "j = j + 1; c = format('%s = %.4g', s, j)",
+   "cf": {
+    "string.format": [
+     1,
+     9
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 77.63287763,
+    "alloc_calls": 2
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format of a label and a number, heap 6 MB, the collector stopped",
+   "ops": {
+    "ADD": 2,
+    "ADD#num": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 2,
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "get_h0": {
+   "R": 20,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 0 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 20
+   }
+  },
+  "get_h2": {
+   "R": 20,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 2 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 20
+   }
+  },
+  "get_h4": {
+   "R": 20,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 4 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 20
+   }
+  },
+  "get_h6": {
+   "R": 20,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field read of a small table, heap 6 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 20
+   }
+  },
+  "heap_h0": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 0 MB (0 records); its mk grows the heap",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "heap_h2": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 2 MB (4592 records); its mk grows the heap",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "heap_h4": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 4 MB (9184 records); its mk grows the heap",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "heap_h6": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop at heap level 6 MB (13776 records); its mk grows the heap",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "set_h0": {
+   "R": 20,
+   "body": "o.x = c",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 0 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "SETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 20
+   }
+  },
+  "set_h2": {
+   "R": 20,
+   "body": "o.x = c",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 2 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "SETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 20
+   }
+  },
+  "set_h4": {
+   "R": 20,
+   "body": "o.x = c",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 4 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "SETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 20
+   }
+  },
+  "set_h6": {
+   "R": 20,
+   "body": "o.x = c",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field write of a small table, heap 6 MB",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "SETTABLE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 20
+   }
+  },
+  "str_h0_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 532.5225075,
+    "alloc_calls": 10.003001,
+    "concat_bytes": 26.30343448,
+    "gc_units": 415.6612204,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 0 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h0_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 461.5015005,
+    "alloc_calls": 10.00133378,
+    "concat_bytes": 26.30343448,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 0 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h2_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 559.8382794,
+    "alloc_calls": 10.00066689,
+    "concat_bytes": 26.30343448,
+    "gc_units": 811.4358119,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 2 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h2_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 472.4278093,
+    "alloc_calls": 10.00033344,
+    "concat_bytes": 26.30343448,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 2 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h4_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 472.4278093,
+    "alloc_calls": 10.00033344,
+    "concat_bytes": 26.30343448,
+    "gc_units": 877.0656886,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 4 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h4_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 297.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 26.30343448,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 4 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h6_d": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 297.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 26.30343448,
+    "gc_units": 697.8059353,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 6 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "str_h6_s": {
+   "R": 5,
+   "body": "j = j + 1; c = s .. j",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 297.606869,
+    "alloc_calls": 10,
+    "concat_bytes": 26.30343448,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new short string (key + number), heap 6 MB, the collector stopped",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CONCAT": 5,
+    "FORLOOP": 1,
+    "MOVE": 10
+   }
+  },
+  "tab_h0_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10,
+    "gc_units": 582.0366789
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 0 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h0_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 0 MB, the collector stopped",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h2_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10,
+    "gc_units": 722.2754251
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 2 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h2_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 2 MB, the collector stopped",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h4_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10,
+    "gc_units": 1383.807936
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 4 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h4_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 4 MB, the collector stopped",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h6_d": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10,
+    "gc_units": 1565.441814
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 6 MB, the collector at its default, a cycle from the start",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  },
+  "tab_h6_s": {
+   "R": 5,
+   "body": "c = {x = j, y = 2}",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 720,
+    "alloc_calls": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a new table with 2 fields, heap 6 MB, the collector stopped",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "MOVE": 5,
+    "NEWTABLE": 5,
+    "SETTABLE": 10
+   }
+  }
+ },
+ "probe": "P10",
+ "reps": 5,
+ "static_differs": [
+  "clo_h0_d",
+  "clo_h0_s",
+  "clo_h2_d",
+  "clo_h2_s",
+  "clo_h4_d",
+  "clo_h4_s",
+  "clo_h6_d",
+  "clo_h6_s"
+ ],
+ "tag": "P10 ",
+ "target_ms": 500
+}

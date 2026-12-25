@@ -12,11 +12,11 @@ The VM opcode mix of each case is not written here: gen/mixes.lua counts it on t
 """
 import math
 
-def case(id, body, R=50, outer="", inner="", kind=None, cf=None, dr=None, cn=None, note="", px=None):
+def case(id, body, R=50, outer="", inner="", kind=None, cf=None, dr=None, cn=None, note="", px=None, nmax=None):
     """px: Lua code run once on the device after the case (gc is set): returns the drawString pixels
     (width x height) of one body; the fitter uses it in place of the pixel count in dr."""
     return dict(id=id, body=body, R=R, outer=outer, inner=inner, kind=kind, cf=cf or {}, dr=dr or {},
-                cn=cn or (100, 1100), note=note, px=px)
+                cn=cn or (100, 1100), note=note, px=px, nmax=nmax)
 
 def empty(id):
     return case(id, "", R=0, note="empty loop (FORLOOP only): the baseline")
@@ -602,4 +602,82 @@ P9 = [empty("empty_9"),
         note="setColorRGB with a different color each call"),
       empty("empty_9_end")]
 
-PROBES = {"P2a": P2A, "P2b": P2B, "P2c": P2C, "P3": P3, "P4": P4, "P7a": P7A, "P7b": P7B, "P8": P8, "P9": P9}
+# ---------------------------------------------------------------- v0.5: P10: the same short cases on a large live heap
+# The apps keep 3 to 6 MB of live data (tables of strings and closures); the micro probes keep almost none. P10 runs
+# short app-like cases on a resident heap of about 0, 2, 4 and 6 MB, with the collector at its default (d) and stopped
+# (s). Default (d) = the default settings (pause 200, step multiplier 200) with a cycle started at the top of each run
+# (collectgarbage('restart')): right after timeit's full collect the threshold is 2x the live heap, so a 500 ms run
+# on a 6 MB heap would never reach it and the collector would not run at all; an app that allocates all the time
+# is always somewhere in a cycle. The heap_<H> empty case of each level grows the heap first (HEAP_GROW in its mk, before any timing); the heap
+# keeps growing, so the levels run in order. Every timed run starts after a full collect (lib/common.lua timeit); a
+# full collect resets the GC threshold (Lua 5.1 luaC_fullgc), so a stopped case stops the collector again at the top
+# of each run. A stopped case has a cap on its iterations (nmax), so one run makes at most about P10_GARB_KB of
+# garbage (the handheld ran out of memory near 28 MB in P5). All in on.paint (as P4 and P9), for the drawString case.
+PRELUDE["P10"] = """-- HEAP: the resident heap: records as the apps keep them (two unique strings, a number, a closure with 2 upvalues),
+-- with a garbage string made between records (so the heap has holes, as an app's has after its background load)
+HEAP, HEAPN = {}, 0
+function HEAP_GROW(n)
+  local H, junk = HEAP
+  for k = HEAPN + 1, n do
+    local name = "rec" .. k .. ":" .. string.rep("n", k % 17)
+    local text = "Help line " .. k .. " of the tool page, with its units and notes" .. string.rep(".", k % 23)
+    local v = k * 0.5
+    H[k] = {name = name, text = text, v = v, f = function(x) return x * v + k end}
+    junk = name .. "#"
+  end
+  HEAPN = n
+  collectgarbage("collect")
+  return collectgarbage("count")
+end"""
+# records per heap level; HEAP_REC_KB = the device KB per record (nspemu realistic mode's device count, emu_alloc.c:
+# 5,198 KB for 11,658 records)
+HEAP_REC_KB = 0.446
+P10_GARB_KB = 6144
+# bytes of garbage per iteration of each allocating case (nspemu simulation mode, the collector stopped, 2,000
+# iterations at heap 0; a concat with a number also makes the number's string). They are Mac counts, about 1.2x the
+# device's, so the cap is on the safe side.
+P10_ITER_B = {"str": 420, "cat": 545, "fmt": 95, "tab": 720, "clo": 240, "draw": 235}
+P10_HEAPS = [0, 2, 4, 6]
+P10_PREFIX = "Volt"
+def p10_draw_strs():
+    return ["%s%d" % (P10_PREFIX, j % 9000 + 1000) for j in range(1, 65)]
+def p10_cases(H):
+    hid = "h%d" % H
+    nrec = int(round(H * 1024 / HEAP_REC_KB))
+    grow = 'P.put("heap.%s", string.format("%%.0f,%%d", HEAP_GROW(%d), HEAPN))' % (hid, nrec)
+    out = [case("heap_" + hid, "", R=0, outer=grow,
+                note="empty loop at heap level %d MB (%d records); its mk grows the heap" % (H, nrec))]
+    out.append(case("get_" + hid, "c = o.x", R=20, inner="local o, c = {x = 1, y = 2, z = 3, w = 4}, 0",
+                    note="a field read of a small table, heap %d MB" % H))
+    out.append(case("set_" + hid, "o.x = c", R=20, inner="local o, c = {x = 1, y = 2, z = 3, w = 4}, 5",
+                    note="a field write of a small table, heap %d MB" % H))
+    F9 = "'sansserif', 'r', 9"
+    for g in ("d", "s"):
+        stop = "collectgarbage('stop')\n    " if g == "s" else "collectgarbage('restart')\n    "
+        gn = "the collector stopped" if g == "s" else "the collector at its default, a cycle from the start"
+        def cap(kind):
+            return max(64, int(P10_GARB_KB * 1024 / P10_ITER_B[kind])) if g == "s" else None
+        sfx = "_%s_%s" % (hid, g)
+        out.append(case("str" + sfx, "j = j + 1; c = s .. j", R=5, inner=stop + "local s, j, c = 'k', 0",
+                        nmax=cap("str"), cn=(1, 3000), note="a new short string (key + number), heap %d MB, %s" % (H, gn)))
+        out.append(case("cat" + sfx, "j = j + 1; c = p .. j .. q", R=5,
+                        inner=stop + "local p, q, j, c = 'Resistance R1 =', ' ohm (series)', 0",
+                        nmax=cap("cat"), cn=(1, 3000), note="a 3-piece concat, a new 30-character string, heap %d MB, %s" % (H, gn)))
+        out.append(case("fmt" + sfx, "j = j + 1; c = format('%s = %.4g', s, j)", R=2,
+                        inner=stop + "local format, s, j, c = string.format, 'Current', 0", cf={"string.format": (1, 9)},
+                        nmax=cap("fmt"), cn=(1, 3000), note="string.format of a label and a number, heap %d MB, %s" % (H, gn)))
+        out.append(case("tab" + sfx, "c = {x = j, y = 2}", R=5, inner=stop + "local j, c = 1",
+                        nmax=cap("tab"), cn=(1, 3000), note="a new table with 2 fields, heap %d MB, %s" % (H, gn)))
+        out.append(case("clo" + sfx, "c = function() return j end", R=5, inner=stop + "local j, c = 1",
+                        nmax=cap("clo"), cn=(1, 3000), note="a new closure with 1 upvalue, heap %d MB, %s" % (H, gn)))
+        out.append(d("draw" + sfx, "j = j + 1; gc:drawString(p .. (j % 9000 + 1000), 5, 30, 'top')", "drawString", 3, 1, 0, 8,
+                     inner=stop + "gc:setFont(%s); gc:setColorRGB(0, 0, 0)\n    local p, j = '%s', 0" % (F9, P10_PREFIX),
+                     px=px_avg("S", p10_draw_strs(), F9), nmax=cap("draw"), cn=(1, 300),
+                     note="drawString of a new 8-character string each call, heap %d MB, %s" % (H, gn)))
+    return out
+P10 = []
+for H in P10_HEAPS:
+    P10 += p10_cases(H)
+P10.append(empty("empty_10_end"))
+
+PROBES = {"P2a": P2A, "P2b": P2B, "P2c": P2C, "P3": P3, "P4": P4, "P7a": P7A, "P7b": P7B, "P8": P8, "P9": P9, "P10": P10}

@@ -321,10 +321,12 @@ function P.benchStep(gc)
       local cal = math.min(P.CAL_MS, P.TARGET)
       while true do
         t = timeit(B.f, n, gc)
-        if t >= cal or n >= 1e9 then break end
+        if t >= cal or n >= (c.nmax or 1e9) then break end
         if t < 2 then n = n * 8 else n = math.ceil(n * cal * 1.2 / t) end
+        if c.nmax and n > c.nmax then n = c.nmax end
       end
       B.n = math.max(1, math.ceil(n * P.TARGET / math.max(t, 1) * 1.05))
+      if c.nmax and B.n > c.nmax then B.n = c.nmax end   -- v0.5: a cap on the iterations (P10, GC stopped)
     end)
     if not ok then return skip(c, err) end
     B.rep, B.ms = 0, {}

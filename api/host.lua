@@ -495,8 +495,8 @@ local function ser(v, out, depth)
   elseif t == "string" then out[#out + 1] = fmt("%q", v)
   elseif t == "number" then
     if v ~= v then out[#out + 1] = "0/0"
-    elseif v == math.huge then out[#out + 1] = "math.huge"
-    elseif v == -math.huge then out[#out + 1] = "-math.huge"
+    elseif v == 1 / 0 then out[#out + 1] = "1/0"      -- v0.6: math.huge is the largest double (PN4), %.17g keeps it
+    elseif v == -1 / 0 then out[#out + 1] = "-1/0"
     else out[#out + 1] = fmt("%.17g", v) end
   elseif t == "boolean" then out[#out + 1] = tostring(v)
   else out[#out + 1] = "nil" end

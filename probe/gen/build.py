@@ -35,6 +35,9 @@ BENCH = {
     "P8":  ("2.7", "P8  ", 500, 5, False),
     # v0.4: drawing as the apps draw (different strings, font changes, colored text), inside on.paint like P4
     "P9":  ("2.2", "P9  ", 500, 5, True),
+    # v0.5: the same short cases (field reads and writes, new strings, concat, format, tables, closures, drawString)
+    # on a resident app-like heap of about 0, 2, 4 and 6 MB, the collector at its default and stopped
+    "P10": ("2.2", "P10 ", 500, 5, True),
 }
 HAND = {  # probe -> (apiLevel, tag, file in lib/)
     "P1": ("9.9", "P1  ", "p1_info.lua"),
@@ -49,7 +52,7 @@ def lua_case(c, out_lines):
     """Append the Lua text of case c to out_lines; return the line number of `return function(n, gc)`."""
     def add(s):
         out_lines.extend(s.split("\n"))
-    add('C{id = "%s", R = %d, mk = function()' % (c["id"], c["R"]))
+    add('C{id = "%s", R = %d,%s mk = function()' % (c["id"], c["R"], (" nmax = %d," % c["nmax"]) if c.get("nmax") else ""))
     if c["outer"]:
         add("    " + c["outer"])
     add("  return function(n, gc)")

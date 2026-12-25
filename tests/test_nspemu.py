@@ -10,7 +10,9 @@
                with costs/device_v0.json and with the newest costs/device_fit_*.json
   device       the handheld's measured rules (tests/device/rules.lua): font details, the window in the
                main chunk, the open order, the counter step, the timer error and tick spacing, the lost
-               invalidate, the libraries, the number text, keys while busy, the stall option, memory
+               invalidate, the libraries, the number text, keys while busy, the stall option, memory,
+               how tonumber and text + 0 read 58 measured texts (PN, PN2), and the PN3 / PN4 screens
+               (math.huge, the inf text, the overflow edge, literals) in both modes
   app          only with NSPEMU_APP=/path/to/app.lua: the app opens, runs and repaints without an
                error in both main modes, and twice gives the same screen (NSPEMU_APP_KEYS = keys to
                type, optional)
@@ -177,6 +179,74 @@ def ex(c, code):
     return r.split(" ms ", 1)[1] if ok and " ms " in r else ("ERR " + r)
 
 
+# v0.6: number text (probes PN and PN2, OS 6.40, 12-25; probe/quirk/PN.lua, PN2.lua). Each pair is
+# (text, what the handheld showed for tostring(tonumber(text)) and for tostring(text + 0)); None = nil / ERR.
+MAX = "1.7976931348623e+308"
+NUMTEXT = [(".", "0"), ("-.", "0"), ("+.", "0"), ("..", None), ("1.", "1"), (".5", "0.5"), ("-.5", "-0.5"),
+           ("1e", "1"), ("1e+", "1"), ("1.e5", "100000"), (".e5", "0"), ("e5", "0"), (" 5", "5"), ("5 ", "5"),
+           ("0x10", "16"), ("0x", None), ("1e400", MAX), ("-1e400", "-" + MAX), ("inf", None), ("nan", None),
+           ("+5", "5"), ("5.", "5"), ("1e5.5", None), ("--5", None), ("1,5", None), ("", None), (" ", "0"),
+           ("-", "0"), ("+", "0"), ("0.", "0"), (".1e1", "1"), ("5E-", "5"), ("0x1p4", None), ("1_0", None),
+           ("e", "0"), ("E", "0"), ("E5", "0"), ("1E", "1"), ("1e-", "1"), ("1.5e", "1.5"), ("-.5e", "-0.5"),
+           ("1e-400", "0"), ("4.9e-324", "0"), ("1e308", MAX), ("1.8e308", MAX), ("-0", "0"), ("007", "7"),
+           ("1d5", None), ("1f", None), (" -5", "-5"), ("- 5", None), ("1 2", None), ("0X1A", "26"),
+           ("1E+05", "100000"), ("\t7", "7"), ("8\n", "8"), ("2e3x", None), ("3x", None)]
+
+
+def lua_str(t):
+    return '"' + t.replace("\\", "\\\\").replace('"', '\\"').replace("\t", "\\t").replace("\n", "\\n") + '"'
+
+
+def t_numtext(c, mode):
+    code = ("local S = {" + ", ".join(lua_str(t) for t, _ in NUMTEXT) + "}; local L = {}; for i, s in ipairs(S) do "
+            "local ok, v = pcall(function() return s + 0 end); L[i] = tostring(tonumber(s)) .. '|' .. "
+            "(ok and tostring(v) or 'ERR') end; return table.concat(L, ';')")
+    got = ex(c, code).split(";")
+    bad = []
+    for i, (t, want) in enumerate(NUMTEXT):
+        w = (want or "nil") + "|" + (want or "ERR")
+        g = got[i] if i < len(got) else "?"
+        if g != w:
+            bad.append("%r: %s (handheld %s)" % (t, g, w))
+    check(len(got) == len(NUMTEXT) and not bad, "device %s: tonumber and text + 0 read the %d measured texts as the handheld (PN, PN2)"
+          % (mode, len(NUMTEXT)), "; ".join(bad[:6]) + " (%d wrong)" % len(bad))
+
+
+# v0.6: PN3 and PN4 (12-25): the probe documents run as apps; each
+# screen line must equal the handheld's (math.huge = the largest double, inf = the infinity sign, the tonumber
+# overflow edge, source literals)
+QUIRK = os.path.join(ROOT, "probe", "quirk")
+INF = "\u221e"
+BIGT = "1.7976931348623e+308"
+PN3 = ["tostring(1/0) = [" + INF + "]", "tostring(-1/0) = [-" + INF + "]", "tostring(0/0) = [undef]", "tostring(-0) = [0]",
+       "tostring(big) = [" + BIGT + "]", "tostring(big*10) = [" + INF + "]", "format %g 1/0 = [" + INF + "]",
+       "format %.3f 1/0 = [" + INF + "]", "format %g 0/0 = [undef]", "tonumber(tostring(1/0)) = [nil]",
+       "tonumber(tostring(big)) = [" + BIGT + "]", "1/0 == math.huge = [false]", "big*10 == math.huge = [false]",
+       "math.log10(1/0) = [" + INF + "]", "math.log10(big) = [308.25471555992]", "math.floor(1/0) = [" + INF + "]",
+       "1e308*10 (literal) = [" + INF + "]", "tonumber('1e307') = [" + BIGT + "]", "tonumber('5e307') = [" + BIGT + "]",
+       "tonumber('1e300') = [1e+300]", "tonumber('123456789012345678') = [1.2345678901235e+17]",
+       "tonumber('0.1')+tonumber('0.2') = [0.3]", "2^1024 = [" + INF + "]"]
+PN4 = ["math.huge = [" + BIGT + "]", "math.huge == big = [true]", "math.huge == 1/0 = [false]", "math.huge < 1/0 = [true]",
+       "-math.huge = [-" + BIGT + "]", "math.huge * 2 = [" + INF + "]", "inf - inf ~= 0 = [true]", "big - big = [0]"] + \
+      ["tonumber('%s') = [%s]" % (t, v) for t, v in (("1e301", "1e+301"), ("1e302", "1e+302"), ("1e303", "1e+303"),
+       ("1e304", "1e+304"), ("1e305", "1e+305"), ("1e306", "1e+306"), ("9e306", "9e+306"), ("1.5e307", "1.5e+307"),
+       ("2e306", "2e+306"), ("1.7e308", BIGT))] + \
+      ["literal 1e307 = [" + BIGT + "]", "literal 5e306 = [5e+306]", "math.max(1, 1/0) = [" + INF + "]",
+       "string.format('%d', 1/0) = [2147483647]"]
+
+
+def t_pn34(mode):
+    for name, want in (("PN3", PN3), ("PN4", PN4)):
+        c = Core()
+        c.must("mode " + mode); c.must("set restore off")
+        c.must("load " + os.path.join(QUIRK, name + ".lua")); c.must("run 2000")
+        _, lines = c.must("screen-text")
+        c.close()
+        bad = [(a, b) for a, b in zip(want, lines) if a != b]
+        check(len(lines) == len(want) and not bad, "device %s: %s shows the handheld's %d lines (huge, inf text, overflow edge, literals)"
+              % (mode, name, len(want)), repr(bad[:3]) + " %d lines" % len(lines))
+
+
 def t_device():
     c = Core()
     c.must("mode realistic-fast"); c.must("set restore off")
@@ -238,6 +308,14 @@ def t_device():
     n, kb = (r.split() + ["0", "0"])[:2]
     check(abs(int(n) - 1719) <= 20 and abs(int(kb) - 27713) <= 300, "device memory: 16 KB strings stop near 1,719 and 27,713 KB (P5)", r)
     c.close()
+    # v0.6: number text in both modes
+    for mode in ("realistic-fast", "simulation"):
+        c = Core()
+        c.must("mode " + mode); c.must("set restore off")
+        c.must("load " + RULES)
+        t_numtext(c, mode)
+        c.close()
+        t_pn34(mode)
 
 
 def t_app():

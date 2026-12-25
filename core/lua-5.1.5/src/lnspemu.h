@@ -82,6 +82,8 @@ extern unsigned long nsp_ctag[];
 #define nsp_cacc(p, kind) do { unsigned long l_ = (unsigned long)(p) >> nsp_c_line; \
   if (nsp_ctag[(l_ & ((1ul << nsp_c_sets) - 1)) * NSP_CWAYS_MAX] != l_) nsp_cacc_miss(l_, kind); } while (0)  /* v0.2: 1 while host (emulator) Lua code runs: its allocations and misc work are free */
 void nsp_str2d_fix (const char *s, const char *end, double *r);
+int nsp_str2d_ti (const char *s, double *r);
+int nsp_format_special (char *buff, double n);   /* v0.6: %e %f %g of inf / NaN (PN3) */   /* v0.6: tonumber and string arithmetic (PN, PN2) */
 
 #define nsp_misc(k, n) do { if (nsp_charge_on && !nsp_in_host) { \
   nsp_cycles += (nsp_u64)nsp_misc_cost[k] * (nsp_u64)(n); nsp_misc_count[k] += (n); } } while (0)

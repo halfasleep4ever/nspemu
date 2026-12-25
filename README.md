@@ -190,7 +190,12 @@ with the probe pack in `probe/`, plus about 340 timed steps of two large apps (k
 The counts behind the fit come from nspemu itself: `probe/gen/remix_nspemu.py` runs every bench case in
 simulation mode and writes `probe/mixes_v04/`. The app steps were cross-validated: a table fitted with
 one app predicts the other app's steps within 18 to 32 percent on average (the micro-only table: 42 to 50
-percent). `docs/CALIBRATION.md` has the tables. `costs/device_v0.json` is the first cut: prior costs scaled to 7 whole-workload anchors by
+percent). Version 0.5 added the probes P8, P9 and P10 (call frames, drawing as apps draw, a large live
+heap). A table fitted with their rows did worse on the held-out apps (27 and 33 percent), so the v0.4 table
+stays the default; what the new probes found is in `docs/CALIBRATION.md` and `docs/DEVICE_FACTS.md`.
+Version 0.6 reads number text as the handheld does in every mode (`tonumber`, string arithmetic and source literals;
+probes PN to PN4), makes `math.huge` the largest double and prints inf as `∞`.
+`docs/CALIBRATION.md` has the tables. `costs/device_v0.json` is the first cut: prior costs scaled to 7 whole-workload anchors by
 `tools/fit_v0.py`. `docs/CALIBRATION.md` describes the probes, the screenshot code that brings the
 results back, the fitter and the table format. `docs/DEVICE_FACTS.md` lists what the probes measured.
 
@@ -242,7 +247,7 @@ These were measured on the handheld with the probe pack (`docs/DEVICE_FACTS.md`)
 - Timer ticks come on the 10 ms grid. A tick that falls due during a handler is dropped: the next tick
   comes at the first 10 ms step after the handler ends.
 - A key that arrives while a handler runs waits. Queued keys come in order, one per 10 ms step.
-- Numbers print as on the handheld: NaN = `undef`, +-inf = `+-1.7976931348623e+308`, `%.17g` gives 16
+- Numbers print as on the handheld: NaN = `undef`, +-inf = `∞` / `-∞`, `math.huge` = the largest double, `%.17g` gives 16
   digits, `%d` clamps to 32 bits, a parsed number keeps 16 digits and has no denormals.
 - Memory: `collectgarbage("count")` and `gcinfo()` read a device count (32-bit sizes). The device heap
   (the count plus a 16-byte header and 32-byte granules per block) holds 27,750 KB. A growing realloc

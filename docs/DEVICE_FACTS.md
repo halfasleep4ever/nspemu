@@ -106,6 +106,14 @@ nspemu does not reproduce the stall.
 - After each error, the script freed its data, went back to about 120 KB and kept running.
 - One full collect of N small tables `{k, k, k}` takes about 3 microseconds per table: 10 ms for 2,500
   tables (373 KB), 30 to 40 ms for 10,000 (1,151 KB), 240 to 250 ms for 80,000 (8,412 KB).
+[P10, December 25]
+
+- With 5.7 MB of live records (tables of strings and closures), a field read or write costs the same as on
+  an empty heap. A new table or closure costs 1.58x with the collector running, and 1.08x to 1.11x with it
+  stopped. The collector's cost per allocated byte rises with the live heap, because each cycle marks the
+  whole heap.
+- A full collect resets the threshold, so `collectgarbage("stop")` holds only until the next
+  `collectgarbage("collect")` (as in stock Lua 5.1).
 - nspemu's default device heap cap in the realistic modes is 24,576 KB. `set heapcap 27700` is closer to
   the measured limit.
 
@@ -166,11 +174,44 @@ nspemu does not reproduce the stall.
 - `tostring` keeps 14 significant digits.
 - `string.format("%.17g", x)` gives at most 16 significant digits: 0.1 prints as 0.1.
 - `string.format("%d", 2^31)` gives 2147483647: values outside 32 bits are clamped.
-- NaN prints as `undef`. `math.huge` prints as 1.7976931348623e+308, not inf.
+- NaN prints as `undef`. `math.huge` prints as 1.7976931348623e+308.
+
+[PN3 and PN4, December 25]
+
+- `math.huge` is the largest double (1.7976931348623157e308), not inf: `math.huge == 1/0` is false,
+  `math.huge < 1/0` is true, `math.huge * 2` is inf. P1's "inf prints as 1.7976931348623e+308" was this number.
+- Real infinity prints as the infinity sign: `tostring(1/0)` = `∞` (U+221E), `tostring(-1/0)` = `-∞`.
+  `string.format` `%g` and `%.3f` of 1/0 give `∞` too; `%g` of 0/0 gives `undef`; `%d` of 1/0 gives 2147483647.
+- `tostring(-0)` = `0`. `tonumber(tostring(1/0))` = nil. `2^1024`, `math.floor(1/0)`, `math.log10(1/0)` and
+  `math.max(1, 1/0)` print as `∞`.
 - 1e-310 becomes 0: there are no denormal numbers.
 - `tonumber` of a 17-digit string keeps 16 digits.
 - nspemu formats numbers with the Mac's C library. Its API layer raises an error for `%d` outside 32
   bits, so a script that relies on the clamp fails there first.
+
+## Number text
+
+[probes PN, PN2 and PN4, December 25; the probe sources and a Lua model of the rules are in `probe/quirk/`]
+
+`tonumber(text)` and string arithmetic (`text + 0`) read 58 test texts the same way. nspemu does the same in
+every mode.
+
+- An empty mantissa is 0: `" "`, `"-"`, `"+"`, `"."`, `"-."`, `"+."`, `"e"`, `"E"`, `"e5"`, `"E5"`, `".e5"`
+  give 0. Stock Lua 5.1 gives nil. The empty string `""` gives nil.
+- A dangling exponent is ignored: `"1e"`, `"1E"`, `"1e+"`, `"1e-"`, `"5E-"` give the mantissa; `"1.5e"` gives
+  1.5.
+- Overflow gives the largest double (1.7976931348623e+308), not inf. The edge is lower than the real
+  overflow. Write the text as integer digits D times 10^E (E counts the fraction digits, so `"1.5e307"` is
+  15 x 10^306): E >= 307 gives the largest double. `"1e307"`, `"5e307"`, `"1.7e308"`, `"1e308"`, `"1e400"`
+  give it; `"1.5e307"`, `"9e306"`, `"2e306"`, `"1e306"` and `"1e300"` to `"1e305"` are exact. Only these ten
+  texts were measured; the rule is the simplest one that fits them.
+- Underflow gives 0: `"4.9e-324"` is 0.
+- `"inf"`, `"nan"` and the hex float `"0x1p4"` give nil. `"0x10"` gives 16, `"0X1A"` 26, `"0x"` nil.
+- The same as stock Lua: `".."`, `"--5"`, `"- 5"`, `"1 2"`, `"1,5"`, `"1_0"`, `"1d5"`, `"1f"`, `"3x"`,
+  `"2e3x"`, `"1e5.5"` give nil; `" -5"` = -5, `"5 "` = 5, `"\t7"` = 7, `"8\n"` = 8, `"007"` = 7, `"-0"` = 0.
+- Number literals in source code follow the same value rule: a literal `1e307` is the largest double, `5e306`
+  is exact (PN4). nspemu's lexer uses the same rule. Not measured: malformed literals (`1e` in code); nspemu
+  keeps the stock Lua error for them, and also rejects a hex float literal (`0x1p4`).
 
 ## Speed
 
@@ -196,8 +237,10 @@ nspemu does not reproduce the stall.
 
 ## Not measured yet
 
-- Why large apps run about 2x slower than their benchmark classes predict (caches, the TLB, the OS draw
-  code). P8 and P9 test the two main suspects.
+- Why large apps run about 2x slower than their benchmark classes predict. P8 and P9 ruled out code
+  footprint and call frames as the main cause. P10 found two parts: the collector costs more per unit of
+  work on a large heap, and long concats, `string.format` and `drawString` of new strings cost more than
+  the micro probes priced (see "Memory" and docs/CALIBRATION.md).
 - The CPU clock on battery against USB (one forum post says 288 MHz on USB and 396 MHz on battery). The
   probe PC is built for it but has not run.
 - The event order on close, key repeat, and the window size in split views.

@@ -702,6 +702,9 @@ def main_v03(a):
 # residual) so a step with a garbage-collector pause (the handheld's GC runs at other points than nspemu's) does not
 # move the whole table. No class gets a hand-set value: every column comes from the rows.
 HUBER_K = 1.345
+# v0.5: Huber down-weights only app rows (a GC pause at another point); a micro row is a clean median of 5 runs, so a
+# large residual there is a model conflict to keep in view, not an outlier (apps/crossval.py --huber-apps)
+HUBER_APPS_ONLY = False
 # v0.4 classes (core counters, lnspemu.h): misc|CALLSLOT per stack slot a Lua call clears (maxstacksize - args),
 # misc|VARARG / VARARG_ARG per vararg call / per argument it moves, misc|MTHOP per __index / __newindex step through
 # a table, misc|STACKSLOT per slot of a Lua stack reallocation
@@ -802,7 +805,8 @@ def solve_v04(rows, prior_d=None, robust=True, iters=12, anchor=None, lam=0.0):
         res = [(predict(x, r) - r["y"]) * w for r, w in zip(rows, base_w)]
         mad = statistics.median([abs(e) for e in res]) * 1.4826 or 1e-9
         k = HUBER_K * mad
-        new = [1.0 if abs(e) <= k else math.sqrt(k / abs(e)) for e in res]   # sqrt: weights enter squared
+        new = [1.0 if abs(e) <= k or (HUBER_APPS_ONLY and not r.get("app")) else math.sqrt(k / abs(e))
+               for e, r in zip(res, rows)]   # sqrt: weights enter squared
         if max(abs(a - b_) for a, b_ in zip(new, hub)) < 1e-4:
             hub = new
             break

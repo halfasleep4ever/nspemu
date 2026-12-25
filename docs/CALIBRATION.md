@@ -30,6 +30,7 @@ a screenshot. On the calculator, enter shows the next page and esc the previous 
 | P7b | `table.sort` with and without a Lua comparator, `..` in loops against `table.concat`, closures, `pcall` / `xpcall`, `gsub` with a function | about 2 min |
 | P8 | call frames (functions with 2 to 160 stack slots), vararg calls, `__index` / `__newindex` chains, the code footprint (N distinct functions against one) and the data footprint | about 3 min |
 | P9 | drawing as large apps draw: a different string in each call against the same one, font changes, colored text on a fill, widths of different strings | about 2 min |
+| P10 | short app-like cases (field reads and writes, new strings, concat, `string.format`, new tables, closures, `drawString` of a new string) on a resident heap of about 0, 2, 4 and 6 MB, the collector at its default and stopped | about 4.5 min |
 
 P2 runs are 2 s each, the median of 5. P3 and P4 runs are 0.5 s each, so the 10 ms counter step stays
 under 2%. Every bench case also runs an empty loop of the same shape, so the fit can subtract the loop. A
@@ -202,7 +203,34 @@ small. A pass over 256 different functions costs about 1.1 ms more than 256 call
 (a call takes 1.0 us with 2 slots, 4.2 us with 162). Drawing a different one-character string each call is
 27 percent slower than drawing the same one (0.12 against 0.095 ms a draw), and 7 percent slower with 8
 characters; changing fonts costs about 9 percent. So code footprint alone does not explain the 2x of large
-apps. These rows are not in the v0.4 fit yet.
+apps.
+
+### v0.5: P8, P9 and P10 in the fit
+
+The P8, P9 and P10 rows (103 rows) went into the same cross-validated fit. They make single classes physical:
+about 8 cycles per call-frame slot (v0.4: 204), 157 cycles per `__index` step (v0.4: 0), and about 370 cycles
+per bytecode miss in a fit of the micro rows alone. But the app rows still pull the bytecode-miss class up to
+about 4,300 cycles, and the held-out app errors get worse:
+
+| table | micro rows | app A, held out | app B, held out |
+|---|---|---|---|
+| `device_fit_v04` (the default) | 320 | 18% | 32% |
+| v0.5 candidate (+ P8, P9, P10) | 423 | 27% | 33% |
+
+(Full nspemu runs of each app with a table fitted without it.) So the candidate is not the default.
+`probe/results/cv/cv4_*.json` holds it.
+
+What P10 showed on the handheld (microseconds per loop iteration, heap of 0 against 5.7 MB):
+
+- Field reads and writes and an empty loop: the same at every heap size.
+- With the collector at its default and a cycle running, a new table costs 61 against 97 (1.58x) and a new
+  closure 22 against 34 (1.58x). With the collector stopped: +8 to +11 percent.
+- nspemu's own GC counters, counted at the handheld's loop counts, rise in the same way (a new table: 579
+  against 1,079 work units per iteration): on a large heap a cycle marks the whole heap inside the run. The
+  handheld spends about 13 cycles per work unit there. The fitted price per unit is 2 to 6 cycles, set mostly
+  by P5's full collects. So the GC cost of a large heap is in the counts but under-priced.
+- Independent of the heap: a 3-piece concat that makes a 30-character string costs 1.7x the v0.4 price,
+  `string.format` 1.9 to 2.2x, `drawString` of a new string 1.25x. A one-piece `s .. j` is priced right.
 
 ### Timing anchors
 

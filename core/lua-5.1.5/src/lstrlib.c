@@ -18,6 +18,7 @@
 
 #include "lauxlib.h"
 #include "lualib.h"
+#include "lnspemu.h"
 
 
 /* macro to `unsign' a character */
@@ -789,7 +790,9 @@ static int str_format (lua_State *L) {
         }
         case 'e':  case 'E': case 'f':
         case 'g': case 'G': {
-          sprintf(buff, form, (double)luaL_checknumber(L, arg));
+          double nv = (double)luaL_checknumber(L, arg);
+          if (!nsp_format_special(buff, nv))  /* nspemu v0.6 (PN3): inf / NaN text */
+            sprintf(buff, form, nv);
           break;
         }
         case 'q': {
