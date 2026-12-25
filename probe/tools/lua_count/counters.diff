@@ -1,0 +1,181 @@
+--- lua-5.1.5.orig/src/lvm.c	2026-10-16 17:29:32
++++ lvm.c	2026-12-24 21:32:55
+@@ -25,6 +25,7 @@
+ #include "ltable.h"
+ #include "ltm.h"
+ #include "lvm.h"
++#include "nspcount.h"
+ 
+ 
+ 
+@@ -45,6 +46,7 @@
+ 
+ 
+ int luaV_tostring (lua_State *L, StkId obj) {
++  nsp_n2s++;
+   if (!ttisnumber(obj))
+     return 0;
+   else {
+@@ -306,6 +308,7 @@
+         memcpy(buffer+tl, svalue(top-i), l);
+         tl += l;
+       }
++      nsp_concat_bytes += tl;
+       setsvalue2s(L, top-n, luaS_newlstr(L, buffer, tl));
+     }
+     total -= n-1;  /* got `n' strings to create 1 new */
+@@ -365,6 +368,7 @@
+         TValue *rb = RKB(i); \
+         TValue *rc = RKC(i); \
+         if (ttisnumber(rb) && ttisnumber(rc)) { \
++          nsp_num[GET_OPCODE(i)]++; \
+           lua_Number nb = nvalue(rb), nc = nvalue(rc); \
+           setnvalue(ra, op(nb, nc)); \
+         } \
+@@ -389,6 +393,7 @@
+   for (;;) {
+     const Instruction i = *pc++;
+     StkId ra;
++    nsp_op[GET_OPCODE(i)]++;
+     if ((L->hookmask & (LUA_MASKLINE | LUA_MASKCOUNT)) &&
+         (--L->hookcount == 0 || L->hookmask & LUA_MASKLINE)) {
+       traceexec(L, pc);
+@@ -499,6 +504,7 @@
+         TValue *rb = RB(i);
+         if (ttisnumber(rb)) {
+           lua_Number nb = nvalue(rb);
++          nsp_num[OP_UNM]++;
+           setnvalue(ra, luai_numunm(nb));
+         }
+         else {
+@@ -545,6 +551,7 @@
+       case OP_EQ: {
+         TValue *rb = RKB(i);
+         TValue *rc = RKC(i);
++        if (ttisnumber(rb) && ttisnumber(rc)) nsp_num[OP_EQ]++;
+         Protect(
+           if (equalobj(L, rb, rc) == GETARG_A(i))
+             dojump(L, pc, GETARG_sBx(*pc));
+@@ -553,6 +560,7 @@
+         continue;
+       }
+       case OP_LT: {
++        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) nsp_num[OP_LT]++;
+         Protect(
+           if (luaV_lessthan(L, RKB(i), RKC(i)) == GETARG_A(i))
+             dojump(L, pc, GETARG_sBx(*pc));
+@@ -561,6 +569,7 @@
+         continue;
+       }
+       case OP_LE: {
++        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) nsp_num[OP_LE]++;
+         Protect(
+           if (lessequal(L, RKB(i), RKC(i)) == GETARG_A(i))
+             dojump(L, pc, GETARG_sBx(*pc));
+@@ -652,6 +661,7 @@
+         }
+       }
+       case OP_FORLOOP: {
++        nsp_num[OP_FORLOOP]++;
+         lua_Number step = nvalue(ra+2);
+         lua_Number idx = luai_numadd(nvalue(ra), step); /* increment index */
+         lua_Number limit = nvalue(ra+1);
+@@ -664,6 +674,7 @@
+         continue;
+       }
+       case OP_FORPREP: {
++        nsp_num[OP_FORPREP]++;
+         const TValue *init = ra;
+         const TValue *plimit = ra+1;
+         const TValue *pstep = ra+2;
+@@ -704,6 +715,7 @@
+           L->top = L->ci->top;
+         }
+         if (c == 0) c = cast_int(*pc++);
++        nsp_setlist += n;
+         runtime_check(L, ttistable(ra));
+         h = hvalue(ra);
+         last = ((c-1)*LFIELDS_PER_FLUSH) + n;
+--- lua-5.1.5.orig/src/lobject.c	2026-10-16 17:29:32
++++ lobject.c	2026-12-24 21:27:32
+@@ -18,6 +18,7 @@
+ #include "ldo.h"
+ #include "lmem.h"
+ #include "lobject.h"
++#include "nspcount.h"
+ #include "lstate.h"
+ #include "lstring.h"
+ #include "lvm.h"
+@@ -88,6 +89,7 @@
+ 
+ 
+ int luaO_str2d (const char *s, lua_Number *result) {
++  nsp_s2n++;
+   char *endptr;
+   *result = lua_str2number(s, &endptr);
+   if (endptr == s) return 0;  /* conversion failed */
+--- lua-5.1.5.orig/src/lauxlib.c	2026-10-16 17:29:32
++++ lauxlib.c	2026-12-24 21:27:32
+@@ -23,6 +23,7 @@
+ #include "lua.h"
+ 
+ #include "lauxlib.h"
++#include "nspcount.h"
+ 
+ 
+ #define FREELIST_REF	0	/* free list of references */
+@@ -631,8 +632,11 @@
+     free(ptr);
+     return NULL;
+   }
+-  else
++  else {
++    nsp_alloc_calls++;
++    if (nsize > osize) nsp_alloc_bytes += nsize - osize;
+     return realloc(ptr, nsize);
++  }
+ }
+ 
+ 
+--- lua-5.1.5.orig/src/lgc.c	2026-10-16 17:29:32
++++ lgc.c	2026-12-24 21:27:32
+@@ -15,6 +15,7 @@
+ #include "ldo.h"
+ #include "lfunc.h"
+ #include "lgc.h"
++#include "nspcount.h"
+ #include "lmem.h"
+ #include "lobject.h"
+ #include "lstate.h"
+@@ -553,7 +554,13 @@
+ }
+ 
+ 
++static l_mem singlestep_ (lua_State *L);
+ static l_mem singlestep (lua_State *L) {
++  l_mem w = singlestep_(L);
++  nsp_gc_units += (unsigned long long)w;
++  return w;
++}
++static l_mem singlestep_ (lua_State *L) {
+   global_State *g = G(L);
+   /*lua_checkmemory(L);*/
+   switch (g->gcstate) {
+--- lua-5.1.5.orig/src/linit.c	2026-10-16 17:29:32
++++ linit.c	2026-12-24 21:27:32
+@@ -12,6 +12,7 @@
+ 
+ #include "lualib.h"
+ #include "lauxlib.h"
++#include "nspcount.h"
+ 
+ 
+ static const luaL_Reg lualibs[] = {
+@@ -23,6 +24,7 @@
+   {LUA_STRLIBNAME, luaopen_string},
+   {LUA_MATHLIBNAME, luaopen_math},
+   {LUA_DBLIBNAME, luaopen_debug},
++  {"__nsp", luaopen_nspcount},
+   {NULL, NULL}
+ };
+ 

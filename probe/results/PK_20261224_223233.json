@@ -1,0 +1,38 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "busy_ms": "3000",
+  "events": "10",
+  "got_a": "10",
+  "log": "ca@20 ca@40 ca@50 ca@60 ca@70 ca@90 ca@100 ca@100 ca@110 ca@120",
+  "probe": "PK  ",
+  "stalls": "0",
+  "tabs_ok": "0",
+  "ver": "1"
+ },
+ "missing": [],
+ "npages": 2,
+ "pages_found": [
+  1,
+  2
+ ],
+ "payload_bytes": 136,
+ "probe": "PK",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/PK_20261224_223233/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/PK_20261224_223233/page_2.png",
+   "pages": [
+    2
+   ]
+  }
+ ]
+}

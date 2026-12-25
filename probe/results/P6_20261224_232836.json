@@ -1,0 +1,136 @@
+{
+ "complete": false,
+ "errors": [
+  "page_15.png: checksum mismatch (21 non-uniform cells) on P6 page 5",
+  "page_5.png: checksum mismatch (21 non-uniform cells) on P6 page 5",
+  "page_6.png: checksum mismatch (21 non-uniform cells) on P6 page 6",
+  "page_7.png: checksum mismatch (21 non-uniform cells) on P6 page 7",
+  "page_8.png: checksum mismatch (21 non-uniform cells) on P6 page 8",
+  "page_9.png: checksum mismatch (21 non-uniform cells) on P6 page 9"
+ ],
+ "kv": {},
+ "missing": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "npages": 10,
+ "pages_found": [
+  1,
+  2,
+  3,
+  4,
+  10
+ ],
+ "payload_bytes": 0,
+ "probe": "P6",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_10.png",
+   "pages": [
+    10
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_11.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_12.png",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_13.png",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_14.png",
+   "pages": [
+    4
+   ]
+  },
+  {
+   "errors": [
+    "checksum mismatch (21 non-uniform cells) on P6 page 5"
+   ],
+   "file": "probe/results/shots/P6_20261224_232836/page_15.png",
+   "pages": []
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_2.png",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_3.png",
+   "pages": [
+    3
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P6_20261224_232836/page_4.png",
+   "pages": [
+    4
+   ]
+  },
+  {
+   "errors": [
+    "checksum mismatch (21 non-uniform cells) on P6 page 5"
+   ],
+   "file": "probe/results/shots/P6_20261224_232836/page_5.png",
+   "pages": []
+  },
+  {
+   "errors": [
+    "checksum mismatch (21 non-uniform cells) on P6 page 6"
+   ],
+   "file": "probe/results/shots/P6_20261224_232836/page_6.png",
+   "pages": []
+  },
+  {
+   "errors": [
+    "checksum mismatch (21 non-uniform cells) on P6 page 7"
+   ],
+   "file": "probe/results/shots/P6_20261224_232836/page_7.png",
+   "pages": []
+  },
+  {
+   "errors": [
+    "checksum mismatch (21 non-uniform cells) on P6 page 8"
+   ],
+   "file": "probe/results/shots/P6_20261224_232836/page_8.png",
+   "pages": []
+  },
+  {
+   "errors": [
+    "checksum mismatch (21 non-uniform cells) on P6 page 9"
+   ],
+   "file": "probe/results/shots/P6_20261224_232836/page_9.png",
+   "pages": []
+  }
+ ]
+}

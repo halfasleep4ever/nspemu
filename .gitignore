@@ -1,0 +1,18 @@
+# build outputs
+core/build/
+core/bin/
+core/nspemu
+probe/tools/lua_count/lua_count
+*.o
+__pycache__/
+# rendered on each Mac from its own fonts: never commit
+fonts/glyphs.bin
+fonts/make_fonts
+# run-time state and scratch
+sandbox/
+ui/tmp/
+tests/anchors/out/
+probe/src_quick/
+probe/results/selftest/
+probe/results/shots/
+.DS_Store

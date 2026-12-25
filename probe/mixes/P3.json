@@ -1,0 +1,2722 @@
+{
+ "cases": {
+  "byte1": {
+   "R": 10,
+   "body": "c = byte(s, 5)",
+   "cf": {
+    "string.byte": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 10,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "LOADK": 10,
+    "MOVE": 30
+   }
+  },
+  "char3": {
+   "R": 10,
+   "body": "c = char(65, 66, 67)",
+   "cf": {
+    "string.char": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 30,
+    "MOVE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "LOADK": 30,
+    "MOVE": 20
+   }
+  },
+  "empty_3": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "empty_3_end": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "find_pat16": {
+   "R": 5,
+   "body": "c = find(s, '%d')",
+   "cf": {
+    "string.find:pattern": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "find_pat2048": {
+   "R": 5,
+   "body": "c = find(s, '%d')",
+   "cf": {
+    "string.find:pattern": [
+     1,
+     2048
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "find_pat256": {
+   "R": 5,
+   "body": "c = find(s, '%d')",
+   "cf": {
+    "string.find:pattern": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "find_plain16": {
+   "R": 5,
+   "body": "c = find(s, 'b', 1, true)",
+   "cf": {
+    "string.find": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADBOOL": 5,
+    "LOADK": 10,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADBOOL": 5,
+    "LOADK": 10,
+    "MOVE": 15
+   }
+  },
+  "find_plain2048": {
+   "R": 5,
+   "body": "c = find(s, 'b', 1, true)",
+   "cf": {
+    "string.find": [
+     1,
+     2048
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADBOOL": 5,
+    "LOADK": 10,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADBOOL": 5,
+    "LOADK": 10,
+    "MOVE": 15
+   }
+  },
+  "find_plain256": {
+   "R": 5,
+   "body": "c = find(s, 'b', 1, true)",
+   "cf": {
+    "string.find": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADBOOL": 5,
+    "LOADK": 10,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADBOOL": 5,
+    "LOADK": 10,
+    "MOVE": 15
+   }
+  },
+  "format_14g": {
+   "R": 5,
+   "body": "c = format('%.14g', x)",
+   "cf": {
+    "string.format:%.14g": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "format_3e": {
+   "R": 5,
+   "body": "c = format('%.3e', x)",
+   "cf": {
+    "string.format:%.3e": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "format_3f": {
+   "R": 5,
+   "body": "c = format('%.3f', x)",
+   "cf": {
+    "string.format:%.3f": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "format_d": {
+   "R": 5,
+   "body": "c = format('%d', x)",
+   "cf": {
+    "string.format:%d": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "format_g": {
+   "R": 5,
+   "body": "c = format('%g', x)",
+   "cf": {
+    "string.format:%g": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "format_s1024": {
+   "R": 2,
+   "body": "c = format('%s=%s', s, s)",
+   "cf": {
+    "string.format": [
+     1,
+     2048
+    ]
+   },
+   "counts": {
+    "concat_bytes": 4098
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "format_s128": {
+   "R": 2,
+   "body": "c = format('%s=%s', s, s)",
+   "cf": {
+    "string.format": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "format_s8": {
+   "R": 2,
+   "body": "c = format('%s=%s', s, s)",
+   "cf": {
+    "string.format": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 2,
+    "MOVE": 8
+   }
+  },
+  "gc_count": {
+   "R": 10,
+   "body": "c = collectgarbage('count')",
+   "cf": {
+    "collectgarbage:count": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 10,
+    "MOVE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "LOADK": 10,
+    "MOVE": 20
+   }
+  },
+  "getmetatable": {
+   "R": 10,
+   "body": "c = getmetatable(t)",
+   "cf": {
+    "getmetatable": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "gmatch1024": {
+   "R": 1,
+   "body": "for w in gmatch(s, '%S+') do end",
+   "cf": {
+    "string.gmatch": [
+     1,
+     1024
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 88,
+    "alloc_calls": 1
+   },
+   "dr": {},
+   "kind": null,
+   "note": "words of 2 letters; the TFORLOOP and iterator calls are in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "LOADK": 1,
+    "MOVE": 2,
+    "TFORLOOP": 342
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "JMP": 2,
+    "LOADK": 1,
+    "MOVE": 2,
+    "TFORLOOP": 1
+   }
+  },
+  "gmatch128": {
+   "R": 1,
+   "body": "for w in gmatch(s, '%S+') do end",
+   "cf": {
+    "string.gmatch": [
+     1,
+     128
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 88,
+    "alloc_calls": 1
+   },
+   "dr": {},
+   "kind": null,
+   "note": "words of 2 letters; the TFORLOOP and iterator calls are in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "LOADK": 1,
+    "MOVE": 2,
+    "TFORLOOP": 43
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "JMP": 2,
+    "LOADK": 1,
+    "MOVE": 2,
+    "TFORLOOP": 1
+   }
+  },
+  "gmatch16": {
+   "R": 1,
+   "body": "for w in gmatch(s, '%S+') do end",
+   "cf": {
+    "string.gmatch": [
+     1,
+     16
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 88,
+    "alloc_calls": 1
+   },
+   "dr": {},
+   "kind": null,
+   "note": "words of 2 letters; the TFORLOOP and iterator calls are in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "LOADK": 1,
+    "MOVE": 2,
+    "TFORLOOP": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "JMP": 2,
+    "LOADK": 1,
+    "MOVE": 2,
+    "TFORLOOP": 1
+   }
+  },
+  "gsub16": {
+   "R": 2,
+   "body": "c = gsub(s, 'a', 'b')",
+   "cf": {
+    "string.gsub": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "L replacements",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   }
+  },
+  "gsub2048": {
+   "R": 2,
+   "body": "c = gsub(s, 'a', 'b')",
+   "cf": {
+    "string.gsub": [
+     1,
+     2048
+    ]
+   },
+   "counts": {
+    "concat_bytes": 4096
+   },
+   "dr": {},
+   "kind": null,
+   "note": "L replacements",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   }
+  },
+  "gsub256": {
+   "R": 2,
+   "body": "c = gsub(s, 'a', 'b')",
+   "cf": {
+    "string.gsub": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "L replacements",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   }
+  },
+  "gsub_none16": {
+   "R": 2,
+   "body": "c = gsub(s, 'z', 'b')",
+   "cf": {
+    "string.gsub:nomatch": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   }
+  },
+  "gsub_none2048": {
+   "R": 2,
+   "body": "c = gsub(s, 'z', 'b')",
+   "cf": {
+    "string.gsub:nomatch": [
+     1,
+     2048
+    ]
+   },
+   "counts": {
+    "concat_bytes": 4096
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   }
+  },
+  "gsub_none256": {
+   "R": 2,
+   "body": "c = gsub(s, 'z', 'b')",
+   "cf": {
+    "string.gsub:nomatch": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 6
+   }
+  },
+  "ipairs128": {
+   "R": 1,
+   "body": "for k, v in ipairs(t) do end",
+   "cf": {
+    "ipairs": [
+     1,
+     128
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "MOVE": 2,
+    "TFORLOOP": 129
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "ipairs16": {
+   "R": 1,
+   "body": "for k, v in ipairs(t) do end",
+   "cf": {
+    "ipairs": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "MOVE": 2,
+    "TFORLOOP": 17
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "ipairs4": {
+   "R": 1,
+   "body": "for k, v in ipairs(t) do end",
+   "cf": {
+    "ipairs": [
+     1,
+     4
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "MOVE": 2,
+    "TFORLOOP": 5
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "load_code1024": {
+   "R": 1,
+   "body": "c = loadstring(src)",
+   "cf": {
+    "loadstring": [
+     1,
+     1020
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 4512,
+    "alloc_calls": 27,
+    "str2num": 102
+   },
+   "dr": {},
+   "kind": null,
+   "note": "units = source bytes; code-heavy",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "MOVE": 3
+   }
+  },
+  "load_code32768": {
+   "R": 1,
+   "body": "c = loadstring(src)",
+   "cf": {
+    "loadstring": [
+     1,
+     32760
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 131488,
+    "alloc_calls": 37,
+    "gc_units": 5464.8,
+    "str2num": 3276
+   },
+   "dr": {},
+   "kind": null,
+   "note": "units = source bytes; code-heavy",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "MOVE": 3
+   }
+  },
+  "load_code8192": {
+   "R": 1,
+   "body": "c = loadstring(src)",
+   "cf": {
+    "loadstring": [
+     1,
+     8190
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 33184,
+    "alloc_calls": 33,
+    "gc_units": 676.8,
+    "str2num": 819
+   },
+   "dr": {},
+   "kind": null,
+   "note": "units = source bytes; code-heavy",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "MOVE": 3
+   }
+  },
+  "load_lit1024": {
+   "R": 1,
+   "body": "c = loadstring(src)",
+   "cf": {
+    "loadstring:literal": [
+     1,
+     1023
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 1688,
+    "alloc_calls": 20
+   },
+   "dr": {},
+   "kind": null,
+   "note": "units = source bytes; one long string literal",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "MOVE": 3
+   }
+  },
+  "load_lit16384": {
+   "R": 1,
+   "body": "c = loadstring(src)",
+   "cf": {
+    "loadstring:literal": [
+     1,
+     16383
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 17048,
+    "alloc_calls": 24
+   },
+   "dr": {},
+   "kind": null,
+   "note": "units = source bytes; one long string literal",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "MOVE": 3
+   }
+  },
+  "load_lit65536": {
+   "R": 1,
+   "body": "c = loadstring(src)",
+   "cf": {
+    "loadstring:literal": [
+     1,
+     65535
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 66200,
+    "alloc_calls": 26,
+    "gc_units": 2879.2
+   },
+   "dr": {},
+   "kind": null,
+   "note": "units = source bytes; one long string literal",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "MOVE": 3
+   }
+  },
+  "lower16": {
+   "R": 2,
+   "body": "c = lower(s)",
+   "cf": {
+    "string.lower": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  },
+  "lower2048": {
+   "R": 2,
+   "body": "c = lower(s)",
+   "cf": {
+    "string.lower": [
+     1,
+     2048
+    ]
+   },
+   "counts": {
+    "concat_bytes": 4092
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  },
+  "lower256": {
+   "R": 2,
+   "body": "c = lower(s)",
+   "cf": {
+    "string.lower": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  },
+  "match512": {
+   "R": 5,
+   "body": "c = match(s, '^(%a+)=(%d+)$')",
+   "cf": {
+    "string.match": [
+     1,
+     512
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "match64": {
+   "R": 5,
+   "body": "c = match(s, '^(%a+)=(%d+)$')",
+   "cf": {
+    "string.match": [
+     1,
+     64
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "match8": {
+   "R": 5,
+   "body": "c = match(s, '^(%a+)=(%d+)$')",
+   "cf": {
+    "string.match": [
+     1,
+     8
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 15
+   }
+  },
+  "math_abs": {
+   "R": 10,
+   "body": "c = abs(x)",
+   "cf": {
+    "math.abs": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_atan": {
+   "R": 10,
+   "body": "c = atan(x)",
+   "cf": {
+    "math.atan": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_ceil": {
+   "R": 10,
+   "body": "c = ceil(x)",
+   "cf": {
+    "math.ceil": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_cos": {
+   "R": 10,
+   "body": "c = cos(x)",
+   "cf": {
+    "math.cos": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_exp": {
+   "R": 10,
+   "body": "c = exp(x)",
+   "cf": {
+    "math.exp": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_floor": {
+   "R": 10,
+   "body": "c = floor(x)",
+   "cf": {
+    "math.floor": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_floor_whole": {
+   "R": 10,
+   "body": "c = floor(x)",
+   "cf": {
+    "math.floor": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_log": {
+   "R": 10,
+   "body": "c = log(x)",
+   "cf": {
+    "math.log": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_max": {
+   "R": 10,
+   "body": "c = max(x, y)",
+   "cf": {
+    "math.max": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 40
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 40
+   }
+  },
+  "math_min": {
+   "R": 10,
+   "body": "c = min(x, y)",
+   "cf": {
+    "math.min": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 40
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 40
+   }
+  },
+  "math_sin": {
+   "R": 10,
+   "body": "c = sin(x)",
+   "cf": {
+    "math.sin": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "math_sqrt": {
+   "R": 10,
+   "body": "c = sqrt(x)",
+   "cf": {
+    "math.sqrt": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "next": {
+   "R": 10,
+   "body": "c = next(t)",
+   "cf": {
+    "next": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "pairs128": {
+   "R": 1,
+   "body": "for k, v in pairs(t) do end",
+   "cf": {
+    "pairs": [
+     1,
+     128
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = elements; next() calls and TFORLOOP are in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "MOVE": 2,
+    "TFORLOOP": 129
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 1,
+    "LOADK": 1,
+    "MOVE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "pairs16": {
+   "R": 1,
+   "body": "for k, v in pairs(t) do end",
+   "cf": {
+    "pairs": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = elements; next() calls and TFORLOOP are in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "MOVE": 2,
+    "TFORLOOP": 17
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 1,
+    "LOADK": 1,
+    "MOVE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "pairs4": {
+   "R": 1,
+   "body": "for k, v in pairs(t) do end",
+   "cf": {
+    "pairs": [
+     1,
+     4
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = elements; next() calls and TFORLOOP are in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "JMP": 1,
+    "MOVE": 2,
+    "TFORLOOP": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 1,
+    "LOADK": 1,
+    "MOVE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "pcall_err": {
+   "R": 5,
+   "body": "pcall(error, 'x')",
+   "cf": {
+    "error": [
+     1,
+     0
+    ],
+    "pcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "concat_bytes": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 5,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 5,
+    "MOVE": 10
+   }
+  },
+  "pcall_ok": {
+   "R": 10,
+   "body": "pcall(f)",
+   "cf": {
+    "pcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 10,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 10
+   }
+  },
+  "rawget": {
+   "R": 10,
+   "body": "c = rawget(t, 'x')",
+   "cf": {
+    "rawget": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 10,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "LOADK": 10,
+    "MOVE": 30
+   }
+  },
+  "rawset": {
+   "R": 10,
+   "body": "rawset(t, 'x', 2)",
+   "cf": {
+    "rawset": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 20,
+    "MOVE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "LOADK": 20,
+    "MOVE": 20
+   }
+  },
+  "rep1024": {
+   "R": 2,
+   "body": "c = rep('ab', 512)",
+   "cf": {
+    "string.rep": [
+     1,
+     1024
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = output bytes",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 4
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 4
+   }
+  },
+  "rep2": {
+   "R": 2,
+   "body": "c = rep('ab', 1)",
+   "cf": {
+    "string.rep": [
+     1,
+     2
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = output bytes",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 4
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 4
+   }
+  },
+  "rep64": {
+   "R": 2,
+   "body": "c = rep('ab', 32)",
+   "cf": {
+    "string.rep": [
+     1,
+     64
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = output bytes",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 4
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "LOADK": 4,
+    "MOVE": 4
+   }
+  },
+  "reverse16": {
+   "R": 2,
+   "body": "c = reverse(s)",
+   "cf": {
+    "string.reverse": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  },
+  "reverse256": {
+   "R": 2,
+   "body": "c = reverse(s)",
+   "cf": {
+    "string.reverse": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  },
+  "select_n": {
+   "R": 10,
+   "body": "c = select('#', a, b, x)",
+   "cf": {
+    "select": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 10,
+    "MOVE": 50
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "LOADK": 10,
+    "MOVE": 50
+   }
+  },
+  "setmetatable": {
+   "R": 10,
+   "body": "setmetatable(t, mt)",
+   "cf": {
+    "setmetatable": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "sub_k1": {
+   "R": 10,
+   "body": "c = sub(BIG, 10, 10)",
+   "cf": {
+    "string.sub": [
+     1,
+     1
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "LOADK": 20,
+    "MOVE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "LOADK": 20,
+    "MOVE": 20
+   }
+  },
+  "sub_k16": {
+   "R": 10,
+   "body": "c = sub(BIG, 10, 25)",
+   "cf": {
+    "string.sub": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "LOADK": 20,
+    "MOVE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "LOADK": 20,
+    "MOVE": 20
+   }
+  },
+  "sub_k256": {
+   "R": 10,
+   "body": "c = sub(BIG, 10, 265)",
+   "cf": {
+    "string.sub": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "LOADK": 20,
+    "MOVE": 20
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "LOADK": 20,
+    "MOVE": 20
+   }
+  },
+  "sub_var16": {
+   "R": 5,
+   "body": "j = j % 997 + 1; c = sub(BIG, j, j + 15)",
+   "cf": {
+    "string.sub": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a new start each call",
+   "ops": {
+    "ADD": 10,
+    "ADD#num": 10,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 5,
+    "MOD": 5,
+    "MOD#num": 5,
+    "MOVE": 15
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 10,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETUPVAL": 5,
+    "MOD": 5,
+    "MOVE": 15
+   }
+  },
+  "tconcat256": {
+   "R": 1,
+   "body": "c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     256
+    ]
+   },
+   "counts": {
+    "concat_bytes": 2048
+   },
+   "dr": {},
+   "kind": null,
+   "note": "8-byte pieces",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tconcat32": {
+   "R": 1,
+   "body": "c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     32
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "8-byte pieces",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tconcat4": {
+   "R": 1,
+   "body": "c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     4
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "8-byte pieces",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tins_end": {
+   "R": 5,
+   "body": "insert(t, a); remove(t)",
+   "cf": {
+    "table.insert": [
+     1,
+     0
+    ],
+    "table.remove": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 25
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 25
+   }
+  },
+  "tins_front16": {
+   "R": 2,
+   "body": "insert(t, 1, a); remove(t, 1)",
+   "cf": {
+    "table.insert": [
+     1,
+     16
+    ],
+    "table.remove": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = elements moved",
+   "ops": {
+    "CALL": 4,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tins_front256": {
+   "R": 2,
+   "body": "insert(t, 1, a); remove(t, 1)",
+   "cf": {
+    "table.insert": [
+     1,
+     256
+    ],
+    "table.remove": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = elements moved",
+   "ops": {
+    "CALL": 4,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 4,
+    "MOVE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tonumber_bad": {
+   "R": 10,
+   "body": "c = tonumber(x)",
+   "cf": {
+    "tonumber": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "str2num": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "tonumber_frac": {
+   "R": 10,
+   "body": "c = tonumber(x)",
+   "cf": {
+    "tonumber": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "str2num": 20
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "tonumber_int": {
+   "R": 10,
+   "body": "c = tonumber(x)",
+   "cf": {
+    "tonumber": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "str2num": 20
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "tonumber_num": {
+   "R": 10,
+   "body": "c = tonumber(x)",
+   "cf": {
+    "tonumber": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "tostring_frac": {
+   "R": 10,
+   "body": "c = tostring(x)",
+   "cf": {
+    "tostring": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "num2str": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "tostring_int": {
+   "R": 10,
+   "body": "c = tostring(x)",
+   "cf": {
+    "tostring": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "num2str": 10
+   },
+   "dr": {},
+   "kind": null,
+   "note": "plus one num2str",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "tostring_str": {
+   "R": 10,
+   "body": "c = tostring(x)",
+   "cf": {
+    "tostring": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "trem_end": {
+   "R": 5,
+   "body": "t[#t + 1] = a; remove(t)",
+   "cf": {
+    "table.remove": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LEN": 5,
+    "MOVE": 10,
+    "SETTABLE": 5
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LEN": 5,
+    "MOVE": 10,
+    "SETTABLE": 5
+   }
+  },
+  "tsort128": {
+   "R": 1,
+   "body": "for j = 1, 128 do w[j] = src[j] end; sort(w)",
+   "cf": {
+    "table.sort": [
+     1,
+     896
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = N log2 N; the copy loop is in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 130,
+    "FORLOOP#num": 130,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 128,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 128
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 1,
+    "FORLOOP": 1,
+    "MOD": 1,
+    "MUL": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tsort16": {
+   "R": 1,
+   "body": "for j = 1, 16 do w[j] = src[j] end; sort(w)",
+   "cf": {
+    "table.sort": [
+     1,
+     64
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "units = N log2 N; the copy loop is in the mix",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 18,
+    "FORLOOP#num": 18,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 16,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 16
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 1,
+    "FORLOOP": 1,
+    "MOD": 1,
+    "MUL": 1,
+    "SETTABLE": 1
+   }
+  },
+  "type": {
+   "R": 10,
+   "body": "c = type(x)",
+   "cf": {
+    "type": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 30
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "unpack16": {
+   "R": 10,
+   "body": "a, b, c = unpack(t)",
+   "cf": {
+    "unpack": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 50
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 50
+   }
+  },
+  "unpack3": {
+   "R": 10,
+   "body": "a, b, c = unpack(t)",
+   "cf": {
+    "unpack": [
+     1,
+     3
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 50
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "MOVE": 50
+   }
+  },
+  "upper16": {
+   "R": 2,
+   "body": "c = upper(s)",
+   "cf": {
+    "string.upper": [
+     1,
+     16
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  },
+  "upper256": {
+   "R": 2,
+   "body": "c = upper(s)",
+   "cf": {
+    "string.upper": [
+     1,
+     256
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 6
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 1,
+    "MOVE": 6
+   }
+  }
+ },
+ "probe": "P3",
+ "reps": 5,
+ "static_differs": [
+  "gmatch16",
+  "gmatch128",
+  "gmatch1024",
+  "pcall_ok",
+  "pairs4",
+  "pairs16",
+  "pairs128",
+  "ipairs4",
+  "ipairs16",
+  "ipairs128",
+  "tins_front16",
+  "tins_front256",
+  "tconcat4",
+  "tconcat32",
+  "tconcat256",
+  "tsort16",
+  "tsort128"
+ ],
+ "tag": "P3  ",
+ "target_ms": 500
+}

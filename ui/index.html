@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>nspemu: TI-Nspire CX II CAS (Lua apps)</title>
+<style>
+  :root { --bg:#15181d; --panel:#1b1f26; --panel2:#20252d; --border:#2c333d; --text:#d9dee6; --muted:#808a99;
+          --sec:#9aa5b4; --accent:#59a5c4; --good:#6cbf8f; --warn:#d6a648; --bad:#d47272; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:12px 18px; border-bottom:1px solid var(--border); display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; color:#fff; font-weight:600; }
+  label { color:var(--muted); font-size:12px; margin-right:6px; }
+  select, button { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:3px; padding:5px 9px; font:inherit; }
+  button:hover, select:hover { border-color:var(--accent); }
+  main { display:flex; gap:22px; padding:18px; align-items:flex-start; flex-wrap:wrap; }
+  .calc { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:14px; }
+  .screen { width:636px; height:424px; image-rendering:pixelated; display:block; background:#fff; border:2px solid #0d0f12; }
+  .stats { margin-top:10px; font-size:12px; color:var(--sec); min-height:34px; }
+  .stats b { color:var(--text); font-weight:600; }
+  .reply { color:var(--muted); font-size:12px; margin-top:4px; word-break:break-all; max-width:636px; }
+  .pad { display:grid; gap:5px; margin-top:12px; }
+  .row { display:flex; gap:5px; }
+  .k { min-width:44px; height:32px; padding:0 6px; background:var(--panel2); color:var(--text); border:1px solid var(--border);
+       border-radius:3px; cursor:pointer; font-size:13px; }
+  .k:active { background:#2a313b; }
+  .k.mod.on { border-color:var(--accent); color:var(--accent); }
+  .k.wide { min-width:96px; }
+  .k.nav { min-width:52px; }
+  .side { max-width:360px; color:var(--sec); font-size:13px; }
+  .side h2 { font-size:14px; color:#fff; margin:0 0 6px; font-weight:600; }
+  .side table { border-collapse:collapse; width:100%; }
+  .side td { border-bottom:1px solid var(--border); padding:3px 4px; vertical-align:top; }
+  .side td:first-child { color:var(--text); white-space:nowrap; }
+  .crash { color:var(--bad); }
+  textarea { width:100%; height:54px; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:3px; font:12px Menlo, monospace; }
+  @media print { body { background:#fff; color:#000; } .calc, select, button, .k { background:#fff; color:#000; border-color:#999; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>nspemu 0.1</h1>
+  <span><label for="app">App</label><select id="app"></select></span>
+  <span><label for="mode">Mode</label><select id="mode">
+    <option value="simulation">simulation (Mac speed)</option>
+    <option value="realistic-fast">realistic-fast (device time, no waits)</option>
+    <option value="realistic-live">realistic-live (device time, real waits)</option>
+  </select></span>
+  <button id="run1">Run 1 s</button>
+  <button id="close">Close (save)</button>
+  <button id="closens">Close (no save)</button>
+  <button id="reopen">Reopen</button>
+</header>
+<main>
+  <div class="calc">
+    <img id="scr" class="screen" alt="calculator screen" src="/screen.png">
+    <div class="stats" id="stats">starting...</div>
+    <div class="reply" id="reply"></div>
+    <div class="pad" id="pad"></div>
+  </div>
+  <div class="side">
+    <h2>Mac keyboard</h2>
+    <table>
+      <tr><td>letters, digits, symbols</td><td>typed (shift = capital)</td></tr>
+      <tr><td>Enter, Esc, Tab, Shift+Tab</td><td>enter, esc, tab, backtab</td></tr>
+      <tr><td>arrows</td><td>arrow keys</td></tr>
+      <tr><td>Backspace</td><td>del</td></tr>
+      <tr><td>Delete (fn+Backspace)</td><td>clear (ctrl+del)</td></tr>
+      <tr><td>Ctrl+M</td><td>ctrl+menu (on.contextMenu)</td></tr>
+      <tr><td>Ctrl+C / X / V</td><td>copy / cut / paste</td></tr>
+    </table>
+    <h2 style="margin-top:14px">Key string</h2>
+    <textarea id="ks" placeholder="3hello{enter}  (the stub's syntax: {enter} {esc} {tab} {up} {bs} {menu} {minus} ...)"></textarea>
+    <button id="sendks">Send keys</button>
+    <p>Keys reach the app through the core's event loop. The screen is the core's 318x212 framebuffer, shown at 2x.
+    Fonts are Mac fonts on the stub's estimated metrics, not the handheld's.</p>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let seq = -1, busy = false;
+async function post(url, body) {
+  busy = true;
+  try { const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+        show(await r.json()); } finally { busy = false; }
+}
+function show(s) {
+  if (!s) return;
+  const app = $("app");
+  if (app.options.length === 0) for (const a of s.apps) app.add(new Option(a, a));
+  if (s.app) app.value = s.app;
+  $("mode").value = s.mode;
+  if (s.seq !== seq) { seq = s.seq; $("scr").src = "/screen.png?" + seq; }
+  const t = s.stats || {};
+  let h = s.app ? `<b>${s.app}</b> &middot; ${t.mode || s.mode} &middot; last key <b>${(+s.lastkey_ms || 0).toFixed(1)} ms</b> virtual`
+        + ` &middot; last event ${t.last_ms || "?"} ms &middot; heap <b>${t.heap_kb || "?"} KB</b> (Mac ${t.mac_heap_kb || "?"} KB)`
+        + ` &middot; frames ${t.frames || 0} &middot; draws ${t.draws || 0} &middot; clock ${(+t.total_ms / 1000 || 0).toFixed(2)} s`
+        + ` &middot; timer ${t.timer || "off"}` : "no document open";
+  if (t.crashed) h += ` <span class="crash">crashed: ${t.crashed}</span>`;
+  $("stats").innerHTML = h;
+  $("reply").textContent = s.reply || "";
+}
+// keypad: [label, key name or action]
+let shift = false, ctrl = false;
+const rows = [
+  [["esc","esc"],["tab","tab"],["menu","menu"],["up","up"],["del","del"],["clear","clear"],["ctrl","#ctrl"],["shift","#shift"]],
+  [["left","left"],["enter","enter"],["right","right"],["down","down"],["space","space"],["(-)","minus"],["EE","ee"],["help","help"]],
+  ["abcdefg","hijklmn","opqrstu","vwxyz"],
+  ["789", "456", "123", "0.,"],
+  [["+","+"],["-","-"],["\u00d7","times"],["\u00f7","divide"],["^","^"],["=","="],["(","("],[")",")"]],
+];
+function keyBtn(label, k, cls) {
+  const b = document.createElement("button");
+  b.className = "k" + (cls ? " " + cls : ""); b.textContent = label;
+  if (k[0] === "#") b.classList.add("mod");
+  b.onclick = () => press(k, b);
+  return b;
+}
+function build() {
+  const pad = $("pad");
+  for (const r of rows) {
+    const row = document.createElement("div"); row.className = "row";
+    if (typeof r === "string") for (const c of r) row.appendChild(keyBtn(c, c));
+    else for (const [l, k] of r) row.appendChild(keyBtn(l, k, ["enter","space"].includes(k) ? "wide" : (["up","down","left","right"].includes(k) ? "nav" : "")));
+    pad.appendChild(row);
+  }
+}
+function press(k, btn) {
+  if (k === "#shift") { shift = !shift; btn.classList.toggle("on", shift); return; }
+  if (k === "#ctrl") { ctrl = !ctrl; btn.classList.toggle("on", ctrl); return; }
+  let name = k;
+  if (ctrl) { if (k === "del") name = "clear"; else if (k === "menu") name = "ctrlmenu"; }
+  if (shift) { if (k === "tab") name = "backtab"; else if (k.length === 1 && /[a-z]/.test(k)) name = k.toUpperCase(); }
+  ctrl = shift = false;
+  document.querySelectorAll(".k.mod").forEach(b => b.classList.remove("on"));
+  sendKey(name);
+}
+function sendKey(name) { return post("/api/key", {key: name}); }
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  let k = null;
+  if (e.ctrlKey || e.metaKey) {
+    const m = {m: "ctrlmenu", c: "copy", x: "cut", v: "paste"}[e.key.toLowerCase()];
+    if (m && e.ctrlKey) k = m; else return;
+  } else if (e.key === "Enter") k = "enter";
+  else if (e.key === "Escape") k = "esc";
+  else if (e.key === "Tab") k = e.shiftKey ? "backtab" : "tab";
+  else if (e.key === "ArrowUp") k = "up"; else if (e.key === "ArrowDown") k = "down";
+  else if (e.key === "ArrowLeft") k = "left"; else if (e.key === "ArrowRight") k = "right";
+  else if (e.key === "Backspace") k = "del";
+  else if (e.key === "Delete") k = "clear";
+  else if (e.key === " ") k = "space";
+  else if (e.key.length === 1) k = e.key;
+  if (k) { e.preventDefault(); sendKey(k); }
+});
+$("mode").onchange = () => post("/api/mode", {mode: $("mode").value});
+$("app").onchange = () => post("/api/app", {app: $("app").value});
+$("run1").onclick = () => post("/api/run", {ms: 1000});
+$("close").onclick = () => post("/api/close", {save: true});
+$("closens").onclick = () => post("/api/close", {save: false});
+$("reopen").onclick = () => post("/api/reopen", {});
+$("sendks").onclick = () => post("/api/keys", {keys: $("ks").value});
+build();
+async function poll() {
+  if (!busy) { try { const r = await fetch("/api/state"); show(await r.json()); } catch (e) {} }
+  setTimeout(poll, 150);
+}
+poll();
+</script>
+</body>
+</html>

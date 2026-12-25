@@ -1,0 +1,47 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "api": "2.7",
+  "pd.busy100": "97,10,ok",
+  "pd.busy2000": "91,10,ok",
+  "pd.busy2000_stop_start_in_paint": "1,20,STALL",
+  "pd.busy2000_stop_start_in_paint.tab_restart": "ok",
+  "pd.busy500": "97,10,ok",
+  "pd.busy500_start": "95,0,ok",
+  "pd.other_in_timer": "49,20,ok",
+  "pd.same_in_timer": "95,10,ok",
+  "pd.start_in_paint": "98,10,ok",
+  "pd.stop_in_timer_start_in_paint": "98,10,ok",
+  "pd.stop_start_in_timer": "94,10,ok",
+  "probe": "PD  ",
+  "stalls": "0",
+  "tabs_ok": "0",
+  "total_ms": "22720",
+  "ver": "1"
+ },
+ "missing": [],
+ "npages": 2,
+ "pages_found": [
+  1,
+  2
+ ],
+ "payload_bytes": 388,
+ "probe": "PD",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/PD_20261224_221226/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/PD_20261224_221226/page_2.png",
+   "pages": [
+    2
+   ]
+  }
+ ]
+}

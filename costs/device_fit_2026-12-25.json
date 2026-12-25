@@ -1,0 +1,515 @@
+{
+ "name": "device_fit_2026-12-25",
+ "clock_hz": 396000000,
+ "opcode_cycles": {
+  "MOVE": 41,
+  "LOADK": 42,
+  "LOADBOOL": 52,
+  "LOADNIL": 56,
+  "GETUPVAL": 44,
+  "GETGLOBAL": 171,
+  "GETTABLE": 228,
+  "SETGLOBAL": 219,
+  "SETUPVAL": 57,
+  "SETTABLE": 288,
+  "NEWTABLE": 0,
+  "SELF": 157,
+  "ADD": 52,
+  "SUB": 52,
+  "MUL": 52,
+  "DIV": 52,
+  "MOD": 52,
+  "POW": 52,
+  "UNM": 52,
+  "NOT": 62,
+  "LEN": 132,
+  "CONCAT": 500,
+  "JMP": 52,
+  "EQ": 148,
+  "LT": 165,
+  "LE": 52,
+  "TEST": 67,
+  "TESTSET": 66,
+  "CALL": 153,
+  "TAILCALL": 261,
+  "RETURN": 181,
+  "FORLOOP": 52,
+  "FORPREP": 23,
+  "TFORLOOP": 52,
+  "SETLIST": 0,
+  "CLOSE": 47,
+  "CLOSURE": 0,
+  "VARARG": 182
+ },
+ "number_op_extra": {
+  "ADD": 112,
+  "SUB": 132,
+  "MUL": 78,
+  "DIV": 319,
+  "MOD": 971,
+  "POW": 6156,
+  "UNM": 2,
+  "EQ": 46,
+  "LT": 0,
+  "LE": 116,
+  "FORLOOP": 248,
+  "FORPREP": 0
+ },
+ "cfunc": {
+  "assert": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "clfast.gauss_net": {
+   "call": 20000,
+   "per_unit": 199
+  },
+  "clfast.load": {
+   "call": 3960000,
+   "per_unit": 158
+  },
+  "clfast.save": {
+   "call": 7920000,
+   "per_unit": 673
+  },
+  "clfast.solve": {
+   "call": 20000,
+   "per_unit": 334
+  },
+  "clfast.sum": {
+   "call": 2000,
+   "per_unit": 7
+  },
+  "collectgarbage": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "collectgarbage:collect": {
+   "call": 726974,
+   "per_unit": 0
+  },
+  "collectgarbage:count": {
+   "call": 929,
+   "per_unit": 0
+  },
+  "error": {
+   "call": 2476,
+   "per_unit": 0
+  },
+  "event": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "getfenv": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "getmetatable": {
+   "call": 962,
+   "per_unit": 0
+  },
+  "image.new": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "ipairs": {
+   "call": 1322,
+   "per_unit": 675
+  },
+  "load": {
+   "call": 300,
+   "per_unit": 40
+  },
+  "loadstring": {
+   "call": 185255,
+   "per_unit": 680
+  },
+  "loadstring:literal": {
+   "call": 48388,
+   "per_unit": 111
+  },
+  "math.abs": {
+   "call": 395,
+   "per_unit": 0
+  },
+  "math.atan": {
+   "call": 3714,
+   "per_unit": 0
+  },
+  "math.ceil": {
+   "call": 559,
+   "per_unit": 0
+  },
+  "math.cos": {
+   "call": 2458,
+   "per_unit": 0
+  },
+  "math.exp": {
+   "call": 3158,
+   "per_unit": 0
+  },
+  "math.floor": {
+   "call": 428,
+   "per_unit": 0
+  },
+  "math.fmod": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.log": {
+   "call": 3221,
+   "per_unit": 0
+  },
+  "math.log10": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.max": {
+   "call": 514,
+   "per_unit": 0
+  },
+  "math.min": {
+   "call": 529,
+   "per_unit": 0
+  },
+  "math.modf": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.pow": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.random": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.sin": {
+   "call": 2393,
+   "per_unit": 0
+  },
+  "math.sqrt": {
+   "call": 2949,
+   "per_unit": 0
+  },
+  "math.tan": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "next": {
+   "call": 356,
+   "per_unit": 0
+  },
+  "pairs": {
+   "call": 750,
+   "per_unit": 720
+  },
+  "pcall": {
+   "call": 614,
+   "per_unit": 0
+  },
+  "platform.window.invalidate": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawequal": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawget": {
+   "call": 367,
+   "per_unit": 0
+  },
+  "rawset": {
+   "call": 447,
+   "per_unit": 0
+  },
+  "select": {
+   "call": 335,
+   "per_unit": 0
+  },
+  "setfenv": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "setmetatable": {
+   "call": 1034,
+   "per_unit": 0
+  },
+  "string.byte": {
+   "call": 642,
+   "per_unit": 0
+  },
+  "string.char": {
+   "call": 776,
+   "per_unit": 0
+  },
+  "string.find": {
+   "call": 842,
+   "per_unit": 8
+  },
+  "string.find:pattern": {
+   "call": 807,
+   "per_unit": 249
+  },
+  "string.format": {
+   "call": 5279,
+   "per_unit": 8
+  },
+  "string.format:%.14g": {
+   "call": 7962,
+   "per_unit": 0
+  },
+  "string.format:%.3e": {
+   "call": 6169,
+   "per_unit": 0
+  },
+  "string.format:%.3f": {
+   "call": 5279,
+   "per_unit": 0
+  },
+  "string.format:%d": {
+   "call": 3005,
+   "per_unit": 0
+  },
+  "string.format:%g": {
+   "call": 5174,
+   "per_unit": 0
+  },
+  "string.gmatch": {
+   "call": 1691,
+   "per_unit": 643
+  },
+  "string.gsub": {
+   "call": 1085,
+   "per_unit": 384
+  },
+  "string.gsub:nomatch": {
+   "call": 986,
+   "per_unit": 165
+  },
+  "string.len": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "string.lower": {
+   "call": 520,
+   "per_unit": 31
+  },
+  "string.match": {
+   "call": 1865,
+   "per_unit": 142
+  },
+  "string.rep": {
+   "call": 540,
+   "per_unit": 46
+  },
+  "string.reverse": {
+   "call": 604,
+   "per_unit": 22
+  },
+  "string.split": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.sub": {
+   "call": 703,
+   "per_unit": 9
+  },
+  "string.upper": {
+   "call": 580,
+   "per_unit": 28
+  },
+  "table.concat": {
+   "call": 573,
+   "per_unit": 532
+  },
+  "table.insert": {
+   "call": 324,
+   "per_unit": 462
+  },
+  "table.maxn": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "table.remove": {
+   "call": 745,
+   "per_unit": 0
+  },
+  "table.sort": {
+   "call": 1377,
+   "per_unit": 477
+  },
+  "timer.getMilliSecCounter": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "timer.start": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "timer.stop": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "tonumber": {
+   "call": 297,
+   "per_unit": 0
+  },
+  "tostring": {
+   "call": 1041,
+   "per_unit": 0
+  },
+  "type": {
+   "call": 560,
+   "per_unit": 0
+  },
+  "unpack": {
+   "call": 445,
+   "per_unit": 97
+  },
+  "var.recall": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "var.store": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "vm.concat": {
+   "call": 0,
+   "per_unit": 10
+  },
+  "vm.newtable": {
+   "call": 0,
+   "per_unit": 9
+  },
+  "vm.num2str": {
+   "call": 8539,
+   "per_unit": 0
+  },
+  "vm.rehash": {
+   "call": 0,
+   "per_unit": 35
+  },
+  "vm.setlist": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.str2num": {
+   "call": 413,
+   "per_unit": 0
+  },
+  "xpcall": {
+   "call": 300,
+   "per_unit": 0
+  }
+ },
+ "draw": {
+  "clipRect": {
+   "call": 3383,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "drawArc": {
+   "call": 3935,
+   "per_pixel": 80,
+   "per_glyph": 0
+  },
+  "drawImage": {
+   "call": 1429,
+   "per_pixel": 33,
+   "per_glyph": 0
+  },
+  "drawLine": {
+   "call": 2358,
+   "per_pixel": 24,
+   "per_glyph": 0
+  },
+  "drawLine:dashed": {
+   "call": 3201,
+   "per_pixel": 18,
+   "per_glyph": 0
+  },
+  "drawLine:medium": {
+   "call": 3638,
+   "per_pixel": 119,
+   "per_glyph": 0
+  },
+  "drawPolyLine": {
+   "call": 0,
+   "per_pixel": 217,
+   "per_glyph": 0
+  },
+  "drawRect": {
+   "call": 2687,
+   "per_pixel": 22,
+   "per_glyph": 0
+  },
+  "drawString": {
+   "call": 27522,
+   "per_pixel": 42,
+   "per_glyph": 3127
+  },
+  "drawString:24": {
+   "call": 29909,
+   "per_pixel": 30,
+   "per_glyph": 0
+  },
+  "fillArc": {
+   "call": 18911,
+   "per_pixel": 19,
+   "per_glyph": 0
+  },
+  "fillPolygon": {
+   "call": 19642,
+   "per_pixel": 14,
+   "per_glyph": 0
+  },
+  "fillRect": {
+   "call": 1995,
+   "per_pixel": 7,
+   "per_glyph": 0
+  },
+  "getStringHeight": {
+   "call": 5794,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "getStringWidth": {
+   "call": 9130,
+   "per_pixel": 0,
+   "per_glyph": 561
+  },
+  "setColorRGB": {
+   "call": 1723,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "setColorRGB:hex": {
+   "call": 1534,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "setFont": {
+   "call": 8178,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "setPen": {
+   "call": 14014,
+   "per_pixel": 0,
+   "per_glyph": 0
+  }
+ },
+ "alloc": {
+  "per_call": 751,
+  "per_byte": 13
+ },
+ "gc_per_unit": 6,
+ "load": {
+  "fixed_cycles": 118800000,
+  "per_source_byte": 1042
+ },
+ "notes": "Fitted by probe/fit.py (scipy) from 249 handheld benchmark rows; MAPE 6.7%; design rank 167 of 170 columns. Cycles are at the 396 MHz virtual clock: device ms x 396000. opcode_cycles = the non-number path; for number ops the total is opcode_cycles + number_op_extra (mean of the whole and fraction operand kinds; zero and large-exponent-gap kinds are in the detail file). Ops without a non-number measurement get the dispatch cost 52 (median of MOVE/LOADK/LOADBOOL/LOADNIL/NOT/JMP/TEST); if that path costs more than the number path (string LT), opcode_cycles = the number-path total and the string path is undercharged. Not measured, set to the dispatch cost: none. cfunc units: string functions = bytes of the main input (string.rep, string.format %s: output bytes; loadstring: source bytes); table functions = elements (table.sort: N log2 N; pairs/ipairs: elements iterated, including their next() calls); 'string.format' call = median of its number formats; 'vm.num2str' / 'vm.str2num' = one number-string conversion (lvm.c luaV_tostring / lobject.c luaO_str2d); 'vm.concat' per_unit = per byte of a CONCAT result; 'vm.setlist' per_unit = per element stored by SETLIST (the core charges vm.newtable per slot instead: no probe value for it yet). draw pixels: fillRect w*h, drawRect 2(w+h), drawLine max(|dx|,|dy|)+1, drawArc pi*d*angle/360, fillArc pi*d*d/4*angle/360, fillPolygon area, drawPolyLine length, drawImage w*h, drawString width*height of the string (device getStringWidth x getStringHeight); glyphs = characters. 'drawLine:medium', 'drawLine:dashed', 'drawString:24', 'setColorRGB:hex' are variants. alloc and gc_per_unit are per Mac lua_Alloc call with nsize > 0 / byte of growth (nsize - osize when > 0) and per lgc.c singlestep work unit of a 64-bit Lua 5.1.5 (the counts the emulator itself sees). load = loadstring of code-heavy source unless a base table gives it (see below). gc_per_unit also fits P5's full collects when P5 rows are given; without them, alloc and gc_per_unit are fitted together from P2/P3 garbage and only their sum is reliable (gc may come out 0 and alloc per_byte high). Kept from device_v0.json: load (document open; loadstring is in cfunc); cfunc not measured by the probes: assert clfast.gauss_net clfast.load clfast.save clfast.solve clfast.sum collectgarbage event getfenv image.new load math.fmod math.log10 math.modf math.pow math.random math.tan platform.window.invalidate rawequal setfenv string.len string.split table.maxn timer.getMilliSecCounter timer.start timer.stop var.recall var.store vm.newtable vm.rehash xpcall. Inputs: P2a_20261224_223326.json, P2b_20261224_223957.json, P2c_20261224_224620.json, P3_20261224_225151.json, P4_20261224_232444.json, P5_20261224_234010.json."
+}

@@ -1,0 +1,126 @@
+{
+ "cases": {
+  "gc_10000": {
+   "R": 1,
+   "body": "collectgarbage('collect')",
+   "cf": {
+    "collectgarbage:collect": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "gc_units": 2078800
+   },
+   "dr": {},
+   "kind": null,
+   "mac_kb": 1460.8,
+   "note": "one full collect, heap of 10000 tables {k, k, k}",
+   "ops": {},
+   "result_key": "gc.10000",
+   "static_ops": {}
+  },
+  "gc_20000": {
+   "R": 1,
+   "body": "collectgarbage('collect')",
+   "cf": {
+    "collectgarbage:collect": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "gc_units": 4060976
+   },
+   "dr": {},
+   "kind": null,
+   "mac_kb": 2810.7,
+   "note": "one full collect, heap of 20000 tables {k, k, k}",
+   "ops": {},
+   "result_key": "gc.20000",
+   "static_ops": {}
+  },
+  "gc_2500": {
+   "R": 1,
+   "body": "collectgarbage('collect')",
+   "cf": {
+    "collectgarbage:collect": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "gc_units": 582320
+   },
+   "dr": {},
+   "kind": null,
+   "mac_kb": 444.3,
+   "note": "one full collect, heap of 2500 tables {k, k, k}",
+   "ops": {},
+   "result_key": "gc.2500",
+   "static_ops": {}
+  },
+  "gc_40000": {
+   "R": 1,
+   "body": "collectgarbage('collect')",
+   "cf": {
+    "collectgarbage:collect": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "gc_units": 8025264
+   },
+   "dr": {},
+   "kind": null,
+   "mac_kb": 5510.4,
+   "note": "one full collect, heap of 40000 tables {k, k, k}",
+   "ops": {},
+   "result_key": "gc.40000",
+   "static_ops": {}
+  },
+  "gc_5000": {
+   "R": 1,
+   "body": "collectgarbage('collect')",
+   "cf": {
+    "collectgarbage:collect": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "gc_units": 1087712
+   },
+   "dr": {},
+   "kind": null,
+   "mac_kb": 785.8,
+   "note": "one full collect, heap of 5000 tables {k, k, k}",
+   "ops": {},
+   "result_key": "gc.5000",
+   "static_ops": {}
+  },
+  "gc_80000": {
+   "R": 1,
+   "body": "collectgarbage('collect')",
+   "cf": {
+    "collectgarbage:collect": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "gc_units": 15953904
+   },
+   "dr": {},
+   "kind": null,
+   "mac_kb": 10909.5,
+   "note": "one full collect, heap of 80000 tables {k, k, k}",
+   "ops": {},
+   "result_key": "gc.80000",
+   "static_ops": {}
+  }
+ },
+ "probe": "P5",
+ "tag": "P5  "
+}

@@ -1,0 +1,218 @@
+# Calibration
+
+The realistic modes charge device cycles from a cost table. This page describes how the tables in
+`costs/` were measured: the probe pack that runs on a calculator, the screenshot code that brings its
+results back, the fitter, and the table format.
+
+All cycle counts are at the emulator's 396 MHz virtual clock: device ms x 396,000. That holds whatever
+the real CPU clock is.
+
+## The probe pack
+
+The probes in `probe/` are stock TI Lua documents (no Ndless needed). Each one runs its measurements, then
+shows its results as pages: digits for a person, then a block code that `probe/decode.py` reads back from
+a screenshot. On the calculator, enter shows the next page and esc the previous one.
+
+| probe | measures | time on the handheld |
+|---|---|---|
+| P1 | `_VERSION`, apiLevel, `platform.hw()`, the libraries, the window size, the open event order, the counter step, timer spacing at 0.01 / 0.02 / 0.05 s, ticks after slow handlers, a 0.005 s request, `luaSum(200000)`, the paint rate, number formatting | 30 to 60 s |
+| P2a | number opcodes (ADD ... LE) with whole, fraction, zero and large-exponent-gap operands; FORPREP; empty loops | about 6 min |
+| P2b | data opcodes (MOVE, LOADK, ..., globals, upvalues), GETTABLE / SETTABLE on arrays of 8, 1024 and 65536 entries and on string hashes | about 5.5 min |
+| P2c | CALL, RETURN, TAILCALL, SELF, VARARG, CLOSURE, CLOSE, NEWTABLE, SETLIST, CONCAT by length, number-to-string, string compares | about 5 min |
+| P3 | the common C functions (string, table, math, base) at 2 or 3 sizes; `loadstring` up to 64 KB | about 4.5 min |
+| P4 | every common gc call at several sizes (per call, per pixel, per glyph), pens, fonts, a full-screen text repaint | about 3 min |
+| P5 | full-collect time at 6 heap sizes; growth until "not enough memory" | 2 to 5 min |
+| P6 | `getStringWidth` / `getStringHeight` of characters 32 to 126 in all 48 fonts, 17 kerning strings, other sizes, the paint font, `drawString`'s return value | under 30 s |
+| PK | 10 keys pressed during a 3 s busy handler: queued or dropped | about 20 s |
+| PC | the CPU clock on USB against battery (a float loop and a table loop every 4 s) | until closed |
+| PD | timer diagnostics: 20 cases of long handlers, paints and timer starts | about 1 min |
+
+P2 runs are 2 s each, the median of 5. P3 and P4 runs are 0.5 s each, so the 10 ms counter step stays
+under 2%. Every bench case also runs an empty loop of the same shape, so the fit can subtract the loop. A
+case that fails (for example `image.new`) is recorded as `e.<id>` and skipped.
+
+`probe/README.md` has the run order, the battery run for PC, and the timer rules every probe follows.
+
+### Building the probes
+
+```
+make -C core                                   # core/bin/lua and core/bin/luac (stock Lua 5.1.5)
+probe/tools/lua_count/build.sh                 # lua_count: Lua 5.1.5 with execution counters
+NSPEMU_LUNA=/path/to/luna python3 probe/gen/build.py
+```
+
+`gen/build.py` writes `src/<probe>.lua` (the probe source, from `gen/cases.py` and `lib/`),
+`tns/<probe>.tns` (packed with Luna, https://github.com/ndless-nspire/Luna; skipped when `NSPEMU_LUNA` is
+unset) and `mixes/<probe>.json`. The `.tns` documents of the measured runs are included.
+
+The mix files hold, per bench case and per loop iteration, the executed opcode counts (`ops`, with
+`OP#num` for the number path), allocations, GC work units, number-string conversions, CONCAT bytes and
+SETLIST elements (`counts`), the declared C function and drawing work (`cf`, `dr`), and the static loop
+body from `luac -l -l` (`static_ops`). The executed counts come from `tools/lua_count`
+(`counters.diff` shows its changes to stock Lua). They differ from the static body where Lua does not
+dispatch an instruction: the JMP after EQ, LT, LE, TEST and TESTSET, and the pseudo-instructions after
+CLOSURE. The static listing is wrong for 42 of 243 cases, so the fit uses the executed counts.
+
+### Running a probe on a calculator
+
+`probe/run_on_calc.sh PROBE [OPEN_KEYS...]` sends the document, opens it, waits for the first result page,
+saves one settled screenshot per page and decodes them into `probe/results/<probe>_<time>.json`. It needs
+a USB tool for the calculator, given as `NSP_TOOL` (a command with the subcommands `send`, `keys`, `shot`
+and `ls`; the script's header describes them). No such tool is included.
+
+While it waits, the driver presses tab after every poll shot. If a probe's timer has had no tick for 3 s,
+the probe records `stall.<n>` and starts its timer again from on.tabKey. The driver gives up when the
+script window has not changed for 180 s (`STILL_S`) or after 5400 s in all (`MAX_S`).
+
+A result file has the keys `probe`, `complete`, `npages`, `pages_found`, `missing`, `kv` (the measured
+`key=value` pairs), `shots` and `errors`. `complete: true` means every page was read and every checksum
+passed. A bench row `b.<id>` is `N,t1,t2,t3,t4,t5`: the loop count of one run, then the 5 run times in ms.
+The screenshots themselves are not part of the repository.
+
+## The screenshot code
+
+The results travel back as pictures, because a TI Lua script cannot write files. `probe/lib/common.lua`
+draws the pages; `probe/decode.py` reads them with the Python standard library only.
+
+- Cells are 2x2 screen pixels in 8 colors: red, green and blue each fully on or off. These colors pass the
+  RGB565 screen exactly: 255 becomes 248 or 252 in a shot, 0 stays 0. The decoder thresholds each channel
+  at 128 and checks that every cell is uniform.
+- Row 0 holds 16 sync cells, then the block's column and row counts in octal cells. The decoder finds the
+  block anywhere on the screen, so the window offset does not matter.
+- Three bytes become 8 octal cells.
+- Each page carries a frame: "NSPQ", a version, the probe tag, the page number, the page count, the
+  payload offset and length, and an Adler-32 checksum. Human pages carry the frame with no payload, so a
+  script always knows which page it sees.
+- Parity rows: after the data rows come 16 parity rows. Parity row g is the XOR of the data rows k with
+  k mod 16 = g. The decoder finds the cells that are not uniform, puts a box (plus 2 cells) around each
+  cluster, treats the box as erased, and rebuilds each erased row from its group. Damage up to 16
+  adjacent rows tall is repaired, at any x. The checksum still decides.
+- The parity exists because the handheld draws its pointer arrow into every USB screenshot, even after
+  `cursor.hide()`. The arrow covered 21 to 26 cells of the code pages in the first runs.
+- The code cannot be repaired when the damage covers row 0, the sync row.
+- A full code page holds 80 data rows: about 4,700 bytes of `key=value` text.
+- Shots may be 640x480 (the 320x240 screen at 2x nearest) or 320x240, as PNG or PPM.
+- `decode.py --status SHOT` prints the tag and page of a shot; `--hash SHOT` hashes only the script
+  window, because the battery icon blinks.
+
+Self-test: `python3 probe/selftest_decode.py` builds short copies of every probe, runs each one in a Mac
+mock of the handheld with a 320x240 RGB565 screen (`probe/gen/mock_run.lua`), scales the pages 2x into
+PNGs and decodes them. The decoded text must equal each probe's payload byte for byte. It also checks
+other window offsets, draws the pointer arrow over the P6 pages at 27 positions, checks that one flipped
+cell fails the checksum, and runs 8 probes under 4 simulated timer faults (h1 to h4). Fault h4, "a paint
+right after an on.timer handler of 400 ms or more stops the timer", gives the same result as the handheld
+on PD's first 10 cases.
+
+## The fitter
+
+`probe/fit.py` builds one row per bench case:
+
+- The target is the device cycles per loop iteration: the median run time / N x 396,000. Nothing is
+  subtracted: the empty loops are rows of their own, so the loop's opcodes are fitted with everything
+  else.
+- The features per case come from the mix files: `op:OP` (the non-number path, giving `opcode_cycles`),
+  `num:OP:kind` (giving `opcode_cycles + number_op_extra`), `cf:F:call` and `cf:F:unit` (`cfunc`),
+  `dr:G:call`, `:pixel` and `:glyph` (`draw`), `alloc:call`, `alloc:byte` and `gc:unit`.
+- drawString pixels are the string's width x height as measured on the device (`px.<id>`).
+- Each row is weighted by 1 / measured time, so each row's error counts as a relative error.
+- A weak prior pulls each plain opcode toward the fitted dispatch cost (the median of MOVE, LOADK,
+  LOADBOOL, LOADNIL, NOT, JMP and TEST). It settles splits the data cannot see, such as CALL against
+  RETURN.
+- The solve is non-negative least squares: scipy if present, else numpy, else a coordinate descent.
+- `number_op_extra` is the mean of the whole and fraction operand kinds, minus the base cost. The zero and
+  large-gap kinds go to the detail file.
+- Parts the rows cannot give (the document load, C functions the probes do not call) come from a base
+  table (`--base`, default `costs/device_v0.json`), and the notes list them.
+
+```
+cd probe
+python3 fit.py results/P2a_*.json results/P2b_*.json results/P2c_*.json results/P3_*.json results/P4_*.json
+python3 fit.py --selftest      # synthetic costs -> synthetic results -> fit -> compare
+```
+
+It prints the residual of every row and writes `costs/device_fit_<date>.json` and
+`probe/results/device_fit_<date>_detail.json` (every column, the operand-kind variants, the residuals).
+
+### Fit results
+
+| table | inputs | rows | MAPE | notes |
+|---|---|---|---|---|
+| `device_fit_2026-12-24` | P2a, P2b, P2c, P3 | 185 | 5.6% | 142 of 185 rows within 10%; dispatch 52 cycles; draw costs from device_v0 |
+| `device_fit_2026-12-24b` | P2a, P2b, P2c, P3, P4 | 243 | 6.8% | design rank 166 of 169 columns; draw costs fitted |
+| `device_fit_2026-12-25` | P2a, P2b, P2c, P3, P4, P5 | 249 | 6.7% | design rank 167 of 170 columns; GC fitted from P5 (6 cycles per unit) |
+
+Only the newest table is in `costs/`; the detail files of both fits are in `probe/results/`.
+
+The large residuals point to terms the table does not have yet, not to noise:
+
+- GETTABLE and SETTABLE have one cost for every key kind. A number key in the hash part measured 2.4x an
+  array get, and string keys were faster than array keys.
+- The 64K-entry array costs the same as the 8-entry array: there is no cache effect to fit.
+- New strings from CONCAT come out 3 to 4x too cheap, because the GC cost of the garbage is not captured.
+  Without P5, alloc and gc_per_unit were fitted together and gc came out 0; P5's full collects now give
+  the GC its own rows.
+- The string compare per byte and `string.format("%s")` per byte are not in the table.
+
+### Timing anchors
+
+The anchors are whole workloads timed on the handheld. `tests/anchors/run_anchors.py predict TABLE`
+runs them in realistic-fast:
+
+| workload | handheld | device_v0 | device_fit_2026-12-25 |
+|---|---|---|---|
+| `luaSum(200000)` | 230 to 240 ms | 235.4 ms | 234.4 ms |
+| 40x40 Gauss solve | 120 to 123 ms | 114.0 ms | 93.6 ms |
+| 30-mesh circuit solve | 16.7 ms | 20.3 ms | 14.1 ms |
+| open of a 1.72 MB script | about 5 s | 5.0 s | 4.9 s (run with 2026-12-24b; load kept from v0) |
+
+Expect errors of 10 to 30 percent per workload.
+
+## The first-cut table (device_v0)
+
+`tools/fit_v0.py` made `costs/device_v0.json` before the probe results existed:
+
+1. A prior cost for each class, in cycles, from ARM926 and soft-float reasoning.
+2. The classes form 6 groups: vm (dispatch, tables, calls), float (soft-float extras), lib (C library
+   calls), mem (malloc, GC, table resizes), draw and load.
+3. `run_anchors.py profile` counts each anchor workload in simulation mode. The counts behind v0 are in
+   `costs/anchors_v0_profile.json`.
+4. The fitter computes each group's cost with the emulator's own charging rules, then fits 5 group scales
+   by NNLS on the relative error of 7 anchors. The lib scale stays at its prior (1.0): a free fit drives
+   it to 0.
+5. Fitted scales: vm 5.50, float 0.75, lib 1.00 (fixed), mem 0.77, draw 2.13, load 1.04.
+
+Four of the 7 anchors (the open of a 1.72 MB app, an index load, a full-screen repaint of 188 draw calls
+and a search loop stopped by its own 3 s guard) were measured on a large app that is not part of this
+repository, so `fit_v0.py` can be rerun from the stored profile but the profile cannot be remade here. The
+probe fit `device_fit_2026-12-24b` predicts that repaint at 31 ms against about 100 ms on the handheld; the anchor may come from
+an older version of that screen with twice the draw calls, so the v0 draw costs may be about 2x too high.
+
+## The cost table format
+
+A cost table is one JSON object:
+
+| key | value |
+|---|---|
+| `name` | a label |
+| `clock_hz` | 396000000 |
+| `opcode_cycles` | `{OP: cycles}` for all 38 Lua 5.1 opcodes (the non-number path) |
+| `number_op_extra` | `{OP: cycles}` added when the operands are numbers: ADD, SUB, MUL, DIV, MOD, POW, UNM, EQ, LT, LE, FORLOOP, FORPREP |
+| `cfunc` | `{name: {"call": cycles, "per_unit": cycles}}` for C functions (`string.sub`, `table.insert`, `math.sqrt`, `clfast.solve`, ...) |
+| `draw` | `{gc method: {"call", "per_pixel", "per_glyph"}}`, plus `frame` (per paint; per_pixel = the painted area) |
+| `alloc` | `{"per_call", "per_byte"}` per allocation (Mac `lua_Alloc` calls with nsize > 0, and bytes of growth) |
+| `gc_per_unit` | cycles per `lgc.c` singlestep work unit |
+| `load` | `{"fixed_cycles", "per_source_byte"}` for opening the document |
+| `notes` | how the table was made |
+
+Units: string functions count bytes of the main input (`string.rep` and `string.format` with `%s`: output
+bytes; `loadstring`: source bytes). Table functions count elements (`table.sort`: N log2 N). Pseudo-names
+for VM work: `vm.concat` (per result byte), `vm.newtable` and `vm.rehash` (per slot), `vm.num2str` and
+`vm.str2num` (per conversion), `vm.setlist` (per element); `event` is charged per handler call. Extra keys
+such as `string.format:%d`, `drawLine:dashed` or `drawString:24` hold variants.
+
+Drawing pixels: fillRect w x h; drawRect 2(w + h); drawLine max(|dx|, |dy|) + 1; drawArc pi x d x
+angle / 360; fillArc pi x d^2 / 4 x angle / 360; fillPolygon its area; drawPolyLine its length; drawImage
+w x h; drawString its width x height.
+
+Allocation and GC counts are those of a 64-bit Lua 5.1.5 on the Mac, the counts the emulator itself sees,
+not device sizes.

@@ -1,0 +1,63 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "alive_after": "yes",
+  "api": "2.7",
+  "gc.10000": "1150.8,40,30,30",
+  "gc.20000": "2188.1,60,70,60",
+  "gc.2500": "373.0,10,10,10",
+  "gc.40000": "4262.7,120,120,130",
+  "gc.5000": "632.1,20,20,10",
+  "gc.80000": "8412.1,250,240,240",
+  "kb_end": "118.5",
+  "kb_start": "124.1",
+  "oom.small": "262145,12409.9,118.3,4950,not enough memory",
+  "oom.str16k": "1719,27713.2,121.8,100270,not enough memory",
+  "oom.tab1k": "1717,27670.0,118.1,5620,not enough memory",
+  "probe": "P5  ",
+  "stalls": "0",
+  "tabs_ok": "4",
+  "total_ms": "116600",
+  "ver": "1"
+ },
+ "missing": [],
+ "npages": 3,
+ "pages_found": [
+  1,
+  2,
+  3
+ ],
+ "payload_bytes": 417,
+ "probe": "P5",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/P5_20261224_234010/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P5_20261224_234010/page_2.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P5_20261224_234010/page_3.png",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P5_20261224_234010/page_4.png",
+   "pages": [
+    3
+   ]
+  }
+ ]
+}

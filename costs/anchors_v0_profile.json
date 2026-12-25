@@ -1,0 +1,1396 @@
+{
+ "about": "Counts of each anchor workload in simulation mode (tests/anchors/run_anchors.py profile), the input of tools/fit_v0.py. sum, solve and mesh are the workloads in tests/anchors/bench.lua; open, index, home, hkey, k8 and oldidx were measured on a large private app and cannot be rerun from this repository.",
+ "anchors": {
+  "hkey": {
+   "hh_ms": 1400.0,
+   "note": "one key handler in that app, under 1.4 s (an upper bound)",
+   "per": 12
+  },
+  "home": {
+   "hh_ms": 100.0,
+   "note": "a full-screen repaint of that app's main screen, about 100 ms",
+   "per": 1
+  },
+  "index": {
+   "hh_ms": 54.9,
+   "note": "a lazy index load in that app: 40 ms with 2,043 entries, scaled to the 2,805 entries of the measured build (x 2805 / 2043)",
+   "per": 1
+  },
+  "k8": {
+   "hh_ms": 3516.7,
+   "note": "a search loop that stops at its own 3 s clock guard with 3 of 30 cases not tried: the key = X (outside the loop, 183.4 ms with the previous table) + the loop (3000 x 30 / 27 = 3333 ms)",
+   "per": 1
+  },
+  "mesh": {
+   "hh_ms": 16.7,
+   "note": "mesh-30 NET.gauss (tests/anchors/bench.lua), 16.7 ms (3 runs timed)",
+   "per": 3
+  },
+  "oldidx": {
+   "hh_ms": 14729.0,
+   "note": "an older index build: 10,260 ms with 1,954 entries, scaled x 2805 / 1954 (hold-out)",
+   "per": 1
+  },
+  "open": {
+   "hh_ms": 5000.0,
+   "note": "the open of a 1.72 MB app.lua, about 5 s",
+   "per": 1
+  },
+  "solve": {
+   "hh_ms": 121.5,
+   "note": "40x40 Gauss solve, 120-123 ms (3 runs timed)",
+   "per": 3
+  },
+  "sum": {
+   "hh_ms": 235.0,
+   "note": "luaSum(200000), 230-240 ms",
+   "per": 1
+  }
+ },
+ "results": {
+  "hkey": {
+   "counts": {
+    "alloc": {
+     "bytes": 2206854,
+     "calls": 26951
+    },
+    "cf": {
+     "collectgarbage": {
+      "n": 14,
+      "units": 0
+     },
+     "event": {
+      "n": 24,
+      "units": 0
+     },
+     "getmetatable": {
+      "n": 12,
+      "units": 0
+     },
+     "ipairs": {
+      "n": 1030,
+      "units": 0
+     },
+     "math.abs": {
+      "n": 1316,
+      "units": 0
+     },
+     "math.floor": {
+      "n": 4484,
+      "units": 0
+     },
+     "math.log10": {
+      "n": 1047,
+      "units": 0
+     },
+     "math.max": {
+      "n": 316,
+      "units": 0
+     },
+     "math.min": {
+      "n": 122,
+      "units": 0
+     },
+     "next": {
+      "n": 24,
+      "units": 0
+     },
+     "pairs": {
+      "n": 13,
+      "units": 0
+     },
+     "pcall": {
+      "n": 108,
+      "units": 0
+     },
+     "platform.window.invalidate": {
+      "n": 12,
+      "units": 0
+     },
+     "rawget": {
+      "n": 63,
+      "units": 0
+     },
+     "setmetatable": {
+      "n": 10,
+      "units": 0
+     },
+     "string.find": {
+      "n": 910,
+      "units": 4399
+     },
+     "string.format": {
+      "n": 2631,
+      "units": 32660
+     },
+     "string.gmatch": {
+      "n": 56,
+      "units": 5256
+     },
+     "string.gsub": {
+      "n": 885,
+      "units": 16683
+     },
+     "string.match": {
+      "n": 695,
+      "units": 3125
+     },
+     "string.sub": {
+      "n": 1123,
+      "units": 6842
+     },
+     "table.concat": {
+      "n": 304,
+      "units": 839
+     },
+     "table.insert": {
+      "n": 2140,
+      "units": 76579
+     },
+     "table.sort": {
+      "n": 276,
+      "units": 891
+     },
+     "timer.getMilliSecCounter": {
+      "n": 36,
+      "units": 0
+     },
+     "tonumber": {
+      "n": 1144,
+      "units": 0
+     },
+     "tostring": {
+      "n": 411,
+      "units": 13354
+     },
+     "type": {
+      "n": 580,
+      "units": 0
+     }
+    },
+    "draw": {
+     "drawLine": {
+      "gl": 0,
+      "n": 38,
+      "px": 12072
+     },
+     "drawPolyLine": {
+      "gl": 0,
+      "n": 12,
+      "px": 372
+     },
+     "drawString": {
+      "gl": 4256,
+      "n": 228,
+      "px": 143503
+     },
+     "fillPolygon": {
+      "gl": 0,
+      "n": 48,
+      "px": 504
+     },
+     "fillRect": {
+      "gl": 0,
+      "n": 386,
+      "px": 1858144
+     },
+     "frame": {
+      "gl": 0,
+      "n": 12,
+      "px": 808992
+     },
+     "getStringHeight": {
+      "gl": 0,
+      "n": 60,
+      "px": 0
+     },
+     "getStringWidth": {
+      "gl": 22539,
+      "n": 637,
+      "px": 0
+     },
+     "setColorRGB": {
+      "gl": 0,
+      "n": 576,
+      "px": 0
+     },
+     "setFont": {
+      "gl": 0,
+      "n": 376,
+      "px": 0
+     }
+    },
+    "misc": {
+     "GC_UNIT": 5539688,
+     "NUM2STR": 2154,
+     "REHASH_ELEM": 22229,
+     "STR2NUM": 2288
+    },
+    "nx": {
+     "ADD": 14526,
+     "CONCAT_BYTE": 31854,
+     "DIV": 4632,
+     "EQ": 7620,
+     "FORLOOP": 121335,
+     "FORPREP": 280,
+     "LE": 121155,
+     "LT": 281438,
+     "MOD": 402,
+     "MUL": 2252,
+     "NEWTABLE_SLOT": 15751,
+     "POW": 287,
+     "SUB": 273544,
+     "UNM": 10042
+    },
+    "op": {
+     "ADD": 14526,
+     "CALL": 67259,
+     "CLOSE": 0,
+     "CLOSURE": 187,
+     "CONCAT": 1968,
+     "DIV": 4632,
+     "EQ": 14468,
+     "FORLOOP": 121335,
+     "FORPREP": 280,
+     "GETGLOBAL": 34842,
+     "GETTABLE": 263042,
+     "GETUPVAL": 83324,
+     "JMP": 38446,
+     "LE": 121155,
+     "LEN": 3068,
+     "LOADBOOL": 40410,
+     "LOADK": 14189,
+     "LOADNIL": 596,
+     "LT": 281438,
+     "MOD": 402,
+     "MOVE": 156111,
+     "MUL": 2252,
+     "NEWTABLE": 4708,
+     "NOT": 0,
+     "POW": 287,
+     "RETURN": 45792,
+     "SELF": 2445,
+     "SETGLOBAL": 0,
+     "SETLIST": 407,
+     "SETTABLE": 22963,
+     "SETUPVAL": 152,
+     "SUB": 273544,
+     "TAILCALL": 1502,
+     "TEST": 54818,
+     "TESTSET": 2069,
+     "TFORLOOP": 4321,
+     "UNM": 10042,
+     "VARARG": 36
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  },
+  "home": {
+   "counts": {
+    "alloc": {
+     "bytes": 125847,
+     "calls": 1566
+    },
+    "cf": {
+     "event": {
+      "n": 1,
+      "units": 0
+     },
+     "getmetatable": {
+      "n": 1,
+      "units": 0
+     },
+     "ipairs": {
+      "n": 3,
+      "units": 0
+     },
+     "math.ceil": {
+      "n": 1,
+      "units": 0
+     },
+     "math.floor": {
+      "n": 366,
+      "units": 0
+     },
+     "math.max": {
+      "n": 106,
+      "units": 0
+     },
+     "math.min": {
+      "n": 44,
+      "units": 0
+     },
+     "pcall": {
+      "n": 5,
+      "units": 0
+     },
+     "rawget": {
+      "n": 2,
+      "units": 0
+     },
+     "timer.getMilliSecCounter": {
+      "n": 2,
+      "units": 0
+     },
+     "tostring": {
+      "n": 51,
+      "units": 378
+     },
+     "type": {
+      "n": 10,
+      "units": 0
+     }
+    },
+    "draw": {
+     "drawLine": {
+      "gl": 0,
+      "n": 7,
+      "px": 1010
+     },
+     "drawPolyLine": {
+      "gl": 0,
+      "n": 1,
+      "px": 273
+     },
+     "drawString": {
+      "gl": 337,
+      "n": 51,
+      "px": 10182
+     },
+     "fillArc": {
+      "gl": 0,
+      "n": 4,
+      "px": 208
+     },
+     "fillPolygon": {
+      "gl": 0,
+      "n": 4,
+      "px": 42
+     },
+     "fillRect": {
+      "gl": 0,
+      "n": 121,
+      "px": 186223
+     },
+     "frame": {
+      "gl": 0,
+      "n": 1,
+      "px": 67416
+     },
+     "getStringHeight": {
+      "gl": 0,
+      "n": 5,
+      "px": 0
+     },
+     "setColorRGB": {
+      "gl": 0,
+      "n": 118,
+      "px": 0
+     },
+     "setFont": {
+      "gl": 0,
+      "n": 82,
+      "px": 0
+     }
+    },
+    "misc": {
+     "GC_UNIT": 244300,
+     "NUM2STR": 83,
+     "REHASH_ELEM": 688,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 585,
+     "CONCAT_BYTE": 17,
+     "DIV": 188,
+     "EQ": 272,
+     "FORLOOP": 17,
+     "FORPREP": 1,
+     "LE": 66,
+     "LT": 40,
+     "MOD": 16,
+     "MUL": 75,
+     "NEWTABLE_SLOT": 56,
+     "POW": 0,
+     "SUB": 401,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 585,
+     "CALL": 1609,
+     "CLOSE": 0,
+     "CLOSURE": 2,
+     "CONCAT": 1,
+     "DIV": 188,
+     "EQ": 961,
+     "FORLOOP": 17,
+     "FORPREP": 1,
+     "GETGLOBAL": 2604,
+     "GETTABLE": 3134,
+     "GETUPVAL": 7,
+     "JMP": 192,
+     "LE": 66,
+     "LEN": 4,
+     "LOADBOOL": 59,
+     "LOADK": 619,
+     "LOADNIL": 29,
+     "LT": 40,
+     "MOD": 16,
+     "MOVE": 2745,
+     "MUL": 75,
+     "NEWTABLE": 12,
+     "NOT": 1,
+     "POW": 0,
+     "RETURN": 679,
+     "SELF": 396,
+     "SETGLOBAL": 0,
+     "SETLIST": 12,
+     "SETTABLE": 343,
+     "SETUPVAL": 0,
+     "SUB": 401,
+     "TAILCALL": 50,
+     "TEST": 1021,
+     "TESTSET": 431,
+     "TFORLOOP": 18,
+     "UNM": 0,
+     "VARARG": 0
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  },
+  "index": {
+   "counts": {
+    "alloc": {
+     "bytes": 631438,
+     "calls": 6542
+    },
+    "cf": {
+     "event": {
+      "n": 1,
+      "units": 0
+     },
+     "loadstring": {
+      "n": 1,
+      "units": 7345
+     },
+     "setmetatable": {
+      "n": 2805,
+      "units": 0
+     },
+     "timer.getMilliSecCounter": {
+      "n": 4,
+      "units": 0
+     },
+     "type": {
+      "n": 8,
+      "units": 0
+     }
+    },
+    "draw": {},
+    "misc": {
+     "GC_UNIT": 0,
+     "NUM2STR": 0,
+     "REHASH_ELEM": 11632,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 5,
+     "CONCAT_BYTE": 6,
+     "DIV": 1,
+     "EQ": 0,
+     "FORLOOP": 2843,
+     "FORPREP": 2,
+     "LE": 0,
+     "LT": 2805,
+     "MOD": 0,
+     "MUL": 0,
+     "NEWTABLE_SLOT": 5621,
+     "POW": 0,
+     "SUB": 2,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 5,
+     "CALL": 2820,
+     "CLOSE": 0,
+     "CLOSURE": 28,
+     "CONCAT": 1,
+     "DIV": 1,
+     "EQ": 8,
+     "FORLOOP": 2843,
+     "FORPREP": 2,
+     "GETGLOBAL": 8502,
+     "GETTABLE": 79,
+     "GETUPVAL": 14,
+     "JMP": 2805,
+     "LE": 0,
+     "LEN": 3,
+     "LOADBOOL": 1,
+     "LOADK": 17,
+     "LOADNIL": 2810,
+     "LT": 2805,
+     "MOD": 0,
+     "MOVE": 2812,
+     "MUL": 0,
+     "NEWTABLE": 2825,
+     "NOT": 0,
+     "POW": 0,
+     "RETURN": 7,
+     "SELF": 0,
+     "SETGLOBAL": 15,
+     "SETLIST": 1,
+     "SETTABLE": 8479,
+     "SETUPVAL": 0,
+     "SUB": 2,
+     "TAILCALL": 4,
+     "TEST": 23,
+     "TESTSET": 0,
+     "TFORLOOP": 0,
+     "UNM": 0,
+     "VARARG": 0
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  },
+  "k8": {
+   "counts": {
+    "alloc": {
+     "bytes": 5531505,
+     "calls": 50634
+    },
+    "cf": {
+     "collectgarbage": {
+      "n": 3,
+      "units": 0
+     },
+     "event": {
+      "n": 2,
+      "units": 0
+     },
+     "getmetatable": {
+      "n": 1,
+      "units": 0
+     },
+     "ipairs": {
+      "n": 3663,
+      "units": 0
+     },
+     "math.abs": {
+      "n": 91866,
+      "units": 0
+     },
+     "math.floor": {
+      "n": 88147,
+      "units": 0
+     },
+     "math.log10": {
+      "n": 24,
+      "units": 0
+     },
+     "math.max": {
+      "n": 5847,
+      "units": 0
+     },
+     "math.min": {
+      "n": 124,
+      "units": 0
+     },
+     "math.sqrt": {
+      "n": 277,
+      "units": 0
+     },
+     "next": {
+      "n": 2,
+      "units": 0
+     },
+     "pairs": {
+      "n": 554,
+      "units": 0
+     },
+     "pcall": {
+      "n": 9,
+      "units": 0
+     },
+     "platform.window.invalidate": {
+      "n": 1,
+      "units": 0
+     },
+     "rawget": {
+      "n": 8,
+      "units": 0
+     },
+     "string.find": {
+      "n": 247,
+      "units": 1225
+     },
+     "string.format": {
+      "n": 24,
+      "units": 280
+     },
+     "string.gmatch": {
+      "n": 43,
+      "units": 1594
+     },
+     "string.gsub": {
+      "n": 242,
+      "units": 6140
+     },
+     "string.match": {
+      "n": 400,
+      "units": 2140
+     },
+     "string.rep": {
+      "n": 2,
+      "units": 22
+     },
+     "string.sub": {
+      "n": 105,
+      "units": 5136
+     },
+     "string.upper": {
+      "n": 10,
+      "units": 8
+     },
+     "table.concat": {
+      "n": 106,
+      "units": 321
+     },
+     "table.insert": {
+      "n": 32,
+      "units": 179
+     },
+     "table.remove": {
+      "n": 1,
+      "units": 26
+     },
+     "table.sort": {
+      "n": 309,
+      "units": 56041
+     },
+     "timer.getMilliSecCounter": {
+      "n": 344,
+      "units": 0
+     },
+     "tonumber": {
+      "n": 18646,
+      "units": 0
+     },
+     "tostring": {
+      "n": 151,
+      "units": 1668
+     },
+     "type": {
+      "n": 2494,
+      "units": 0
+     }
+    },
+    "draw": {
+     "drawLine": {
+      "gl": 0,
+      "n": 6,
+      "px": 983
+     },
+     "drawString": {
+      "gl": 319,
+      "n": 17,
+      "px": 13259
+     },
+     "fillPolygon": {
+      "gl": 0,
+      "n": 4,
+      "px": 42
+     },
+     "fillRect": {
+      "gl": 0,
+      "n": 46,
+      "px": 196089
+     },
+     "frame": {
+      "gl": 0,
+      "n": 1,
+      "px": 67416
+     },
+     "getStringHeight": {
+      "gl": 0,
+      "n": 5,
+      "px": 0
+     },
+     "getStringWidth": {
+      "gl": 9527,
+      "n": 210,
+      "px": 0
+     },
+     "setColorRGB": {
+      "gl": 0,
+      "n": 58,
+      "px": 0
+     },
+     "setFont": {
+      "gl": 0,
+      "n": 31,
+      "px": 0
+     }
+    },
+    "misc": {
+     "GC_UNIT": 7569880,
+     "NUM2STR": 96,
+     "REHASH_ELEM": 349804,
+     "STR2NUM": 37292
+    },
+    "nx": {
+     "ADD": 75719,
+     "CONCAT_BYTE": 16212,
+     "DIV": 116079,
+     "EQ": 131497,
+     "FORLOOP": 255964,
+     "FORPREP": 23371,
+     "LE": 4358,
+     "LT": 146629,
+     "MOD": 88290,
+     "MUL": 16842,
+     "NEWTABLE_SLOT": 10351,
+     "POW": 41,
+     "SUB": 12072,
+     "UNM": 6382
+    },
+    "op": {
+     "ADD": 75719,
+     "CALL": 256578,
+     "CLOSE": 43,
+     "CLOSURE": 1522,
+     "CONCAT": 564,
+     "DIV": 116079,
+     "EQ": 196892,
+     "FORLOOP": 255964,
+     "FORPREP": 23371,
+     "GETGLOBAL": 227328,
+     "GETTABLE": 768092,
+     "GETUPVAL": 229682,
+     "JMP": 19848,
+     "LE": 4358,
+     "LEN": 22567,
+     "LOADBOOL": 58203,
+     "LOADK": 56775,
+     "LOADNIL": 3112,
+     "LT": 146629,
+     "MOD": 88290,
+     "MOVE": 244722,
+     "MUL": 16842,
+     "NEWTABLE": 9191,
+     "NOT": 1,
+     "POW": 41,
+     "RETURN": 94689,
+     "SELF": 384,
+     "SETGLOBAL": 0,
+     "SETLIST": 788,
+     "SETTABLE": 156717,
+     "SETUPVAL": 150,
+     "SUB": 12072,
+     "TAILCALL": 338,
+     "TEST": 66510,
+     "TESTSET": 450,
+     "TFORLOOP": 54798,
+     "UNM": 6382,
+     "VARARG": 3
+    }
+   },
+   "ms": 4000.0,
+   "reply_ms": 0.0
+  },
+  "mesh": {
+   "counts": {
+    "alloc": {
+     "bytes": 7256,
+     "calls": 44
+    },
+    "cf": {
+     "event": {
+      "n": 1,
+      "units": 0
+     },
+     "math.abs": {
+      "n": 4371,
+      "units": 0
+     }
+    },
+    "draw": {},
+    "misc": {
+     "GC_UNIT": 0,
+     "NUM2STR": 0,
+     "REHASH_ELEM": 461,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 1902,
+     "CONCAT_BYTE": 0,
+     "DIV": 1488,
+     "EQ": 1491,
+     "FORLOOP": 10654,
+     "FORPREP": 892,
+     "LE": 93,
+     "LT": 5178,
+     "MOD": 0,
+     "MUL": 4320,
+     "NEWTABLE_SLOT": 0,
+     "POW": 0,
+     "SUB": 4317,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 1902,
+     "CALL": 4374,
+     "CLOSE": 0,
+     "CLOSURE": 0,
+     "CONCAT": 0,
+     "DIV": 1488,
+     "EQ": 1491,
+     "FORLOOP": 10654,
+     "FORPREP": 892,
+     "GETGLOBAL": 4375,
+     "GETTABLE": 24232,
+     "GETUPVAL": 6,
+     "JMP": 0,
+     "LE": 93,
+     "LEN": 1,
+     "LOADBOOL": 0,
+     "LOADK": 1092,
+     "LOADNIL": 0,
+     "LT": 5178,
+     "MOD": 0,
+     "MOVE": 1809,
+     "MUL": 4320,
+     "NEWTABLE": 6,
+     "NOT": 0,
+     "POW": 0,
+     "RETURN": 4,
+     "SELF": 0,
+     "SETGLOBAL": 0,
+     "SETLIST": 0,
+     "SETTABLE": 4086,
+     "SETUPVAL": 0,
+     "SUB": 4317,
+     "TAILCALL": 1,
+     "TEST": 0,
+     "TESTSET": 0,
+     "TFORLOOP": 0,
+     "UNM": 0,
+     "VARARG": 0
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  },
+  "oldidx": {
+   "counts": {
+    "alloc": {
+     "bytes": 38066306,
+     "calls": 218828
+    },
+    "cf": {
+     "event": {
+      "n": 1,
+      "units": 0
+     },
+     "ipairs": {
+      "n": 5621,
+      "units": 0
+     },
+     "pairs": {
+      "n": 2806,
+      "units": 0
+     },
+     "rawget": {
+      "n": 49088,
+      "units": 0
+     },
+     "rawset": {
+      "n": 11220,
+      "units": 0
+     },
+     "string.byte": {
+      "n": 386705,
+      "units": 442815
+     },
+     "string.find": {
+      "n": 39270,
+      "units": 1028192
+     },
+     "string.gmatch": {
+      "n": 32360,
+      "units": 1609538
+     },
+     "string.gsub": {
+      "n": 3741,
+      "units": 2103518
+     },
+     "string.lower": {
+      "n": 29554,
+      "units": 2222198
+     },
+     "string.match": {
+      "n": 468,
+      "units": 8611
+     },
+     "string.sub": {
+      "n": 16272,
+      "units": 397594
+     },
+     "string.upper": {
+      "n": 3560,
+      "units": 13092
+     },
+     "table.concat": {
+      "n": 8415,
+      "units": 285993
+     },
+     "table.sort": {
+      "n": 1,
+      "units": 116214
+     }
+    },
+    "draw": {},
+    "misc": {
+     "GC_UNIT": 23285780,
+     "NUM2STR": 0,
+     "REHASH_ELEM": 1806774,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 1257184,
+     "CONCAT_BYTE": 83419,
+     "DIV": 8536,
+     "EQ": 3560,
+     "FORLOOP": 31994,
+     "FORPREP": 8415,
+     "LE": 541428,
+     "LT": 555191,
+     "MOD": 8536,
+     "MUL": 354952,
+     "NEWTABLE_SLOT": 0,
+     "POW": 0,
+     "SUB": 619167,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 1257184,
+     "CALL": 753081,
+     "CLOSE": 2805,
+     "CLOSURE": 3742,
+     "CONCAT": 7502,
+     "DIV": 8536,
+     "EQ": 56387,
+     "FORLOOP": 31994,
+     "FORPREP": 8415,
+     "GETGLOBAL": 162575,
+     "GETTABLE": 1207514,
+     "GETUPVAL": 2599919,
+     "JMP": 428899,
+     "LE": 541428,
+     "LEN": 153398,
+     "LOADBOOL": 152148,
+     "LOADK": 315367,
+     "LOADNIL": 199861,
+     "LT": 555191,
+     "MOD": 8536,
+     "MOVE": 1057271,
+     "MUL": 354952,
+     "NEWTABLE": 25144,
+     "NOT": 0,
+     "POW": 0,
+     "RETURN": 201402,
+     "SELF": 0,
+     "SETGLOBAL": 2,
+     "SETLIST": 0,
+     "SETTABLE": 625713,
+     "SETUPVAL": 14034,
+     "SUB": 619167,
+     "TAILCALL": 106204,
+     "TEST": 1024265,
+     "TESTSET": 8490,
+     "TFORLOOP": 431155,
+     "UNM": 0,
+     "VARARG": 0
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  },
+  "open": {
+   "counts": {
+    "alloc": {
+     "bytes": 485068,
+     "calls": 4750
+    },
+    "cf": {
+     "event": {
+      "n": 4,
+      "units": 0
+     },
+     "getmetatable": {
+      "n": 2,
+      "units": 0
+     },
+     "ipairs": {
+      "n": 14,
+      "units": 0
+     },
+     "math.ceil": {
+      "n": 1,
+      "units": 0
+     },
+     "math.floor": {
+      "n": 368,
+      "units": 0
+     },
+     "math.max": {
+      "n": 108,
+      "units": 0
+     },
+     "math.min": {
+      "n": 45,
+      "units": 0
+     },
+     "next": {
+      "n": 3,
+      "units": 0
+     },
+     "pairs": {
+      "n": 5,
+      "units": 0
+     },
+     "pcall": {
+      "n": 11,
+      "units": 0
+     },
+     "platform.window.invalidate": {
+      "n": 1,
+      "units": 0
+     },
+     "rawget": {
+      "n": 9,
+      "units": 0
+     },
+     "setmetatable": {
+      "n": 3,
+      "units": 0
+     },
+     "string.gmatch": {
+      "n": 39,
+      "units": 3786
+     },
+     "timer.getMilliSecCounter": {
+      "n": 4,
+      "units": 0
+     },
+     "timer.start": {
+      "n": 1,
+      "units": 0
+     },
+     "tostring": {
+      "n": 51,
+      "units": 371
+     },
+     "type": {
+      "n": 142,
+      "units": 0
+     }
+    },
+    "draw": {
+     "drawLine": {
+      "gl": 0,
+      "n": 7,
+      "px": 1010
+     },
+     "drawPolyLine": {
+      "gl": 0,
+      "n": 1,
+      "px": 341
+     },
+     "drawString": {
+      "gl": 331,
+      "n": 51,
+      "px": 10013
+     },
+     "fillArc": {
+      "gl": 0,
+      "n": 4,
+      "px": 208
+     },
+     "fillPolygon": {
+      "gl": 0,
+      "n": 4,
+      "px": 42
+     },
+     "fillRect": {
+      "gl": 0,
+      "n": 121,
+      "px": 185695
+     },
+     "frame": {
+      "gl": 0,
+      "n": 1,
+      "px": 67416
+     },
+     "getStringHeight": {
+      "gl": 0,
+      "n": 5,
+      "px": 0
+     },
+     "getStringWidth": {
+      "gl": 380,
+      "n": 54,
+      "px": 0
+     },
+     "setColorRGB": {
+      "gl": 0,
+      "n": 118,
+      "px": 0
+     },
+     "setFont": {
+      "gl": 0,
+      "n": 82,
+      "px": 0
+     }
+    },
+    "misc": {
+     "GC_UNIT": 0,
+     "NUM2STR": 83,
+     "REHASH_ELEM": 5357,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 1249,
+     "CONCAT_BYTE": 1145,
+     "DIV": 193,
+     "EQ": 274,
+     "FORLOOP": 112,
+     "FORPREP": 8,
+     "LE": 72,
+     "LT": 97,
+     "MOD": 16,
+     "MUL": 76,
+     "NEWTABLE_SLOT": 3952,
+     "POW": 0,
+     "SUB": 413,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 1249,
+     "CALL": 2192,
+     "CLOSE": 152,
+     "CLOSURE": 444,
+     "CONCAT": 51,
+     "DIV": 193,
+     "EQ": 1415,
+     "FORLOOP": 112,
+     "FORPREP": 8,
+     "GETGLOBAL": 4113,
+     "GETTABLE": 5449,
+     "GETUPVAL": 374,
+     "JMP": 253,
+     "LE": 72,
+     "LEN": 481,
+     "LOADBOOL": 212,
+     "LOADK": 6347,
+     "LOADNIL": 74,
+     "LT": 97,
+     "MOD": 16,
+     "MOVE": 3379,
+     "MUL": 76,
+     "NEWTABLE": 904,
+     "NOT": 1,
+     "POW": 0,
+     "RETURN": 1000,
+     "SELF": 453,
+     "SETGLOBAL": 72,
+     "SETLIST": 531,
+     "SETTABLE": 3956,
+     "SETUPVAL": 0,
+     "SUB": 413,
+     "TAILCALL": 57,
+     "TEST": 1855,
+     "TESTSET": 553,
+     "TFORLOOP": 661,
+     "UNM": 0,
+     "VARARG": 2
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0,
+   "source_bytes": 1735841
+  },
+  "solve": {
+   "counts": {
+    "alloc": {
+     "bytes": 144728,
+     "calls": 1010
+    },
+    "cf": {
+     "event": {
+      "n": 1,
+      "units": 0
+     },
+     "math.abs": {
+      "n": 2500,
+      "units": 0
+     },
+     "math.max": {
+      "n": 40,
+      "units": 0
+     },
+     "type": {
+      "n": 41,
+      "units": 0
+     }
+    },
+    "draw": {},
+    "misc": {
+     "GC_UNIT": 185456,
+     "NUM2STR": 0,
+     "REHASH_ELEM": 16979,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 2940,
+     "CONCAT_BYTE": 0,
+     "DIV": 2460,
+     "EQ": 2340,
+     "FORLOOP": 81354,
+     "FORPREP": 2831,
+     "LE": 0,
+     "LT": 2460,
+     "MOD": 0,
+     "MUL": 68640,
+     "NEWTABLE_SLOT": 0,
+     "POW": 0,
+     "SUB": 68680,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 2940,
+     "CALL": 2584,
+     "CLOSE": 0,
+     "CLOSURE": 0,
+     "CONCAT": 0,
+     "DIV": 2460,
+     "EQ": 2381,
+     "FORLOOP": 81354,
+     "FORPREP": 2831,
+     "GETGLOBAL": 2582,
+     "GETTABLE": 157601,
+     "GETUPVAL": 10,
+     "JMP": 0,
+     "LE": 0,
+     "LEN": 3,
+     "LOADBOOL": 0,
+     "LOADK": 2965,
+     "LOADNIL": 0,
+     "LT": 2460,
+     "MOD": 0,
+     "MOVE": 3035,
+     "MUL": 68640,
+     "NEWTABLE": 126,
+     "NOT": 0,
+     "POW": 0,
+     "RETURN": 4,
+     "SELF": 0,
+     "SETGLOBAL": 0,
+     "SETLIST": 0,
+     "SETTABLE": 71700,
+     "SETUPVAL": 0,
+     "SUB": 68680,
+     "TAILCALL": 2,
+     "TEST": 0,
+     "TESTSET": 0,
+     "TFORLOOP": 0,
+     "UNM": 0,
+     "VARARG": 0
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  },
+  "sum": {
+   "counts": {
+    "alloc": {
+     "bytes": 80,
+     "calls": 2
+    },
+    "cf": {
+     "event": {
+      "n": 1,
+      "units": 0
+     }
+    },
+    "draw": {},
+    "misc": {
+     "GC_UNIT": 0,
+     "NUM2STR": 0,
+     "REHASH_ELEM": 2,
+     "STR2NUM": 0
+    },
+    "nx": {
+     "ADD": 200000,
+     "CONCAT_BYTE": 0,
+     "DIV": 0,
+     "EQ": 0,
+     "FORLOOP": 200001,
+     "FORPREP": 1,
+     "LE": 0,
+     "LT": 0,
+     "MOD": 0,
+     "MUL": 0,
+     "NEWTABLE_SLOT": 0,
+     "POW": 0,
+     "SUB": 0,
+     "UNM": 0
+    },
+    "op": {
+     "ADD": 200000,
+     "CALL": 0,
+     "CLOSE": 0,
+     "CLOSURE": 0,
+     "CONCAT": 0,
+     "DIV": 0,
+     "EQ": 0,
+     "FORLOOP": 200001,
+     "FORPREP": 1,
+     "GETGLOBAL": 1,
+     "GETTABLE": 1,
+     "GETUPVAL": 1,
+     "JMP": 0,
+     "LE": 0,
+     "LEN": 0,
+     "LOADBOOL": 0,
+     "LOADK": 4,
+     "LOADNIL": 0,
+     "LT": 0,
+     "MOD": 0,
+     "MOVE": 1,
+     "MUL": 0,
+     "NEWTABLE": 0,
+     "NOT": 0,
+     "POW": 0,
+     "RETURN": 1,
+     "SELF": 0,
+     "SETGLOBAL": 0,
+     "SETLIST": 0,
+     "SETTABLE": 0,
+     "SETUPVAL": 0,
+     "SUB": 0,
+     "TAILCALL": 2,
+     "TEST": 0,
+     "TESTSET": 0,
+     "TFORLOOP": 0,
+     "UNM": 0,
+     "VARARG": 0
+    }
+   },
+   "ms": 0.0,
+   "reply_ms": 0.0
+  }
+ }
+}

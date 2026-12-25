@@ -1,0 +1,296 @@
+diff -ruN core/lua-5.1.5.orig/src/Makefile core/lua-5.1.5/src/Makefile
+--- core/lua-5.1.5.orig/src/Makefile	2026-12-24 22:04:36
++++ core/lua-5.1.5/src/Makefile	2026-12-24 22:04:36
+@@ -23,7 +23,7 @@
+ PLATS= aix ansi bsd freebsd generic linux macosx mingw posix solaris
+ 
+ LUA_A=	liblua.a
+-CORE_O=	lapi.o lcode.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o \
++CORE_O=	lnspemu.o lapi.o lcode.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o \
+ 	lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o ltm.o  \
+ 	lundump.o lvm.o lzio.o
+ LIB_O=	lauxlib.o lbaselib.o ldblib.o liolib.o lmathlib.o loslib.o ltablib.o \
+diff -ruN core/lua-5.1.5.orig/src/lfunc.c core/lua-5.1.5/src/lfunc.c
+--- core/lua-5.1.5.orig/src/lfunc.c	2026-12-24 21:25:26
++++ core/lua-5.1.5/src/lfunc.c	2026-12-24 21:26:31
+@@ -17,6 +17,7 @@
+ #include "lmem.h"
+ #include "lobject.h"
+ #include "lstate.h"
++#include "lnspemu.h"
+ 
+ 
+ 
+@@ -134,6 +135,7 @@
+   f->linedefined = 0;
+   f->lastlinedefined = 0;
+   f->source = NULL;
++  f->nsp_host = (lu_byte)(nsp_compiling_host != 0);  /* nspemu */
+   return f;
+ }
+ 
+diff -ruN core/lua-5.1.5.orig/src/lgc.c core/lua-5.1.5/src/lgc.c
+--- core/lua-5.1.5.orig/src/lgc.c	2026-12-24 21:25:26
++++ core/lua-5.1.5/src/lgc.c	2026-12-24 21:26:31
+@@ -21,6 +21,7 @@
+ #include "lstring.h"
+ #include "ltable.h"
+ #include "ltm.h"
++#include "lnspemu.h"
+ 
+ 
+ #define GCSTEPSIZE	1024u
+@@ -553,7 +554,13 @@
+ }
+ 
+ 
+-static l_mem singlestep (lua_State *L) {
++static l_mem singlestep_ (lua_State *L);
++static l_mem singlestep (lua_State *L) {  /* nspemu: charge GC work units */
++  l_mem w = singlestep_(L);
++  if (w > 0) nsp_misc(NSPM_GC_UNIT, (nsp_u64)w);
++  return w;
++}
++static l_mem singlestep_ (lua_State *L) {
+   global_State *g = G(L);
+   /*lua_checkmemory(L);*/
+   switch (g->gcstate) {
+diff -ruN core/lua-5.1.5.orig/src/lnspemu.c core/lua-5.1.5/src/lnspemu.c
+--- core/lua-5.1.5.orig/src/lnspemu.c	1969-12-31 18:00:00
++++ core/lua-5.1.5/src/lnspemu.c	2026-12-24 21:26:31
+@@ -0,0 +1,10 @@
++/* lnspemu.c -- nspemu patch: the cycle counter and the cost tables (see lnspemu.h) */
++#include "lnspemu.h"
++nsp_u64 nsp_cycles = 0;
++int nsp_charge_on = 0;
++int nsp_compiling_host = 0;
++nsp_u32 nsp_op_cost[NSP_NOPS], nsp_zero_cost[NSP_NOPS];
++nsp_u32 nsp_num_extra[NSPX_N], nsp_zero_extra[NSPX_N];
++nsp_u32 nsp_misc_cost[NSPM_N];
++nsp_u64 nsp_op_count[NSP_NOPS], nsp_num_count[NSPX_N], nsp_misc_count[NSPM_N];
++nsp_u64 nsp_dummy_count[NSP_NOPS + NSPX_N];
+diff -ruN core/lua-5.1.5.orig/src/lnspemu.h core/lua-5.1.5/src/lnspemu.h
+--- core/lua-5.1.5.orig/src/lnspemu.h	1969-12-31 18:00:00
++++ core/lua-5.1.5/src/lnspemu.h	2026-12-24 21:26:31
+@@ -0,0 +1,45 @@
++/*
++** lnspemu.h -- nspemu patch: device cycle counting for the TI-Nspire CX II emulator.
++** One 64-bit cycle counter (396 MHz device clock). The VM adds a per-opcode cost from a
++** table, plus extra cycles for arithmetic and compares on numbers (soft float on the
++** device). Host code (the emulator's own Lua API layer) is not charged: its Protos carry
++** nsp_host = 1 (set while nsp_compiling_host is 1). nsp_charge_on gates every charge: the
++** host sets it while app code runs (handlers, main chunk).
++*/
++#ifndef lnspemu_h
++#define lnspemu_h
++
++typedef unsigned long long nsp_u64;
++typedef unsigned int nsp_u32;
++
++/* extra-cost slots (number operands) and variable-work slots */
++enum {
++  NSPX_ADD, NSPX_SUB, NSPX_MUL, NSPX_DIV, NSPX_MOD, NSPX_POW, NSPX_UNM,
++  NSPX_EQ, NSPX_LT, NSPX_LE, NSPX_FORLOOP, NSPX_FORPREP,
++  NSPX_CONCAT_BYTE,     /* per byte of a concatenation result */
++  NSPX_NEWTABLE_SLOT,   /* per preallocated slot of OP_NEWTABLE */
++  NSPX_N
++};
++/* charges outside the VM loop (counted only while nsp_charge_on) */
++enum {
++  NSPM_REHASH_ELEM,     /* per slot of a table resize */
++  NSPM_NUM2STR,         /* per number -> string conversion */
++  NSPM_STR2NUM,         /* per string -> number coercion */
++  NSPM_GC_UNIT,         /* per GC work unit (singlestep's return value) */
++  NSPM_N
++};
++
++#define NSP_NOPS 64
++extern nsp_u64 nsp_cycles;
++extern int nsp_charge_on;
++extern int nsp_compiling_host;
++extern nsp_u32 nsp_op_cost[NSP_NOPS], nsp_zero_cost[NSP_NOPS];
++extern nsp_u32 nsp_num_extra[NSPX_N], nsp_zero_extra[NSPX_N];
++extern nsp_u32 nsp_misc_cost[NSPM_N];
++extern nsp_u64 nsp_op_count[NSP_NOPS], nsp_num_count[NSPX_N], nsp_misc_count[NSPM_N];
++extern nsp_u64 nsp_dummy_count[NSP_NOPS + NSPX_N];
++
++#define nsp_misc(k, n) do { if (nsp_charge_on) { \
++  nsp_cycles += (nsp_u64)nsp_misc_cost[k] * (nsp_u64)(n); nsp_misc_count[k] += (n); } } while (0)
++
++#endif
+diff -ruN core/lua-5.1.5.orig/src/lobject.h core/lua-5.1.5/src/lobject.h
+--- core/lua-5.1.5.orig/src/lobject.h	2026-12-24 21:25:26
++++ core/lua-5.1.5/src/lobject.h	2026-12-24 21:26:31
+@@ -250,6 +250,7 @@
+   lu_byte numparams;
+   lu_byte is_vararg;
+   lu_byte maxstacksize;
++  lu_byte nsp_host;  /* nspemu: 1 = host (emulator) code, never charged */
+ } Proto;
+ 
+ 
+diff -ruN core/lua-5.1.5.orig/src/ltable.c core/lua-5.1.5/src/ltable.c
+--- core/lua-5.1.5.orig/src/ltable.c	2026-12-24 21:25:26
++++ core/lua-5.1.5/src/ltable.c	2026-12-24 21:26:36
+@@ -33,6 +33,7 @@
+ #include "lobject.h"
+ #include "lstate.h"
+ #include "ltable.h"
++#include "lnspemu.h"
+ 
+ 
+ /*
+@@ -299,6 +300,7 @@
+   int oldasize = t->sizearray;
+   int oldhsize = t->lsizenode;
+   Node *nold = t->node;  /* save old hash ... */
++  nsp_misc(NSPM_REHASH_ELEM, (nsp_u64)(nasize + nhsize + twoto(oldhsize)));  /* nspemu: slots touched */
+   if (nasize > oldasize)  /* array part must grow? */
+     setarrayvector(L, t, nasize);
+   /* create new hash part with appropriate size */
+diff -ruN core/lua-5.1.5.orig/src/lvm.c core/lua-5.1.5/src/lvm.c
+--- core/lua-5.1.5.orig/src/lvm.c	2026-12-24 21:25:26
++++ core/lua-5.1.5/src/lvm.c	2026-12-24 21:27:00
+@@ -25,6 +25,7 @@
+ #include "ltable.h"
+ #include "ltm.h"
+ #include "lvm.h"
++#include "lnspemu.h"
+ 
+ 
+ 
+@@ -36,6 +37,7 @@
+   lua_Number num;
+   if (ttisnumber(obj)) return obj;
+   if (ttisstring(obj) && luaO_str2d(svalue(obj), &num)) {
++    nsp_misc(NSPM_STR2NUM, 1);  /* nspemu */
+     setnvalue(n, num);
+     return n;
+   }
+@@ -51,6 +53,7 @@
+     char s[LUAI_MAXNUMBER2STR];
+     lua_Number n = nvalue(obj);
+     lua_number2str(s, n);
++    nsp_misc(NSPM_NUM2STR, 1);  /* nspemu */
+     setsvalue2s(L, obj, luaS_new(L, s));
+     return 1;
+   }
+@@ -361,11 +364,21 @@
+ #define Protect(x)	{ L->savedpc = pc; {x;}; base = L->base; }
+ 
+ 
++#define NSPX_TM_ADD NSPX_ADD
++#define NSPX_TM_SUB NSPX_SUB
++#define NSPX_TM_MUL NSPX_MUL
++#define NSPX_TM_DIV NSPX_DIV
++#define NSPX_TM_MOD NSPX_MOD
++#define NSPX_TM_POW NSPX_POW
++/* nspemu: extra cycles for a number operation (soft float on the device) */
++#define NSPX(x)	(nsp_cycles += nsp_nx[x], nsp_nc[x]++)
++
+ #define arith_op(op,tm) { \
+         TValue *rb = RKB(i); \
+         TValue *rc = RKC(i); \
+         if (ttisnumber(rb) && ttisnumber(rc)) { \
+           lua_Number nb = nvalue(rb), nc = nvalue(rc); \
++          NSPX(NSPX_##tm); \
+           setnvalue(ra, op(nb, nc)); \
+         } \
+         else \
+@@ -379,16 +392,26 @@
+   StkId base;
+   TValue *k;
+   const Instruction *pc;
++  const nsp_u32 *nsp_oc, *nsp_nx;  /* nspemu: this function's cost tables */
++  nsp_u64 *nsp_cc, *nsp_nc;        /* nspemu: this function's counters */
+  reentry:  /* entry point */
+   lua_assert(isLua(L->ci));
+   pc = L->savedpc;
+   cl = &clvalue(L->ci->func)->l;
+   base = L->base;
+   k = cl->p->k;
++  if (cl->p->nsp_host || !nsp_charge_on) {  /* nspemu: host code is free */
++    nsp_oc = nsp_zero_cost; nsp_nx = nsp_zero_extra;
++    nsp_cc = nsp_dummy_count; nsp_nc = nsp_dummy_count + NSP_NOPS;
++  } else {
++    nsp_oc = nsp_op_cost; nsp_nx = nsp_num_extra;
++    nsp_cc = nsp_op_count; nsp_nc = nsp_num_count;
++  }
+   /* main loop of interpreter */
+   for (;;) {
+     const Instruction i = *pc++;
+     StkId ra;
++    nsp_cycles += nsp_oc[GET_OPCODE(i)]; nsp_cc[GET_OPCODE(i)]++;  /* nspemu */
+     if ((L->hookmask & (LUA_MASKLINE | LUA_MASKCOUNT)) &&
+         (--L->hookcount == 0 || L->hookmask & LUA_MASKLINE)) {
+       traceexec(L, pc);
+@@ -462,6 +485,10 @@
+         int b = GETARG_B(i);
+         int c = GETARG_C(i);
+         sethvalue(L, ra, luaH_new(L, luaO_fb2int(b), luaO_fb2int(c)));
++        {  /* nspemu: per preallocated slot */
++          nsp_u64 ns = (nsp_u64)luaO_fb2int(b) + (nsp_u64)luaO_fb2int(c);
++          nsp_cycles += nsp_nx[NSPX_NEWTABLE_SLOT] * ns; nsp_nc[NSPX_NEWTABLE_SLOT] += ns;
++        }
+         Protect(luaC_checkGC(L));
+         continue;
+       }
+@@ -499,6 +526,7 @@
+         TValue *rb = RB(i);
+         if (ttisnumber(rb)) {
+           lua_Number nb = nvalue(rb);
++          NSPX(NSPX_UNM);  /* nspemu */
+           setnvalue(ra, luai_numunm(nb));
+         }
+         else {
+@@ -536,6 +564,10 @@
+         int c = GETARG_C(i);
+         Protect(luaV_concat(L, c-b+1, c); luaC_checkGC(L));
+         setobjs2s(L, RA(i), base+b);
++        if (ttisstring(base+b)) {  /* nspemu: per byte of the result */
++          size_t nb = tsvalue(base+b)->len;
++          nsp_cycles += (nsp_u64)nsp_nx[NSPX_CONCAT_BYTE] * nb; nsp_nc[NSPX_CONCAT_BYTE] += nb;
++        }
+         continue;
+       }
+       case OP_JMP: {
+@@ -545,6 +577,7 @@
+       case OP_EQ: {
+         TValue *rb = RKB(i);
+         TValue *rc = RKC(i);
++        if (ttisnumber(rb) && ttisnumber(rc)) NSPX(NSPX_EQ);  /* nspemu */
+         Protect(
+           if (equalobj(L, rb, rc) == GETARG_A(i))
+             dojump(L, pc, GETARG_sBx(*pc));
+@@ -553,6 +586,7 @@
+         continue;
+       }
+       case OP_LT: {
++        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) NSPX(NSPX_LT);  /* nspemu */
+         Protect(
+           if (luaV_lessthan(L, RKB(i), RKC(i)) == GETARG_A(i))
+             dojump(L, pc, GETARG_sBx(*pc));
+@@ -561,6 +595,7 @@
+         continue;
+       }
+       case OP_LE: {
++        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) NSPX(NSPX_LE);  /* nspemu */
+         Protect(
+           if (lessequal(L, RKB(i), RKC(i)) == GETARG_A(i))
+             dojump(L, pc, GETARG_sBx(*pc));
+@@ -654,6 +689,7 @@
+       case OP_FORLOOP: {
+         lua_Number step = nvalue(ra+2);
+         lua_Number idx = luai_numadd(nvalue(ra), step); /* increment index */
++        NSPX(NSPX_FORLOOP);  /* nspemu */
+         lua_Number limit = nvalue(ra+1);
+         if (luai_numlt(0, step) ? luai_numle(idx, limit)
+                                 : luai_numle(limit, idx)) {
+@@ -667,6 +703,7 @@
+         const TValue *init = ra;
+         const TValue *plimit = ra+1;
+         const TValue *pstep = ra+2;
++        NSPX(NSPX_FORPREP);  /* nspemu */
+         L->savedpc = pc;  /* next steps may throw errors */
+         if (!tonumber(init, ra))
+           luaG_runerror(L, LUA_QL("for") " initial value must be a number");

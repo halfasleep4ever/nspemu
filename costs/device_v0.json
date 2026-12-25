@@ -1,0 +1,456 @@
+{
+ "alloc": {
+  "per_byte": 2,
+  "per_call": 1154
+ },
+ "cfunc": {
+  "assert": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "clfast.gauss_net": {
+   "call": 20000,
+   "per_unit": 199
+  },
+  "clfast.load": {
+   "call": 3960000,
+   "per_unit": 158
+  },
+  "clfast.save": {
+   "call": 7920000,
+   "per_unit": 673
+  },
+  "clfast.solve": {
+   "call": 20000,
+   "per_unit": 334
+  },
+  "clfast.sum": {
+   "call": 2000,
+   "per_unit": 7
+  },
+  "collectgarbage": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "error": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "event": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "getfenv": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "getmetatable": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "image.new": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "ipairs": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "load": {
+   "call": 300,
+   "per_unit": 40
+  },
+  "loadstring": {
+   "call": 300,
+   "per_unit": 40
+  },
+  "math.abs": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "math.atan": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.ceil": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "math.cos": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.exp": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.floor": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "math.fmod": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.log": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.log10": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.max": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "math.min": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "math.modf": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.pow": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.random": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.sin": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.sqrt": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.tan": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "next": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "pairs": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "pcall": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "platform.window.invalidate": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawequal": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawget": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawset": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "select": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "setfenv": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "setmetatable": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "string.byte": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.char": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.find": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.format": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.gmatch": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.gsub": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.len": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "string.lower": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.match": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.rep": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.reverse": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.split": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.sub": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.upper": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "table.concat": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "table.insert": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "table.maxn": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "table.remove": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "table.sort": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "timer.getMilliSecCounter": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "timer.start": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "timer.stop": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "tonumber": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "tostring": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "type": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "unpack": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "var.recall": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "var.store": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "vm.concat": {
+   "call": 0,
+   "per_unit": 5
+  },
+  "vm.newtable": {
+   "call": 0,
+   "per_unit": 9
+  },
+  "vm.num2str": {
+   "call": 2500,
+   "per_unit": 0
+  },
+  "vm.rehash": {
+   "call": 0,
+   "per_unit": 35
+  },
+  "vm.str2num": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "xpcall": {
+   "call": 300,
+   "per_unit": 0
+  }
+ },
+ "clock_hz": 396000000,
+ "draw": {
+  "clipRect": {
+   "call": 4257,
+   "per_glyph": 0,
+   "per_pixel": 0
+  },
+  "drawArc": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "drawImage": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "drawLine": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "drawPolyLine": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "drawRect": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "drawString": {
+   "call": 63851,
+   "per_glyph": 31926,
+   "per_pixel": 32
+  },
+  "fillArc": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "fillPolygon": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "fillRect": {
+   "call": 63851,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "frame": {
+   "call": 42568,
+   "per_glyph": 0,
+   "per_pixel": 32
+  },
+  "getStringHeight": {
+   "call": 2128,
+   "per_glyph": 0,
+   "per_pixel": 0
+  },
+  "getStringWidth": {
+   "call": 6385,
+   "per_glyph": 64,
+   "per_pixel": 0
+  },
+  "setColorRGB": {
+   "call": 1064,
+   "per_glyph": 0,
+   "per_pixel": 0
+  },
+  "setFont": {
+   "call": 4257,
+   "per_glyph": 0,
+   "per_pixel": 0
+  },
+  "setPen": {
+   "call": 1064,
+   "per_glyph": 0,
+   "per_pixel": 0
+  }
+ },
+ "gc_per_unit": 2,
+ "load": {
+  "fixed_cycles": 118800000,
+  "per_source_byte": 1042
+ },
+ "name": "device_v0 (nspemu first cut, fitted to handheld timing anchors, 2026-12-24)",
+ "notes": "First cut by tools/fit_v0.py: prior class costs (ARM926 + soft-float reasoning) times 6 group scales, 5 fitted by NNLS on the relative error of 7 handheld anchors (sum, 40x40 solve, mesh-30, the open of a 1.72 MB app, an index load, a full-screen repaint, a search loop stopped by its 3 s guard) and lib kept at its prior; hold-outs: one key handler (under 1.4 s), an older index build. Scales: vm 5.499, float 0.746, lib 1.000, mem 0.770, draw 2.128, load 1.042. cfunc pseudo-names: vm.concat (per byte), vm.newtable / vm.rehash (per slot), vm.num2str / vm.str2num (per call); 'event' = per handler call. draw 'frame' = per paint (per_pixel = the painted area). clfast.* from handheld timings of the same C code. Replace with the probe-pack fit (costs/device_fit_*.json) when it exists.",
+ "number_op_extra": {
+  "ADD": 82,
+  "DIV": 313,
+  "EQ": 45,
+  "FORLOOP": 186,
+  "FORPREP": 89,
+  "LE": 52,
+  "LT": 52,
+  "MOD": 522,
+  "MUL": 104,
+  "POW": 2237,
+  "SUB": 86,
+  "UNM": 15
+ },
+ "opcode_cycles": {
+  "ADD": 99,
+  "CALL": 1045,
+  "CLOSE": 220,
+  "CLOSURE": 1650,
+  "CONCAT": 660,
+  "DIV": 99,
+  "EQ": 165,
+  "FORLOOP": 99,
+  "FORPREP": 99,
+  "GETGLOBAL": 385,
+  "GETTABLE": 302,
+  "GETUPVAL": 99,
+  "JMP": 99,
+  "LE": 165,
+  "LEN": 220,
+  "LOADBOOL": 99,
+  "LOADK": 99,
+  "LOADNIL": 99,
+  "LT": 165,
+  "MOD": 99,
+  "MOVE": 99,
+  "MUL": 99,
+  "NEWTABLE": 1430,
+  "NOT": 99,
+  "POW": 99,
+  "RETURN": 605,
+  "SELF": 412,
+  "SETGLOBAL": 495,
+  "SETLIST": 330,
+  "SETTABLE": 385,
+  "SETUPVAL": 99,
+  "SUB": 99,
+  "TAILCALL": 1100,
+  "TEST": 99,
+  "TESTSET": 99,
+  "TFORLOOP": 660,
+  "UNM": 99,
+  "VARARG": 330
+ }
+}

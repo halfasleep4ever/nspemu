@@ -1,0 +1,67 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "api": "2.7",
+  "pd.busy100": "97,10,ok",
+  "pd.busy100_inval": "99,10,ok",
+  "pd.busy2000": "91,10,ok",
+  "pd.busy2000_stop_start_in_paint": "1,20,STALL",
+  "pd.busy2000_stop_start_in_paint.tab_restart": "ok",
+  "pd.busy2000_wait10_inval": "86,10,ok",
+  "pd.busy2000_wait3_inval": "96,20,ok",
+  "pd.busy500": "97,10,ok",
+  "pd.busy500_inval": "94,0,ok",
+  "pd.busy500_inval_start": "1,10,STALL",
+  "pd.busy500_inval_start.tab_restart": "ok",
+  "pd.busy500_start": "95,0,ok",
+  "pd.busy50_inval": "97,10,ok",
+  "pd.inval_only": "96,10,ok",
+  "pd.other_in_timer": "49,20,ok",
+  "pd.p1_exact": "87,0,ok",
+  "pd.paint_busy500": "94,0,ok",
+  "pd.paint_busy500_x3": "96,20,ok",
+  "pd.reset_stall.6": "base,tab_restart ok",
+  "pd.same_in_timer": "94,10,ok",
+  "pd.start_in_paint": "98,10,ok",
+  "pd.stop_in_timer_start_in_paint": "99,10,ok",
+  "pd.stop_start_in_timer": "94,10,ok",
+  "probe": "PD  ",
+  "stalls": "0",
+  "tabs_ok": "0",
+  "total_ms": "48310",
+  "ver": "2"
+ },
+ "missing": [],
+ "npages": 3,
+ "pages_found": [
+  1,
+  2,
+  3
+ ],
+ "payload_bytes": 737,
+ "probe": "PD",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/PD_20261224_222633/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/PD_20261224_222633/page_2.png",
+   "pages": [
+    2
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/PD_20261224_222633/page_3.png",
+   "pages": [
+    3
+   ]
+  }
+ ]
+}
