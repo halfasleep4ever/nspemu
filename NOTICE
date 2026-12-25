@@ -1,0 +1,3 @@
+nspemu includes Lua 5.1.5 (core/lua-5.1.5/, core/lua-5.1.5.orig/ and
+probe/tools/lua_count/), Copyright (C) 1994-2012 Lua.org, PUC-Rio, under the
+MIT license in core/lua-5.1.5/COPYRIGHT.
