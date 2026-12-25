@@ -1,0 +1,1321 @@
+{
+ "cases": {
+  "arc128_360": {
+   "R": 5,
+   "body": "gc:drawArc(5, 5, 128, 128, 0, 360)",
+   "dr": {
+    "drawArc": [
+     1,
+     402,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "arc128_90": {
+   "R": 5,
+   "body": "gc:drawArc(5, 5, 128, 128, 0, 90)",
+   "dr": {
+    "drawArc": [
+     1,
+     101,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "arc32_360": {
+   "R": 5,
+   "body": "gc:drawArc(5, 5, 32, 32, 0, 360)",
+   "dr": {
+    "drawArc": [
+     1,
+     101,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": -0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "arc8_360": {
+   "R": 5,
+   "body": "gc:drawArc(5, 5, 8, 8, 0, 360)",
+   "dr": {
+    "drawArc": [
+     1,
+     25,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "clip2": {
+   "R": 5,
+   "body": "gc:clipRect('set', 0, 0, 100, 100); gc:clipRect('reset')",
+   "dr": {
+    "clipRect": [
+     2,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "color1": {
+   "R": 10,
+   "body": "gc:setColorRGB(0x102030)",
+   "dr": {
+    "setColorRGB:hex": [
+     1,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 10.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "color3": {
+   "R": 10,
+   "body": "gc:setColorRGB(10, 20, 30)",
+   "dr": {
+    "setColorRGB": [
+     1,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": -0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "empty_4": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "misc|CMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_4_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "farc128_180": {
+   "R": 3,
+   "body": "gc:fillArc(5, 5, 128, 128, 0, 180)",
+   "dr": {
+    "fillArc": [
+     1,
+     6434,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 18.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "farc128_360": {
+   "R": 3,
+   "body": "gc:fillArc(5, 5, 128, 128, 0, 360)",
+   "dr": {
+    "fillArc": [
+     1,
+     12868,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 18.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "farc32_360": {
+   "R": 3,
+   "body": "gc:fillArc(5, 5, 32, 32, 0, 360)",
+   "dr": {
+    "fillArc": [
+     1,
+     804,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 18.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "farc8_360": {
+   "R": 3,
+   "body": "gc:fillArc(5, 5, 8, 8, 0, 360)",
+   "dr": {
+    "fillArc": [
+     1,
+     50,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 18.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "fill160x100": {
+   "R": 2,
+   "body": "gc:fillRect(10, 5, 160, 100)",
+   "dr": {
+    "fillRect": [
+     1,
+     16000,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 4.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 8.0,
+    "op|SELF": 2.0
+   },
+   "px": false
+  },
+  "fill16x16": {
+   "R": 10,
+   "body": "gc:fillRect(10, 5, 16, 16)",
+   "dr": {
+    "fillRect": [
+     1,
+     256,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 40.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "fill1x1": {
+   "R": 10,
+   "body": "gc:fillRect(10, 5, 1, 1)",
+   "dr": {
+    "fillRect": [
+     1,
+     1,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 40.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "fill318x212": {
+   "R": 1,
+   "body": "gc:fillRect(0, 0, 318, 212)",
+   "dr": {
+    "fillRect": [
+     1,
+     67416,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 2.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 4.0,
+    "op|SELF": 1.0
+   },
+   "px": false
+  },
+  "fill4x4": {
+   "R": 10,
+   "body": "gc:fillRect(10, 5, 4, 4)",
+   "dr": {
+    "fillRect": [
+     1,
+     16,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 40.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "fill64x64": {
+   "R": 5,
+   "body": "gc:fillRect(10, 5, 64, 64)",
+   "dr": {
+    "fillRect": [
+     1,
+     4096,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "font2": {
+   "R": 5,
+   "body": "gc:setFont('sansserif', 'r', 9); gc:setFont('serif', 'b', 12)",
+   "dr": {
+    "setFont": [
+     2,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 30.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "full_text": {
+   "R": 1,
+   "body": "gc:setColorRGB(255, 255, 255); gc:fillRect(0, 0, 318, 212); gc:setColorRGB(0, 0, 0); for y = 0, 15 do gc:drawString(L, 1, y * 13, 'top') end",
+   "dr": {
+    "drawString": [
+     16,
+     0,
+     832
+    ],
+    "fillRect": [
+     1,
+     67416,
+     0
+    ],
+    "setColorRGB": [
+     2,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "one full-screen repaint of text: 16 lines of 52 characters",
+   "nsp": {
+    "kx|MUL|whole": 15.0,
+    "kx|MUL|zero": 1.0,
+    "misc|CALLSLOT": 38.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 18.0,
+    "nx|FORPREP": 1.0,
+    "nx|MUL": 16.0,
+    "op|CALL": 19.0,
+    "op|FORLOOP": 18.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 45.0,
+    "op|MOVE": 16.0,
+    "op|MUL": 16.0,
+    "op|SELF": 19.0
+   },
+   "px": true
+  },
+  "img16": {
+   "R": 3,
+   "body": "gc:drawImage(I16, 10, 10)",
+   "dr": {
+    "drawImage": [
+     1,
+     256,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 3.0,
+    "op|LOADK": 6.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "img64": {
+   "R": 2,
+   "body": "gc:drawImage(I64, 10, 10)",
+   "dr": {
+    "drawImage": [
+     1,
+     4096,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 4.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 2.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 2.0,
+    "op|LOADK": 4.0,
+    "op|SELF": 2.0
+   },
+   "px": false
+  },
+  "line_d200": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 205, 155)",
+   "dr": {
+    "drawLine": [
+     1,
+     201,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_d64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 69, 69)",
+   "dr": {
+    "drawLine": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_dashed_d64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 69, 69)",
+   "dr": {
+    "drawLine:dashed": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_dashed_h300": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 305, 5)",
+   "dr": {
+    "drawLine:dashed": [
+     1,
+     301,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_dashed_h64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 69, 5)",
+   "dr": {
+    "drawLine:dashed": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_h300": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 305, 5)",
+   "dr": {
+    "drawLine": [
+     1,
+     301,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": -0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_h64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 69, 5)",
+   "dr": {
+    "drawLine": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_h8": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 13, 5)",
+   "dr": {
+    "drawLine": [
+     1,
+     9,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_medium_d64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 69, 69)",
+   "dr": {
+    "drawLine:medium": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_medium_h300": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 305, 5)",
+   "dr": {
+    "drawLine:medium": [
+     1,
+     301,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_medium_h64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 69, 5)",
+   "dr": {
+    "drawLine:medium": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_v200": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 5, 205)",
+   "dr": {
+    "drawLine": [
+     1,
+     201,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "line_v64": {
+   "R": 5,
+   "body": "gc:drawLine(5, 5, 5, 69)",
+   "dr": {
+    "drawLine": [
+     1,
+     65,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "pen2": {
+   "R": 5,
+   "body": "gc:setPen('thin', 'smooth'); gc:setPen('medium', 'dashed')",
+   "dr": {
+    "setPen": [
+     2,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "pline16": {
+   "R": 3,
+   "body": "gc:drawPolyLine(pts)",
+   "dr": {
+    "drawPolyLine": [
+     1,
+     2266,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "pline4": {
+   "R": 3,
+   "body": "gc:drawPolyLine(pts)",
+   "dr": {
+    "drawPolyLine": [
+     1,
+     150,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "poly_oct": {
+   "R": 3,
+   "body": "gc:fillPolygon(pts)",
+   "dr": {
+    "fillPolygon": [
+     1,
+     4480,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "poly_tri_l": {
+   "R": 3,
+   "body": "gc:fillPolygon(pts)",
+   "dr": {
+    "fillPolygon": [
+     1,
+     15700,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "poly_tri_s": {
+   "R": 3,
+   "body": "gc:fillPolygon(pts)",
+   "dr": {
+    "fillPolygon": [
+     1,
+     50,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": false
+  },
+  "rect160x100": {
+   "R": 5,
+   "body": "gc:drawRect(10, 5, 160, 100)",
+   "dr": {
+    "drawRect": [
+     1,
+     520,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "rect32x32": {
+   "R": 5,
+   "body": "gc:drawRect(10, 5, 32, 32)",
+   "dr": {
+    "drawRect": [
+     1,
+     128,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "rect4x4": {
+   "R": 5,
+   "body": "gc:drawRect(10, 5, 4, 4)",
+   "dr": {
+    "drawRect": [
+     1,
+     16,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": -0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 20.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "sh": {
+   "R": 5,
+   "body": "c = gc:getStringHeight(s)",
+   "dr": {
+    "getStringHeight": [
+     1,
+     0,
+     2
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "str12b_32": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     32
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str12b_8": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str24r_1": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString:24": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str24r_32": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString:24": [
+     1,
+     0,
+     32
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str24r_8": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString:24": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str7r_32": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     32
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str9r_1": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str9r_32": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     32
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str9r_8": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "pixels = width x height of the string, from px.<id> (measured on the device)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "sw1": {
+   "R": 5,
+   "body": "c = gc:getStringWidth(s)",
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "sw64": {
+   "R": 5,
+   "body": "c = gc:getStringWidth(s)",
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     64
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "sw8": {
+   "R": 5,
+   "body": "c = gc:getStringWidth(s)",
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P4",
+ "tag": "P4  "
+}

@@ -45,16 +45,21 @@ folder that links works).
 
 No font data is included. The handheld's fonts are not available, and bitmaps rendered from Apple's fonts
 may not be redistributed. Instead, `fonts/make_fonts.m` renders the glyphs on your own Mac with CoreText
-from Helvetica (sans-serif) and Times (serif), 4 styles each, at the handheld's sizes 7, 9, 10, 11, 12
-and 24. `make -C core` runs it once; `make -C core fonts` runs it again. The result, `fonts/glyphs.bin`, is
+from Helvetica (sans-serif) and Times (serif), 4 styles each, at the handheld's sizes 7, 9, 10, 11, 12,
+16 and 24. `make -C core` runs it once; `make -C core fonts` runs it again. The result, `fonts/glyphs.bin`, is
 ignored by git: keep it local.
 
 Without the glyph file, the core prints a message on stderr and draws each character as an outline box at
 the same pen position. Everything else works as before.
 
-Text positions follow advance-width estimates (Helvetica widths x 1.2 px per point, height
-ceil(1.5 x size)), not the handheld's measured metrics. The measured metrics are in
-`docs/DEVICE_FACTS.md` and `probe/results/P6_*.json`.
+Text positions use the handheld's measured metrics: `fonts/metrics.txt` (made from probe P6 by
+`fonts/p6_metrics.py`) holds the advance width of each character 32 to 126 and the line height of all 56
+fonts (2 families x 4 styles x sizes 7, 9, 10, 11, 12, 16 and 24; size 16 = the size-24 widths x 2/3).
+A requested size snaps to those sizes: below 9 gives 7, else the largest size not above it.
+`getStringWidth`, `getStringHeight`, the value `drawString` returns and the pen positions all use them.
+The gc starts in sansserif r 11. The renderer fits each font's pixel size to the measured widths and
+centers each glyph in its measured advance. The glyph shapes are still Helvetica's and Times', not the
+handheld's. `set fonts stub` brings back the older width estimates (the reference stub's).
 
 ## Try it
 
@@ -108,13 +113,21 @@ small Python client.
 
 Settings (`set <key> <value>`):
 
-- `costs <json path>`: the cost table (default `costs/device_v0.json`).
+- `costs <json path>`: the cost table (default `costs/device_fit_v04.json`, fitted per class to the
+  handheld's benchmark rows and to whole-app timings; `costs/device_v0.json` is the first cut, fitted to
+  whole-workload anchors).
+- `cache KB,WAYS,LINE`: the geometry of the data-cache model (default 16,4,32; a table may set its own).
 - `timerres 10|20`: the timer resolution in ms.
-- `heapcap <KB>`: a device-equivalent heap cap (realistic default 24576; 0 = none).
+- `heapcap <KB>`: the device heap, with the malloc overhead (realistic default 27750; 0 = none).
+- `devbase <KB>`: the device count before the script loads (default 24).
 - `simclock host|frozen`: the simulation clock.
 - `ndless auto|on|off`: Ndless mode (auto = on when the file name contains "ndless").
 - `keys queue|drop`: what happens to keys that arrive during a busy handler (drop needs `key <name> @<ms>`).
 - `keygap <ms>`: the virtual time between the keys of `keys`.
+- `keygrid on|off`: on = a key that waits behind another event comes at the next 10 ms step, as on the
+  handheld.
+- `fonts device|stub`: the measured metrics (default) or the reference stub's estimates.
+- `timerstall off|on|<0..1>`, `stall_ms <ms>`, `stallseed <n>`: the timer-stall race (see Device rules).
 - `restore on|off`: off = do not restore a saved on.save state (the tests use it).
 
 ## Running your own app
@@ -122,11 +135,14 @@ Settings (`set <key> <value>`):
 Point `load` at the Lua source of your document. The core treats it as the script of a TI-Nspire
 document with `platform.apiLevel` as the script sets it:
 
-- The open order is main chunk, on.construction, on.restore (with a saved state), on.resize, on.activate,
-  on.getFocus, then the first on.paint.
+- The window is 318x212 from the main chunk on. The open order is main chunk, on.construction,
+  on.restore (with a saved state), on.resize, on.activate, on.getFocus at 0 ms; then on.loseFocus,
+  on.deactivate, on.activate, on.getFocus at the next 10 ms step, and the first paint
+  (`on.paint(gc, 0, 0, 318, 212)`) at the step after that.
 - A paint happens only after `platform.window:invalidate()`. Invalidations merge into one dirty rectangle.
-- `io`, `os`, `debug`, `dofile`, `loadfile`, `module` and `package` are hidden from app code, and
-  `require` knows no modules.
+  An invalidate made inside on.paint is lost, as on the handheld.
+- `io`, `os`, `debug`, `bit`, `dofile`, `loadfile`, `module` and `math.mod` are not there. `package`,
+  `gcinfo`, `require` (it knows no modules), `string.uchar`, `cursor` and `locale` are there.
 - Ndless mode adds `nrequire`. `nrequire("clfast")` loads `core/clfast/clfast.c`, a small C extension
   built into the core. `/documents/ndless/` maps to `sandbox/documents/ndless/`.
 - `close` stores the on.save state as Lua source in `sandbox/docs/`; the next `load` of the same file
@@ -139,33 +155,44 @@ To run the script on a calculator, pack it into a `.tns` document with a packer 
 
 ```
 tests/run.sh                    # build, then every group and the live-pacing + UI smoke test
-tests/run.sh stub timing        # some groups: determinism, stub, platform, timing, app
+tests/run.sh stub timing        # some groups: determinism, stub, platform, timing, device, app
 NSPEMU_APP=/path/to/app.lua NSPEMU_APP_KEYS='{down}{enter}' tests/run.sh app
 ```
 
 - `determinism`: the demo gives the same screen hash and clock twice, in realistic-fast and in simulation
   with a frozen clock.
-- `stub`: in simulation mode, 10 key strings give the same text screen as `tests/ref_stub.lua`, a strict
-  text-only stand-in for the API, running the demo under stock Lua.
+- `stub`: in simulation mode with `set fonts stub`, 10 key strings give the same text screen as
+  `tests/ref_stub.lua`, a strict text-only stand-in for the API, running the demo under stock Lua.
 - `platform`: legal mode hides `nrequire`, `io`, `os` and `debug`; Ndless mode loads clfast and its files
   land in the sandbox; the on.save state comes back after close and reopen.
 - `timing`: realistic-fast puts luaSum(200000) within 10% of the handheld's 235 ms and a 40x40 Gauss
   solve within 30% of its 121.5 ms, with `costs/device_v0.json` and with the newest fit table.
+- `device`: the measured device rules (`tests/device/rules.lua`): the font details, the window size in
+  the main chunk, the open order and its times, the counter step, the timer error and tick spacing, the
+  lost invalidate, the libraries, the number text, keys while busy, the stall option and the two memory
+  limits.
 - `app`: runs only when `NSPEMU_APP` is set: the app opens and runs without an error in both main modes
   and gives the same screen twice.
 
 The timing anchors: `tests/anchors/run_anchors.py profile` (counts, simulation) and
 `tests/anchors/run_anchors.py predict [costs.json]` (realistic-fast). The probe pack has its own
 self-tests: `python3 probe/selftest_decode.py` and `python3 probe/fit.py --selftest`.
+`tests/device/run_probe.py P1` runs a probe document in nspemu the way the handheld ran it, and compares
+its results with the handheld's (`probe/results/`). For the bench probes it compares every row's time
+per iteration.
 
 ## Calibration
 
-`costs/device_v0.json` is the default table: prior costs per class, scaled to 7 handheld timing anchors
-by `tools/fit_v0.py`. `costs/device_fit_<date>.json` is fitted per opcode, number operation, C function
-and draw call from about 250 benchmark rows measured on the handheld with the probe pack in `probe/`.
-Use it with `set costs costs/device_fit_<date>.json`. `docs/CALIBRATION.md` describes the probes, the
-screenshot code that brings the results back, the fitter and the table format. `docs/DEVICE_FACTS.md`
-lists what the probes measured.
+`costs/device_fit_v04.json` is the default table. It is fitted per class (opcodes, number operations by
+operand kind, table gets and sets by key kind, new strings, C functions, allocations, GC work, draw
+calls, table resizes, call frames, data-cache misses) from 320 benchmark rows measured on the handheld
+with the probe pack in `probe/`, plus about 340 timed steps of two large apps (key handlers and repaints).
+The counts behind the fit come from nspemu itself: `probe/gen/remix_nspemu.py` runs every bench case in
+simulation mode and writes `probe/mixes_v04/`. The app steps were cross-validated: a table fitted with
+one app predicts the other app's steps within 18 to 32 percent on average (the micro-only table: 42 to 50
+percent). `docs/CALIBRATION.md` has the tables. `costs/device_v0.json` is the first cut: prior costs scaled to 7 whole-workload anchors by
+`tools/fit_v0.py`. `docs/CALIBRATION.md` describes the probes, the screenshot code that brings the
+results back, the fitter and the table format. `docs/DEVICE_FACTS.md` lists what the probes measured.
 
 ## Repository layout
 
@@ -186,38 +213,59 @@ lists what the probes measured.
 ## How the core charges time
 
 - `luaV_execute` adds a per-opcode cost to the cycle counter. Number operations add extra cycles (ADD,
-  SUB, MUL, DIV, MOD, POW, UNM, EQ, LT, LE, FORLOOP, FORPREP).
-- Concatenation is charged per result byte, a new table per preallocated slot, a table resize per slot,
-  and number-to-string and string-to-number conversions per call.
+  SUB, MUL, DIV, MOD, POW, UNM, EQ, LT, LE, FORLOOP, FORPREP) by operand kind: whole, zero or fraction.
+- Table gets and sets cost by key kind: the array part, another number key, a string key, other.
+- Concatenation is charged per result byte, a new string per string and per byte, a string compare per
+  byte, a new table per preallocated slot, a table resize per slot, and number-to-string and
+  string-to-number conversions per call.
 - Host code is free: a function compiled as host code carries a flag, and its opcodes cost 0.
 - C library functions are wrapped. Each wrapper charges a call cost plus a cost per byte or element,
   but only when the nearest Lua frame below it is app code.
 - The allocator is a deterministic arena at a fixed address. It counts Mac bytes and a 32-bit device
   estimate. A cap gives Lua's "not enough memory". GC work is charged per work unit.
-- In realistic modes, `collectgarbage("count")` returns the device estimate.
+- In realistic modes, `collectgarbage("count")` returns the device estimate. The host's own Lua (the
+  emulator layer) pays nothing for its allocations, rehashes and GC steps.
 - Draw calls cost per call, per pixel and per glyph; each paint costs per frame and per painted pixel.
+- A Lua call costs per stack slot it clears; vararg calls and `__index` / `__newindex` steps through tables
+  have their own classes.
+- A small model of the handheld's data cache (16 KB, 4 ways, 32-byte lines, LRU) sees every bytecode fetch
+  and the VM's table, upvalue, constant and closure accesses of app code. Each miss is charged. Large apps
+  touch much more code than a benchmark loop, and this class carries most of their extra time.
 - realistic-live sleeps so the virtual clock follows the wall clock; after a stall over 40 ms it resyncs.
+
+## Device rules
+
+These were measured on the handheld with the probe pack (`docs/DEVICE_FACTS.md`):
+
+- `timer.getMilliSecCounter()` steps by 10 ms. `timer.start(p)` with p < 0.01 raises
+  `bad argument #1 to '?' (expected >  0.01)`.
+- Timer ticks come on the 10 ms grid. A tick that falls due during a handler is dropped: the next tick
+  comes at the first 10 ms step after the handler ends.
+- A key that arrives while a handler runs waits. Queued keys come in order, one per 10 ms step.
+- Numbers print as on the handheld: NaN = `undef`, +-inf = `+-1.7976931348623e+308`, `%.17g` gives 16
+  digits, `%d` clamps to 32 bits, a parsed number keeps 16 digits and has no denormals.
+- Memory: `collectgarbage("count")` and `gcinfo()` read a device count (32-bit sizes). The device heap
+  (the count plus a 16-byte header and 32-byte granules per block) holds 27,750 KB. A growing realloc
+  needs the old and the new block at once.
+- The timer-stall race (`set timerstall on`, or a probability): after an on.timer handler of at least
+  `stall_ms` (25) ms that asked for a paint, a `timer.start` in it or in the paint right after it stops
+  the timer after one more tick. A `timer.start` from a key handler starts it again. This rule is
+  injected, not predicted: its real cause is not known.
 
 ## Limitations
 
-- Font metrics are estimates (see Fonts). The pixel rules are guesses: rectangle edges, pen widths, arc
-  shapes and the image pixel format (1555, bit 15 = opaque).
-- The window reads 0 x 0 until on.resize, and the open order has no focus cycle. On the handheld the
-  window is 318x212 in the main chunk, and a loseFocus / deactivate / activate / getFocus cycle comes
-  10 ms after the open (`docs/DEVICE_FACTS.md`).
-- After a long handler the emulator gives the missed tick at once; the handheld waits 10 ms after the
-  handler ends. The handheld's timer stall after long handlers is not reproduced.
-- Number formatting follows the Mac's C library, not the handheld's (NaN, infinity, `%.17g`, denormals).
-- `package` and `gcinfo` are hidden, but the handheld has them. `math.eval`, `D2Editor`, `cursor`,
-  `document`, `locale` and `physics` are missing.
+- The glyph shapes are rendered from this Mac's fonts, fitted to the handheld's metrics. Pixel rules
+  (rectangle edges, pen widths, arc shapes, the image pixel format 1555) are guesses.
 - The toolpalette menu is not drawn: the `menu` key sends on.contextMenu. No mouse, touchpad or grab
-  events.
+  events. `math.eval`, `D2Editor` and `physics` are missing.
 - The UI always queues keys. `keys drop` works only through `key <name> @<ms>`.
 - realistic-live paces at event boundaries, not inside a long handler.
-- The device heap estimate is a size rule, not a measured ratio. The default cap (24 MB) is below the
-  measured limit of about 27 MB (`set heapcap 27700`).
 - There is no watchdog: a handler that never returns hangs the core, as on the handheld.
-- Timing errors of 10 to 30 percent per workload are normal; see `docs/CALIBRATION.md`.
+- The cost table fits the handheld's micro benchmarks to about 8 percent. Whole large apps are harder:
+  tested on an app it was not fitted to, the table is 18 to 32 percent off per group of steps, mostly fast
+  (repaints 10 to 35 percent fast, short key handlers up to 50 percent fast). The cost of a code-cache
+  miss (`vm.cmiss`) comes out far above one line fill: it stands for the large-app slowdown as a whole,
+  not for the hardware alone. See `docs/CALIBRATION.md`.
 
 ## License
 

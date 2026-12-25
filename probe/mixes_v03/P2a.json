@@ -1,0 +1,481 @@
+{
+ "cases": {
+  "add_frac": {
+   "R": 50,
+   "body": "c = a + b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|ADD|frac": 50.0,
+    "nx|ADD": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "add_gap": {
+   "R": 50,
+   "body": "c = a + b",
+   "dr": {},
+   "kind": "gap",
+   "note": "",
+   "nsp": {
+    "kx|ADD|frac": 50.0,
+    "nx|ADD": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "add_k": {
+   "R": 50,
+   "body": "c = a + 1",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|ADD|whole": 50.0,
+    "nx|ADD": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "add_mid": {
+   "R": 50,
+   "body": "c = a + b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|ADD|frac": 50.0,
+    "nx|ADD": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "add_whole": {
+   "R": 50,
+   "body": "c = a + b",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|ADD|whole": 50.0,
+    "nx|ADD": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "add_zero": {
+   "R": 50,
+   "body": "c = a + b",
+   "dr": {},
+   "kind": "zero",
+   "note": "",
+   "nsp": {
+    "kx|ADD|zero": 50.0,
+    "nx|ADD": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|ADD": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "div_frac": {
+   "R": 50,
+   "body": "c = a / b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|DIV|frac": 50.0,
+    "nx|DIV": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|DIV": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "div_third": {
+   "R": 50,
+   "body": "c = a / b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|DIV|frac": 50.0,
+    "nx|DIV": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|DIV": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "div_whole": {
+   "R": 50,
+   "body": "c = a / b",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|DIV|whole": 50.0,
+    "nx|DIV": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|DIV": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "div_zero": {
+   "R": 50,
+   "body": "c = a / b",
+   "dr": {},
+   "kind": "zero",
+   "note": "",
+   "nsp": {
+    "kx|DIV|zero": 50.0,
+    "nx|DIV": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|DIV": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_2a": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_2a_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "eq_num": {
+   "R": 50,
+   "body": "if a == b then end",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|EQ|whole": 50.0,
+    "nx|EQ": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|EQ": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "forprep1": {
+   "R": 20,
+   "body": "for j = 1, 1 do end",
+   "dr": {},
+   "kind": null,
+   "note": "inner loop of 1 pass: FORPREP + FORLOOP",
+   "nsp": {
+    "nx|FORLOOP": 41.0,
+    "nx|FORPREP": 20.0,
+    "op|FORLOOP": 41.0,
+    "op|FORPREP": 20.0,
+    "op|LOADK": 60.0
+   },
+   "px": false
+  },
+  "forprep10": {
+   "R": 5,
+   "body": "for j = 1, 10 do end",
+   "dr": {},
+   "kind": null,
+   "note": "inner loop of 10 passes",
+   "nsp": {
+    "nx|FORLOOP": 56.0,
+    "nx|FORPREP": 5.0,
+    "op|FORLOOP": 56.0,
+    "op|FORPREP": 5.0,
+    "op|LOADK": 15.0
+   },
+   "px": false
+  },
+  "le_frac": {
+   "R": 50,
+   "body": "if a <= b then end",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|LE|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|LE": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|LE": 50.0
+   },
+   "px": false
+  },
+  "le_whole": {
+   "R": 50,
+   "body": "if a <= b then end",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|LE|whole": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|LE": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|LE": 50.0
+   },
+   "px": false
+  },
+  "lt_frac": {
+   "R": 50,
+   "body": "if a < b then end",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|LT|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|LT": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|LT": 50.0
+   },
+   "px": false
+  },
+  "lt_whole": {
+   "R": 50,
+   "body": "if a < b then end",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|LT|whole": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|LT": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|LT": 50.0
+   },
+   "px": false
+  },
+  "mod_frac": {
+   "R": 20,
+   "body": "c = a % b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|MOD|frac": 20.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|MOD": 20.0
+   },
+   "px": false
+  },
+  "mod_whole": {
+   "R": 20,
+   "body": "c = a % b",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|MOD|whole": 20.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|MOD": 20.0
+   },
+   "px": false
+  },
+  "mul_frac": {
+   "R": 50,
+   "body": "c = a * b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|MUL|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MUL": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|MUL": 50.0
+   },
+   "px": false
+  },
+  "mul_gap": {
+   "R": 50,
+   "body": "c = a * b",
+   "dr": {},
+   "kind": "gap",
+   "note": "",
+   "nsp": {
+    "kx|MUL|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MUL": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|MUL": 50.0
+   },
+   "px": false
+  },
+  "mul_whole": {
+   "R": 50,
+   "body": "c = a * b",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|MUL|whole": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MUL": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|MUL": 50.0
+   },
+   "px": false
+  },
+  "mul_zero": {
+   "R": 50,
+   "body": "c = a * b",
+   "dr": {},
+   "kind": "zero",
+   "note": "",
+   "nsp": {
+    "kx|MUL|zero": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MUL": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|MUL": 50.0
+   },
+   "px": false
+  },
+  "pow_frac": {
+   "R": 10,
+   "body": "c = a ^ b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|POW|frac": 10.0,
+    "nx|FORLOOP": 1.0,
+    "nx|POW": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|POW": 10.0
+   },
+   "px": false
+  },
+  "pow_whole": {
+   "R": 10,
+   "body": "c = a ^ b",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|POW|whole": 10.0,
+    "nx|FORLOOP": 1.0,
+    "nx|POW": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|POW": 10.0
+   },
+   "px": false
+  },
+  "sub_frac": {
+   "R": 50,
+   "body": "c = a - b",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|SUB|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|SUB": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|SUB": 50.0
+   },
+   "px": false
+  },
+  "sub_gap": {
+   "R": 50,
+   "body": "c = a - b",
+   "dr": {},
+   "kind": "gap",
+   "note": "",
+   "nsp": {
+    "kx|SUB|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|SUB": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|SUB": 50.0
+   },
+   "px": false
+  },
+  "sub_whole": {
+   "R": 50,
+   "body": "c = a - b",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|SUB|whole": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|SUB": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|SUB": 50.0
+   },
+   "px": false
+  },
+  "unm_frac": {
+   "R": 50,
+   "body": "c = -a",
+   "dr": {},
+   "kind": "frac",
+   "note": "",
+   "nsp": {
+    "kx|UNM|frac": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|UNM": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|UNM": 50.0
+   },
+   "px": false
+  },
+  "unm_whole": {
+   "R": 50,
+   "body": "c = -a",
+   "dr": {},
+   "kind": "whole",
+   "note": "",
+   "nsp": {
+    "kx|UNM|whole": 50.0,
+    "nx|FORLOOP": 1.0,
+    "nx|UNM": 50.0,
+    "op|FORLOOP": 1.0,
+    "op|UNM": 50.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P2a",
+ "tag": "P2a "
+}

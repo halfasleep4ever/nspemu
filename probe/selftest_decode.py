@@ -74,7 +74,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     plan = [("P1", 1, 27, ""), ("P2a", 1, 27, ""), ("P2b", 1, 27, ""), ("P2c", 1, 27, ""), ("P3", 1, 27, ""),
             ("P4", 1, 27, ""), ("P5", 1, 27, ""), ("P6", 1, 27, ""), ("PC", 1, 27, ""), ("PK", 1, 27, "pk"),
-            ("P6", 0, 0, ""), ("P6", 2, 28, ""), ("P1", 0, 28, ""), ("PD", 1, 27, "")]
+            ("P6", 0, 0, ""), ("P6", 2, 28, ""), ("P1", 0, 28, ""), ("PD", 1, 27, ""),
+            ("P7a", 1, 27, ""), ("P7b", 1, 27, ""), ("P7a", 1, 27, "", "h4"), ("P7b", 1, 27, "", "h4")]
     # timer faults (gen/mock_run.lua MODE): h1 = timer.start inside on.timer stops the timer,
     # h2 = a handler of 400 ms or more stops it, h3 = 25 ms or more, h4 = a paint right after a handler
     # of 400 ms or more stops it (the pattern the handheld's first PD run fits). Every probe must finish.

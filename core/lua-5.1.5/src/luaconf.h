@@ -520,7 +520,9 @@
 */
 #define LUA_NUMBER_SCAN		"%lf"
 #define LUA_NUMBER_FMT		"%.14g"
-#define lua_number2str(s,n)	sprintf((s), LUA_NUMBER_FMT, (n))
+/* nspemu: the handheld prints NaN as "undef" and +-inf as +-1.7976931348623e+308 (P1) */
+int nsp_number2str (char *s, double n);
+#define lua_number2str(s,n)	nsp_number2str((s), (n))
 #define LUAI_MAXNUMBER2STR	32 /* 16 digits, sign, point, and \0 */
 #define lua_str2number(s,p)	strtod((s), (p))
 

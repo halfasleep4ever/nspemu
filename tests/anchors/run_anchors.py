@@ -74,7 +74,7 @@ def main():
     if APP:
         res["open"]["source_bytes"] = os.path.getsize(APP)
     c.close()
-    name = "profile" if what == "profile" else "predict_" + os.path.splitext(os.path.basename(sys.argv[2] if len(sys.argv) > 2 else "device_v0.json"))[0]
+    name = "profile" if what == "profile" else "predict_" + os.path.splitext(os.path.basename(sys.argv[2] if len(sys.argv) > 2 else "device_fit_v04.json"))[0]
     with open(os.path.join(HERE, "out", name + ".json"), "w") as f:
         json.dump({"anchors": ANCHORS, "results": res}, f, indent=1, sort_keys=True)
     print("wrote", os.path.relpath(os.path.join(HERE, "out", name + ".json"), ROOT))

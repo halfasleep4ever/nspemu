@@ -1,0 +1,28 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "log": "220:230:100,4230:230:100,8240:230:100,12250:230:100,16260:240:100,20290:260:100",
+  "now": "21090",
+  "probe": "PC  ",
+  "rows": "6",
+  "tabs_ok": "1",
+  "ver": "1"
+ },
+ "missing": [],
+ "npages": 1,
+ "pages_found": [
+  1
+ ],
+ "payload_bytes": 128,
+ "probe": "PC",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/PC_20261225_011000/usb_a.png",
+   "pages": [
+    1
+   ]
+  }
+ ]
+}

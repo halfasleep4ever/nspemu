@@ -1,0 +1,858 @@
+{
+ "cases": {
+  "empty_7a": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_7a_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "fill_a1024": {
+   "R": 1,
+   "body": "for k = 1, 1024 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "the same writes into an array that has its size",
+   "nsp": {
+    "key|set|arr": 1024.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|SETTABLE": 1024.0
+   },
+   "px": false
+  },
+  "fill_a65536": {
+   "R": 1,
+   "body": "for k = 1, 65536 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "the same writes into an array that has its size",
+   "nsp": {
+    "key|set|arr": 65536.0,
+    "nx|FORLOOP": 65538.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 65538.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|SETTABLE": 65536.0
+   },
+   "px": false
+  },
+  "fill_h1024": {
+   "R": 1,
+   "body": "for k = 1, 1024 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "the same writes into a hash part that has its size",
+   "nsp": {
+    "key|set|hnum": 1024.0,
+    "kx|UNM|whole": 1024.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 1024.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|SETTABLE": 1024.0,
+    "op|UNM": 1024.0
+   },
+   "px": false
+  },
+  "fill_h32768": {
+   "R": 1,
+   "body": "for k = 1, 32768 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "the same writes into a hash part that has its size",
+   "nsp": {
+    "key|set|hnum": 32768.0,
+    "kx|UNM|whole": 32768.0,
+    "misc|HLOOK_L": 32768.0,
+    "misc|HLOOK_XL": 32768.0,
+    "nx|FORLOOP": 32770.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 32768.0,
+    "op|FORLOOP": 32770.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|SETTABLE": 32768.0,
+    "op|UNM": 32768.0
+   },
+   "px": false
+  },
+  "grow_a1024": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 1024 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh array grown to 1024 entries (resizes in the loop)",
+   "nsp": {
+    "alloc|bytes": 16448.0,
+    "alloc|calls": 12.0,
+    "key|set|arr": 1013.0,
+    "key|set|hnum": 11.0,
+    "misc|REHASH": 11.0,
+    "misc|REHASH_ASLOT": 3070.0,
+    "misc|REHASH_ELEM": 2058.0,
+    "misc|REHASH_HSLOT": 11.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 1024.0
+   },
+   "px": false
+  },
+  "grow_a128": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 128 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh array grown to 128 entries (resizes in the loop)",
+   "nsp": {
+    "alloc|bytes": 2112.0,
+    "alloc|calls": 9.0,
+    "key|set|arr": 120.0,
+    "key|set|hnum": 8.0,
+    "misc|REHASH": 8.0,
+    "misc|REHASH_ASLOT": 382.0,
+    "misc|REHASH_ELEM": 263.0,
+    "misc|REHASH_HSLOT": 8.0,
+    "nx|FORLOOP": 130.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 130.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 128.0
+   },
+   "px": false
+  },
+  "grow_a16": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 16 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh array grown to 16 entries (resizes in the loop)",
+   "nsp": {
+    "alloc|bytes": 320.0,
+    "alloc|calls": 6.0,
+    "key|set|arr": 11.0,
+    "key|set|hnum": 5.0,
+    "misc|REHASH": 5.0,
+    "misc|REHASH_ASLOT": 46.0,
+    "misc|REHASH_ELEM": 36.0,
+    "misc|REHASH_HSLOT": 5.0,
+    "nx|FORLOOP": 18.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 18.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 16.0
+   },
+   "px": false
+  },
+  "grow_a65536": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 65536 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh array grown to 65536 entries (resizes in the loop)",
+   "nsp": {
+    "alloc|bytes": 1048640.0,
+    "alloc|calls": 18.0,
+    "key|set|arr": 65519.0,
+    "key|set|hnum": 17.0,
+    "misc|REHASH": 17.0,
+    "misc|REHASH_ASLOT": 196606.0,
+    "misc|REHASH_ELEM": 131088.0,
+    "misc|REHASH_HSLOT": 17.0,
+    "nx|FORLOOP": 65538.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 65538.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 65536.0
+   },
+   "px": false
+  },
+  "grow_a8192": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 8192 do t[k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh array grown to 8192 entries (resizes in the loop)",
+   "nsp": {
+    "alloc|bytes": 131136.0,
+    "alloc|calls": 15.0,
+    "key|set|arr": 8178.0,
+    "key|set|hnum": 14.0,
+    "misc|REHASH": 14.0,
+    "misc|REHASH_ASLOT": 24574.0,
+    "misc|REHASH_ELEM": 16397.0,
+    "misc|REHASH_HSLOT": 14.0,
+    "nx|FORLOOP": 8194.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 8194.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 8192.0
+   },
+   "px": false
+  },
+  "grow_h1024": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 1024 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh hash part grown to 1024 number keys",
+   "nsp": {
+    "alloc|bytes": 81944.0,
+    "alloc|calls": 12.0,
+    "key|set|hnum": 1024.0,
+    "kx|UNM|whole": 1024.0,
+    "misc|REHASH": 11.0,
+    "misc|REHASH_ELEM": 2058.0,
+    "misc|REHASH_HSLOT": 3071.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 1024.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 1024.0,
+    "op|UNM": 1024.0
+   },
+   "px": false
+  },
+  "grow_h128": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 128 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh hash part grown to 128 number keys",
+   "nsp": {
+    "alloc|bytes": 10264.0,
+    "alloc|calls": 9.0,
+    "key|set|hnum": 128.0,
+    "kx|UNM|whole": 128.0,
+    "misc|REHASH": 8.0,
+    "misc|REHASH_ELEM": 263.0,
+    "misc|REHASH_HSLOT": 383.0,
+    "nx|FORLOOP": 130.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 128.0,
+    "op|FORLOOP": 130.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 128.0,
+    "op|UNM": 128.0
+   },
+   "px": false
+  },
+  "grow_h16": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 16 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh hash part grown to 16 number keys",
+   "nsp": {
+    "alloc|bytes": 1304.0,
+    "alloc|calls": 6.0,
+    "key|set|hnum": 16.0,
+    "kx|UNM|whole": 16.0,
+    "misc|REHASH": 5.0,
+    "misc|REHASH_ELEM": 36.0,
+    "misc|REHASH_HSLOT": 47.0,
+    "nx|FORLOOP": 18.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 16.0,
+    "op|FORLOOP": 18.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 16.0,
+    "op|UNM": 16.0
+   },
+   "px": false
+  },
+  "grow_h32768": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 32768 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh hash part grown to 32768 number keys",
+   "nsp": {
+    "alloc|bytes": 2621464.0,
+    "alloc|calls": 17.0,
+    "key|set|hnum": 32768.0,
+    "kx|UNM|whole": 32768.0,
+    "misc|GC_UNIT": 1739.2,
+    "misc|HLOOK_L": 31743.0,
+    "misc|HLOOK_XL": 16383.0,
+    "misc|REHASH": 16.0,
+    "misc|REHASH_ELEM": 65551.0,
+    "misc|REHASH_HSLOT": 98303.0,
+    "nx|FORLOOP": 32770.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 32768.0,
+    "op|FORLOOP": 32770.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 32768.0,
+    "op|UNM": 32768.0
+   },
+   "px": false
+  },
+  "grow_h8192": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 8192 do t[-k] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh hash part grown to 8192 number keys",
+   "nsp": {
+    "alloc|bytes": 655384.0,
+    "alloc|calls": 15.0,
+    "key|set|hnum": 8192.0,
+    "kx|UNM|whole": 8192.0,
+    "misc|HLOOK_L": 7167.0,
+    "misc|REHASH": 14.0,
+    "misc|REHASH_ELEM": 16397.0,
+    "misc|REHASH_HSLOT": 24575.0,
+    "nx|FORLOOP": 8194.0,
+    "nx|FORPREP": 1.0,
+    "nx|UNM": 8192.0,
+    "op|FORLOOP": 8194.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 8192.0,
+    "op|UNM": 8192.0
+   },
+   "px": false
+  },
+  "grow_ins1024": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 1024 do insert(t, k) end",
+   "dr": {},
+   "kind": null,
+   "note": "append with table.insert",
+   "nsp": {
+    "alloc|bytes": 16448.0,
+    "alloc|calls": 12.0,
+    "cf|table.insert": [
+     1024.0,
+     0.0
+    ],
+    "misc|REHASH": 11.0,
+    "misc|REHASH_ASLOT": 3070.0,
+    "misc|REHASH_ELEM": 2058.0,
+    "misc|REHASH_HSLOT": 11.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "op|CALL": 1024.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|LOADK": 3.0,
+    "op|MOVE": 3072.0,
+    "op|NEWTABLE": 1.0
+   },
+   "px": false
+  },
+  "grow_len1024": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 1024 do t[#t + 1] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "append with t[#t + 1]",
+   "nsp": {
+    "alloc|bytes": 16448.0,
+    "alloc|calls": 12.0,
+    "key|set|arr": 1013.0,
+    "key|set|hnum": 11.0,
+    "kx|ADD|whole": 1023.0,
+    "kx|ADD|zero": 1.0,
+    "misc|REHASH": 11.0,
+    "misc|REHASH_ASLOT": 3070.0,
+    "misc|REHASH_ELEM": 2058.0,
+    "misc|REHASH_HSLOT": 11.0,
+    "nx|ADD": 1024.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "op|ADD": 1024.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|LEN": 1024.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 1024.0
+   },
+   "px": false
+  },
+  "grow_s128": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 128 do t[K[k]] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh table grown to 128 string keys (keys made outside the loop)",
+   "nsp": {
+    "alloc|bytes": 10264.0,
+    "alloc|calls": 9.0,
+    "key|get|arr": 128.0,
+    "key|set|str": 128.0,
+    "misc|REHASH": 8.0,
+    "misc|REHASH_ELEM": 263.0,
+    "misc|REHASH_HSLOT": 383.0,
+    "nx|FORLOOP": 130.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 130.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 128.0,
+    "op|GETUPVAL": 128.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 128.0
+   },
+   "px": false
+  },
+  "grow_s4096": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 4096 do t[K[k]] = k end",
+   "dr": {},
+   "kind": null,
+   "note": "a fresh table grown to 4096 string keys (keys made outside the loop)",
+   "nsp": {
+    "alloc|bytes": 327704.0,
+    "alloc|calls": 14.0,
+    "key|get|arr": 4096.0,
+    "key|set|str": 4096.0,
+    "misc|GC_UNIT": 777.44,
+    "misc|HLOOK_L": 3071.0,
+    "misc|REHASH": 13.0,
+    "misc|REHASH_ELEM": 8204.0,
+    "misc|REHASH_HSLOT": 12287.0,
+    "nx|FORLOOP": 4098.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 4098.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 4096.0,
+    "op|GETUPVAL": 4096.0,
+    "op|LOADK": 3.0,
+    "op|NEWTABLE": 1.0,
+    "op|SETTABLE": 4096.0
+   },
+   "px": false
+  },
+  "lk_n100000": {
+   "R": 1,
+   "body": "c = t[-1] c = t[-2001] c = t[-4001] c = t[-6001] c = t[-8001] c = t[-10001] c = t[-12001] c = t[-14001] c = t[-16001] c = t[-18001] c = t[-20001] c = t[-22001] c = t[-24001] c = t[-26001] c = t[-28001] c = t[-30001] c = t[-32001] c = t[-34001] c = t[-36001] c = t[-38001] c = t[-40001] c = t[-42001] c = t[-44001] c = t[-46001] c = t[-48001] c = t[-50001] c = t[-52001] c = t[-54001] c = t[-56001] c = t[-58001] c = t[-60001] c = t[-62001] c = t[-64001] c = t[-66001] c = t[-68001] c = t[-70001] c = t[-72001] c = t[-74001] c = t[-76001] c = t[-78001] c = t[-80001] c = t[-82001] c = t[-84001] c = t[-86001] c = t[-88001] c = t[-90001] c = t[-92001] c = t[-94001] c = t[-96001] c = t[-98001]",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant number keys spread over 100000 keys",
+   "nsp": {
+    "key|get|hnum": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "misc|HLOOK_XL": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_n1024": {
+   "R": 1,
+   "body": "c = t[-1] c = t[-21] c = t[-41] c = t[-61] c = t[-81] c = t[-101] c = t[-121] c = t[-141] c = t[-161] c = t[-181] c = t[-201] c = t[-221] c = t[-241] c = t[-261] c = t[-281] c = t[-301] c = t[-321] c = t[-341] c = t[-361] c = t[-381] c = t[-401] c = t[-421] c = t[-441] c = t[-461] c = t[-481] c = t[-501] c = t[-521] c = t[-541] c = t[-561] c = t[-581] c = t[-601] c = t[-621] c = t[-641] c = t[-661] c = t[-681] c = t[-701] c = t[-721] c = t[-741] c = t[-761] c = t[-781] c = t[-801] c = t[-821] c = t[-841] c = t[-861] c = t[-881] c = t[-901] c = t[-921] c = t[-941] c = t[-961] c = t[-981]",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant number keys spread over 1024 keys",
+   "nsp": {
+    "key|get|hnum": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_n16384": {
+   "R": 1,
+   "body": "c = t[-1] c = t[-328] c = t[-655] c = t[-982] c = t[-1309] c = t[-1636] c = t[-1963] c = t[-2290] c = t[-2617] c = t[-2944] c = t[-3271] c = t[-3598] c = t[-3925] c = t[-4252] c = t[-4579] c = t[-4906] c = t[-5233] c = t[-5560] c = t[-5887] c = t[-6214] c = t[-6541] c = t[-6868] c = t[-7195] c = t[-7522] c = t[-7849] c = t[-8176] c = t[-8503] c = t[-8830] c = t[-9157] c = t[-9484] c = t[-9811] c = t[-10138] c = t[-10465] c = t[-10792] c = t[-11119] c = t[-11446] c = t[-11773] c = t[-12100] c = t[-12427] c = t[-12754] c = t[-13081] c = t[-13408] c = t[-13735] c = t[-14062] c = t[-14389] c = t[-14716] c = t[-15043] c = t[-15370] c = t[-15697] c = t[-16024]",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant number keys spread over 16384 keys",
+   "nsp": {
+    "key|get|hnum": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_n4096": {
+   "R": 1,
+   "body": "c = t[-1] c = t[-82] c = t[-163] c = t[-244] c = t[-325] c = t[-406] c = t[-487] c = t[-568] c = t[-649] c = t[-730] c = t[-811] c = t[-892] c = t[-973] c = t[-1054] c = t[-1135] c = t[-1216] c = t[-1297] c = t[-1378] c = t[-1459] c = t[-1540] c = t[-1621] c = t[-1702] c = t[-1783] c = t[-1864] c = t[-1945] c = t[-2026] c = t[-2107] c = t[-2188] c = t[-2269] c = t[-2350] c = t[-2431] c = t[-2512] c = t[-2593] c = t[-2674] c = t[-2755] c = t[-2836] c = t[-2917] c = t[-2998] c = t[-3079] c = t[-3160] c = t[-3241] c = t[-3322] c = t[-3403] c = t[-3484] c = t[-3565] c = t[-3646] c = t[-3727] c = t[-3808] c = t[-3889] c = t[-3970]",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant number keys spread over 4096 keys",
+   "nsp": {
+    "key|get|hnum": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_n65536": {
+   "R": 1,
+   "body": "c = t[-1] c = t[-1311] c = t[-2621] c = t[-3931] c = t[-5241] c = t[-6551] c = t[-7861] c = t[-9171] c = t[-10481] c = t[-11791] c = t[-13101] c = t[-14411] c = t[-15721] c = t[-17031] c = t[-18341] c = t[-19651] c = t[-20961] c = t[-22271] c = t[-23581] c = t[-24891] c = t[-26201] c = t[-27511] c = t[-28821] c = t[-30131] c = t[-31441] c = t[-32751] c = t[-34061] c = t[-35371] c = t[-36681] c = t[-37991] c = t[-39301] c = t[-40611] c = t[-41921] c = t[-43231] c = t[-44541] c = t[-45851] c = t[-47161] c = t[-48471] c = t[-49781] c = t[-51091] c = t[-52401] c = t[-53711] c = t[-55021] c = t[-56331] c = t[-57641] c = t[-58951] c = t[-60261] c = t[-61571] c = t[-62881] c = t[-64191]",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant number keys spread over 65536 keys",
+   "nsp": {
+    "key|get|hnum": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "misc|HLOOK_XL": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_s100000": {
+   "R": 1,
+   "body": "c = t.k1 c = t.k2001 c = t.k4001 c = t.k6001 c = t.k8001 c = t.k10001 c = t.k12001 c = t.k14001 c = t.k16001 c = t.k18001 c = t.k20001 c = t.k22001 c = t.k24001 c = t.k26001 c = t.k28001 c = t.k30001 c = t.k32001 c = t.k34001 c = t.k36001 c = t.k38001 c = t.k40001 c = t.k42001 c = t.k44001 c = t.k46001 c = t.k48001 c = t.k50001 c = t.k52001 c = t.k54001 c = t.k56001 c = t.k58001 c = t.k60001 c = t.k62001 c = t.k64001 c = t.k66001 c = t.k68001 c = t.k70001 c = t.k72001 c = t.k74001 c = t.k76001 c = t.k78001 c = t.k80001 c = t.k82001 c = t.k84001 c = t.k86001 c = t.k88001 c = t.k90001 c = t.k92001 c = t.k94001 c = t.k96001 c = t.k98001",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant string keys spread over 100000 keys",
+   "nsp": {
+    "key|get|str": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "misc|HLOOK_XL": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_s1024": {
+   "R": 1,
+   "body": "c = t.k1 c = t.k21 c = t.k41 c = t.k61 c = t.k81 c = t.k101 c = t.k121 c = t.k141 c = t.k161 c = t.k181 c = t.k201 c = t.k221 c = t.k241 c = t.k261 c = t.k281 c = t.k301 c = t.k321 c = t.k341 c = t.k361 c = t.k381 c = t.k401 c = t.k421 c = t.k441 c = t.k461 c = t.k481 c = t.k501 c = t.k521 c = t.k541 c = t.k561 c = t.k581 c = t.k601 c = t.k621 c = t.k641 c = t.k661 c = t.k681 c = t.k701 c = t.k721 c = t.k741 c = t.k761 c = t.k781 c = t.k801 c = t.k821 c = t.k841 c = t.k861 c = t.k881 c = t.k901 c = t.k921 c = t.k941 c = t.k961 c = t.k981",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant string keys spread over 1024 keys",
+   "nsp": {
+    "key|get|str": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_s16384": {
+   "R": 1,
+   "body": "c = t.k1 c = t.k328 c = t.k655 c = t.k982 c = t.k1309 c = t.k1636 c = t.k1963 c = t.k2290 c = t.k2617 c = t.k2944 c = t.k3271 c = t.k3598 c = t.k3925 c = t.k4252 c = t.k4579 c = t.k4906 c = t.k5233 c = t.k5560 c = t.k5887 c = t.k6214 c = t.k6541 c = t.k6868 c = t.k7195 c = t.k7522 c = t.k7849 c = t.k8176 c = t.k8503 c = t.k8830 c = t.k9157 c = t.k9484 c = t.k9811 c = t.k10138 c = t.k10465 c = t.k10792 c = t.k11119 c = t.k11446 c = t.k11773 c = t.k12100 c = t.k12427 c = t.k12754 c = t.k13081 c = t.k13408 c = t.k13735 c = t.k14062 c = t.k14389 c = t.k14716 c = t.k15043 c = t.k15370 c = t.k15697 c = t.k16024",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant string keys spread over 16384 keys",
+   "nsp": {
+    "key|get|str": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_s4096": {
+   "R": 1,
+   "body": "c = t.k1 c = t.k82 c = t.k163 c = t.k244 c = t.k325 c = t.k406 c = t.k487 c = t.k568 c = t.k649 c = t.k730 c = t.k811 c = t.k892 c = t.k973 c = t.k1054 c = t.k1135 c = t.k1216 c = t.k1297 c = t.k1378 c = t.k1459 c = t.k1540 c = t.k1621 c = t.k1702 c = t.k1783 c = t.k1864 c = t.k1945 c = t.k2026 c = t.k2107 c = t.k2188 c = t.k2269 c = t.k2350 c = t.k2431 c = t.k2512 c = t.k2593 c = t.k2674 c = t.k2755 c = t.k2836 c = t.k2917 c = t.k2998 c = t.k3079 c = t.k3160 c = t.k3241 c = t.k3322 c = t.k3403 c = t.k3484 c = t.k3565 c = t.k3646 c = t.k3727 c = t.k3808 c = t.k3889 c = t.k3970",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant string keys spread over 4096 keys",
+   "nsp": {
+    "key|get|str": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lk_s65536": {
+   "R": 1,
+   "body": "c = t.k1 c = t.k1311 c = t.k2621 c = t.k3931 c = t.k5241 c = t.k6551 c = t.k7861 c = t.k9171 c = t.k10481 c = t.k11791 c = t.k13101 c = t.k14411 c = t.k15721 c = t.k17031 c = t.k18341 c = t.k19651 c = t.k20961 c = t.k22271 c = t.k23581 c = t.k24891 c = t.k26201 c = t.k27511 c = t.k28821 c = t.k30131 c = t.k31441 c = t.k32751 c = t.k34061 c = t.k35371 c = t.k36681 c = t.k37991 c = t.k39301 c = t.k40611 c = t.k41921 c = t.k43231 c = t.k44541 c = t.k45851 c = t.k47161 c = t.k48471 c = t.k49781 c = t.k51091 c = t.k52401 c = t.k53711 c = t.k55021 c = t.k56331 c = t.k57641 c = t.k58951 c = t.k60261 c = t.k61571 c = t.k62881 c = t.k64191",
+   "dr": {},
+   "kind": null,
+   "note": "50 constant string keys spread over 65536 keys",
+   "nsp": {
+    "key|get|str": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "misc|HLOOK_XL": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "lkr_n100000": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 100000 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|hnum": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "misc|HLOOK_XL": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_n1024": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 1024 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|hnum": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_n16384": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 16384 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|hnum": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_n4096": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 4096 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|hnum": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_n512": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "the baseline: every key of a 512-key table",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|hnum": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_n65536": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 65536 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|hnum": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "misc|HLOOK_XL": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_s100000": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 100000 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|str": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "misc|HLOOK_XL": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_s1024": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 1024 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|str": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_s16384": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 16384 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|str": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_s4096": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 4096 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|str": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_s512": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "the baseline: every key of a 512-key table",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|str": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "lkr_s65536": {
+   "R": 1,
+   "body": "for j = 1, 512 do c = t[K[j]] end",
+   "dr": {},
+   "kind": null,
+   "note": "512 keys spread over 65536 keys, read through a key array",
+   "nsp": {
+    "key|get|arr": 512.0,
+    "key|get|str": 512.0,
+    "misc|HLOOK_L": 512.0,
+    "misc|HLOOK_XL": 512.0,
+    "nx|FORLOOP": 514.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 514.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P7a",
+ "tag": "P7a "
+}

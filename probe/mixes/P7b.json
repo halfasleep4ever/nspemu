@@ -1,0 +1,1071 @@
+{
+ "cases": {
+  "call_work": {
+   "R": 1,
+   "body": "g()",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a direct call of a function with a 20-step loop",
+   "ops": {
+    "ADD": 20,
+    "ADD#num": 20,
+    "CALL": 1,
+    "FORLOOP": 22,
+    "FORLOOP#num": 22,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETUPVAL": 1,
+    "LOADK": 4,
+    "RETURN": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "GETUPVAL": 1
+   }
+  },
+  "cat_loop1024": {
+   "R": 1,
+   "body": "local s = ''; for k = 1, 1024 do s = s .. 'abcdefgh' end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 4251721.8,
+    "alloc_calls": 1799.7,
+    "concat_bytes": 4198400,
+    "gc_units": 1444316
+   },
+   "dr": {},
+   "kind": null,
+   "note": "s = s .. 8 bytes, 1024 times (quadratic copy)",
+   "ops": {
+    "CONCAT": 1024,
+    "FORLOOP": 1026,
+    "FORLOOP#num": 1026,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 1028,
+    "MOVE": 1024
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 5,
+    "MOVE": 1
+   }
+  },
+  "cat_loop128": {
+   "R": 1,
+   "body": "local s = ''; for k = 1, 128 do s = s .. 'abcdefgh' end",
+   "cf": {},
+   "counts": {
+    "concat_bytes": 66048
+   },
+   "dr": {},
+   "kind": null,
+   "note": "s = s .. 8 bytes, 128 times (quadratic copy)",
+   "ops": {
+    "CONCAT": 128,
+    "FORLOOP": 130,
+    "FORLOOP#num": 130,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 132,
+    "MOVE": 128
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 5,
+    "MOVE": 1
+   }
+  },
+  "cat_loop16": {
+   "R": 1,
+   "body": "local s = ''; for k = 1, 16 do s = s .. 'abcdefgh' end",
+   "cf": {},
+   "counts": {
+    "concat_bytes": 1088
+   },
+   "dr": {},
+   "kind": null,
+   "note": "s = s .. 8 bytes, 16 times (quadratic copy)",
+   "ops": {
+    "CONCAT": 16,
+    "FORLOOP": 18,
+    "FORLOOP#num": 18,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 20,
+    "MOVE": 16
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 5,
+    "MOVE": 1
+   }
+  },
+  "cat_loop512": {
+   "R": 1,
+   "body": "local s = ''; for k = 1, 512 do s = s .. 'abcdefgh' end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 1069497.56,
+    "alloc_calls": 772.66,
+    "concat_bytes": 1050624,
+    "gc_units": 534534.4
+   },
+   "dr": {},
+   "kind": null,
+   "note": "s = s .. 8 bytes, 512 times (quadratic copy)",
+   "ops": {
+    "CONCAT": 512,
+    "FORLOOP": 514,
+    "FORLOOP#num": 514,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 516,
+    "MOVE": 512
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 5,
+    "MOVE": 1
+   }
+  },
+  "cat_num256": {
+   "R": 1,
+   "body": "local s = ''; for k = 1, 256 do s = s .. k .. ',' end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 1.42,
+    "alloc_calls": 0.46,
+    "concat_bytes": 108823,
+    "num2str": 256
+   },
+   "dr": {},
+   "kind": null,
+   "note": "numbers and commas appended to a string",
+   "ops": {
+    "CONCAT": 256,
+    "FORLOOP": 258,
+    "FORLOOP#num": 258,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 260,
+    "MOVE": 512
+   },
+   "px": false,
+   "static_ops": {
+    "CONCAT": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 5,
+    "MOVE": 2
+   }
+  },
+  "clo_call": {
+   "R": 10,
+   "body": "c = (function(x) return x + 1 end)(a)",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 400,
+    "alloc_calls": 10,
+    "gc_units": 371.216
+   },
+   "dr": {},
+   "kind": null,
+   "note": "make a closure and call it at once",
+   "ops": {
+    "ADD": 10,
+    "ADD#num": 10,
+    "CALL": 10,
+    "CLOSURE": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 20,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "CLOSURE": 10,
+    "FORLOOP": 1,
+    "MOVE": 20
+   }
+  },
+  "clo_loop64": {
+   "R": 1,
+   "body": "for k = 1, 64 do fs[k] = function() return k end end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 5632,
+    "alloc_calls": 128,
+    "gc_units": 3975.36
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a closure over the loop variable, 64 times (CLOSURE, an upvalue, CLOSE)",
+   "ops": {
+    "CLOSE": 64,
+    "CLOSURE": 64,
+    "FORLOOP": 66,
+    "FORLOOP#num": 66,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 3,
+    "SETTABLE": 64
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSE": 1,
+    "CLOSURE": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 3,
+    "MOVE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "clo_parent": {
+   "R": 10,
+   "body": "c = function() return u end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 480,
+    "alloc_calls": 10,
+    "gc_units": 381.248
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a closure over an upvalue of its parent",
+   "ops": {
+    "CLOSURE": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10
+   }
+  },
+  "clo_up3": {
+   "R": 10,
+   "body": "c = function() return a, b, d end",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 640,
+    "alloc_calls": 10,
+    "gc_units": 537.096
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a closure with 3 upvalues from locals",
+   "ops": {
+    "CLOSURE": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CLOSURE": 10,
+    "FORLOOP": 1,
+    "MOVE": 30
+   }
+  },
+  "empty_7b": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "empty_7b_end": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "gsub_fn64": {
+   "R": 1,
+   "body": "c = gsub(s, '%a', fn)",
+   "cf": {
+    "string.gsub": [
+     1,
+     64
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "gsub with a Lua function, 64 calls from C",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 1,
+    "LOADK": 1,
+    "MOVE": 3,
+    "RETURN": 64
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "GETUPVAL": 1,
+    "LOADK": 1,
+    "MOVE": 3
+   }
+  },
+  "pcall_args": {
+   "R": 5,
+   "body": "a, b, c = pcall(f, a, b, c)",
+   "cf": {
+    "pcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "pcall with 3 arguments and 2 results",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 5,
+    "MOVE": 45,
+    "RETURN": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETUPVAL": 5,
+    "MOVE": 35
+   }
+  },
+  "pcall_err_lua": {
+   "R": 5,
+   "body": "pcall(f)",
+   "cf": {
+    "error": [
+     1,
+     0
+    ],
+    "pcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {
+    "concat_bytes": 525,
+    "num2str": 5
+   },
+   "dr": {},
+   "kind": null,
+   "note": "an error raised in a Lua function (the message gets its position)",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETGLOBAL": 5,
+    "GETUPVAL": 5,
+    "LOADK": 5,
+    "MOVE": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETUPVAL": 5,
+    "MOVE": 5
+   }
+  },
+  "pcall_err_tab": {
+   "R": 5,
+   "body": "pcall(f)",
+   "cf": {
+    "error": [
+     1,
+     0
+    ],
+    "pcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "an error with a table value",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETGLOBAL": 5,
+    "GETUPVAL": 10,
+    "MOVE": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETUPVAL": 5,
+    "MOVE": 5
+   }
+  },
+  "pcall_nested": {
+   "R": 5,
+   "body": "pcall(pcall, f)",
+   "cf": {
+    "pcall": [
+     2,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "pcall of pcall",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 5,
+    "MOVE": 10,
+    "RETURN": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETUPVAL": 5,
+    "MOVE": 10
+   }
+  },
+  "pcall_work": {
+   "R": 1,
+   "body": "pcall(g)",
+   "cf": {
+    "pcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "the same function through pcall",
+   "ops": {
+    "ADD": 20,
+    "ADD#num": 20,
+    "CALL": 1,
+    "FORLOOP": 22,
+    "FORLOOP#num": 22,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETUPVAL": 1,
+    "LOADK": 4,
+    "MOVE": 1,
+    "RETURN": 1
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "GETUPVAL": 1,
+    "MOVE": 1
+   }
+  },
+  "sortc100": {
+   "R": 1,
+   "body": "for j = 1, 100 do w[j] = src[j] end; sort(w, lt)",
+   "cf": {
+    "table.sort": [
+     1,
+     664
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "table.sort of 100 numbers, a Lua comparator",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 102,
+    "FORLOOP#num": 102,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 100,
+    "LOADBOOL": 613,
+    "LOADK": 3,
+    "LT": 613,
+    "LT#num": 613,
+    "MOVE": 3,
+    "RETURN": 613,
+    "SETTABLE": 100
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "SETTABLE": 1
+   }
+  },
+  "sortc1000": {
+   "R": 1,
+   "body": "for j = 1, 1000 do w[j] = src[j] end; sort(w, lt)",
+   "cf": {
+    "table.sort": [
+     1,
+     9966
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "table.sort of 1000 numbers, a Lua comparator",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1002,
+    "FORLOOP#num": 1002,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 1000,
+    "LOADBOOL": 10427,
+    "LOADK": 3,
+    "LT": 10427,
+    "LT#num": 10427,
+    "MOVE": 3,
+    "RETURN": 10427,
+    "SETTABLE": 1000
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "SETTABLE": 1
+   }
+  },
+  "sortc10000": {
+   "R": 1,
+   "body": "for j = 1, 10000 do w[j] = src[j] end; sort(w, lt)",
+   "cf": {
+    "table.sort": [
+     1,
+     132877
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "table.sort of 10000 numbers, a Lua comparator",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 10002,
+    "FORLOOP#num": 10002,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 10000,
+    "LOADBOOL": 139702,
+    "LOADK": 3,
+    "LT": 139702,
+    "LT#num": 139702,
+    "MOVE": 3,
+    "RETURN": 139702,
+    "SETTABLE": 10000
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "SETTABLE": 1
+   }
+  },
+  "sortf1000": {
+   "R": 1,
+   "body": "for j = 1, 1000 do w[j] = src[j] end; sort(w, byk)",
+   "cf": {
+    "table.sort": [
+     1,
+     9966
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "1000 records sorted by a field",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1002,
+    "FORLOOP#num": 1002,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 21854,
+    "LOADBOOL": 10427,
+    "LOADK": 3,
+    "LT": 10427,
+    "LT#num": 10427,
+    "MOVE": 3,
+    "RETURN": 10427,
+    "SETTABLE": 1000
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "SETTABLE": 1
+   }
+  },
+  "sortn100": {
+   "R": 1,
+   "body": "for j = 1, 100 do w[j] = src[j] end; sort(w)",
+   "cf": {
+    "table.sort": [
+     1,
+     664
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "table.sort of 100 numbers, no comparator",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 102,
+    "FORLOOP#num": 102,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 100,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 100
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 1
+   }
+  },
+  "sortn1000": {
+   "R": 1,
+   "body": "for j = 1, 1000 do w[j] = src[j] end; sort(w)",
+   "cf": {
+    "table.sort": [
+     1,
+     9966
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "table.sort of 1000 numbers, no comparator",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1002,
+    "FORLOOP#num": 1002,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 1000,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 1000
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 1
+   }
+  },
+  "sortn10000": {
+   "R": 1,
+   "body": "for j = 1, 10000 do w[j] = src[j] end; sort(w)",
+   "cf": {
+    "table.sort": [
+     1,
+     132877
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "table.sort of 10000 numbers, no comparator",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 10002,
+    "FORLOOP#num": 10002,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 10000,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 10000
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 1
+   }
+  },
+  "sorts1000": {
+   "R": 1,
+   "body": "for j = 1, 1000 do w[j] = src[j] end; sort(w)",
+   "cf": {
+    "table.sort": [
+     1,
+     9966
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "1000 strings, no comparator (string compares)",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1002,
+    "FORLOOP#num": 1002,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 1000,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 1000
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3,
+    "MOVE": 2,
+    "SETTABLE": 1
+   }
+  },
+  "tcat_fmt256": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 256 do t[k] = format('%d,', k) end; c = concat(t)",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 4160,
+    "alloc_calls": 10,
+    "gc_units": 2937.92
+   },
+   "dr": {},
+   "kind": null,
+   "note": "string.format pieces, then table.concat",
+   "ops": {
+    "CALL": 257,
+    "FORLOOP": 258,
+    "FORLOOP#num": 258,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 259,
+    "MOVE": 515,
+    "NEWTABLE": 1,
+    "SETTABLE": 256
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 2,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 4,
+    "MOVE": 5,
+    "NEWTABLE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tcat_loop1024": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 1024 do t[k] = 'abcdefgh' end; c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     1024
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 16693.76,
+    "alloc_calls": 12.12,
+    "concat_bytes": 13352,
+    "gc_units": 9645.92
+   },
+   "dr": {},
+   "kind": null,
+   "note": "1024 pieces of 8 bytes into a table, then table.concat",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 1026,
+    "FORLOOP#num": 1026,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 1024
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tcat_loop128": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 128 do t[k] = 'abcdefgh' end; c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     128
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 2112,
+    "alloc_calls": 9,
+    "gc_units": 1428.456
+   },
+   "dr": {},
+   "kind": null,
+   "note": "128 pieces of 8 bytes into a table, then table.concat",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 130,
+    "FORLOOP#num": 130,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 128
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tcat_loop16": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 16 do t[k] = 'abcdefgh' end; c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     16
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 320,
+    "alloc_calls": 6,
+    "gc_units": 151.872
+   },
+   "dr": {},
+   "kind": null,
+   "note": "16 pieces of 8 bytes into a table, then table.concat",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 18,
+    "FORLOOP#num": 18,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 16
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "tcat_loop4096": {
+   "R": 1,
+   "body": "local t = {}; for k = 1, 4096 do t[k] = 'abcdefgh' end; c = concat(t)",
+   "cf": {
+    "table.concat": [
+     1,
+     4096
+    ]
+   },
+   "counts": {
+    "alloc_bytes": 76069.6,
+    "alloc_calls": 15.4,
+    "concat_bytes": 96752,
+    "gc_units": 42255.36
+   },
+   "dr": {},
+   "kind": null,
+   "note": "4096 pieces of 8 bytes into a table, then table.concat",
+   "ops": {
+    "CALL": 1,
+    "FORLOOP": 4098,
+    "FORLOOP#num": 4098,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 4096
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "LOADK": 3,
+    "MOVE": 3,
+    "NEWTABLE": 1,
+    "SETTABLE": 1
+   }
+  },
+  "xpcall_ok": {
+   "R": 5,
+   "body": "xpcall(f, h)",
+   "cf": {
+    "xpcall": [
+     1,
+     0
+    ]
+   },
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "xpcall, no error",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 5,
+    "RETURN": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 5
+   }
+  }
+ },
+ "probe": "P7b",
+ "reps": 5,
+ "static_differs": [
+  "sortn100",
+  "sortc100",
+  "sortn1000",
+  "sortc1000",
+  "sortn10000",
+  "sortc10000",
+  "sortf1000",
+  "sorts1000",
+  "cat_loop16",
+  "cat_loop128",
+  "cat_loop512",
+  "cat_loop1024",
+  "tcat_loop16",
+  "tcat_loop128",
+  "tcat_loop1024",
+  "tcat_loop4096",
+  "cat_num256",
+  "tcat_fmt256",
+  "clo_loop64",
+  "clo_up3",
+  "clo_parent",
+  "clo_call",
+  "call_work",
+  "pcall_work",
+  "pcall_args",
+  "pcall_err_lua",
+  "pcall_err_tab",
+  "pcall_nested",
+  "xpcall_ok",
+  "gsub_fn64"
+ ],
+ "tag": "P7b ",
+ "target_ms": 500
+}

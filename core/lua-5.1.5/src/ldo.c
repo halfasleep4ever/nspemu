@@ -28,6 +28,7 @@
 #include "ltm.h"
 #include "lundump.h"
 #include "lvm.h"
+#include "lnspemu.h"
 #include "lzio.h"
 
 
@@ -142,6 +143,7 @@ void luaD_reallocstack (lua_State *L, int newsize) {
   TValue *oldstack = L->stack;
   int realsize = newsize + 1 + EXTRA_STACK;
   lua_assert(L->stack_last - L->stack == L->stacksize - EXTRA_STACK - 1);
+  nsp_misc(NSPM_STACKSLOT, (nsp_u64)realsize);  /* nspemu v0.4: the copy of the stack */
   luaM_reallocvector(L, L->stack, L->stacksize, realsize, TValue);
   L->stacksize = realsize;
   L->stack_last = L->stack+newsize;
@@ -274,6 +276,7 @@ int luaD_precall (lua_State *L, StkId func, int nresults) {
     CallInfo *ci;
     StkId st, base;
     Proto *p = cl->p;
+    if (nsp_charge_on && !nsp_in_host) { nsp_cacc(cl, 1); nsp_cacc(p, 1); }  /* nspemu v0.4: the closure, its Proto */
     luaD_checkstack(L, p->maxstacksize);
     func = restorestack(L, funcr);
     if (!p->is_vararg) {  /* no varargs? */
@@ -283,6 +286,7 @@ int luaD_precall (lua_State *L, StkId func, int nresults) {
     }
     else {  /* vararg function */
       int nargs = cast_int(L->top - func) - 1;
+      nsp_misc(NSPM_VARARG, 1); nsp_misc(NSPM_VARARG_ARG, (nsp_u64)(nargs > 0 ? nargs : 0));  /* nspemu v0.4 */
       base = adjust_varargs(L, p, nargs);
       func = restorestack(L, funcr);  /* previous call may change the stack */
     }
@@ -294,6 +298,7 @@ int luaD_precall (lua_State *L, StkId func, int nresults) {
     L->savedpc = p->code;  /* starting point */
     ci->tailcalls = 0;
     ci->nresults = nresults;
+    if (ci->top > L->top) nsp_misc(NSPM_CALLSLOT, (nsp_u64)(ci->top - L->top));  /* nspemu v0.4 */
     for (st = L->top; st < ci->top; st++)
       setnilvalue(st);
     L->top = ci->top;
@@ -368,14 +373,18 @@ int luaD_poscall (lua_State *L, StkId firstResult) {
 ** function position.
 */ 
 void luaD_call (lua_State *L, StkId func, int nResults) {
+  int nsp_h = nsp_in_host;  /* nspemu v0.2: the caller's host flag comes back after the call */
   if (++L->nCcalls >= LUAI_MAXCCALLS) {
     if (L->nCcalls == LUAI_MAXCCALLS)
       luaG_runerror(L, "C stack overflow");
     else if (L->nCcalls >= (LUAI_MAXCCALLS + (LUAI_MAXCCALLS>>3)))
       luaD_throw(L, LUA_ERRERR);  /* error while handing stack error */
   }
-  if (luaD_precall(L, func, nResults) == PCRLUA)  /* is a Lua function? */
+  if (luaD_precall(L, func, nResults) == PCRLUA) {  /* is a Lua function? */
+    nsp_misc(NSPM_CCALL, 1);  /* nspemu v0.3: a call from C (or a metamethod) into Lua */
     luaV_execute(L, 1);  /* call it */
+  }
+  nsp_in_host = nsp_h;
   L->nCcalls--;
   luaC_checkGC(L);
 }
@@ -461,7 +470,9 @@ int luaD_pcall (lua_State *L, Pfunc func, void *u,
   lu_byte old_allowhooks = L->allowhook;
   ptrdiff_t old_errfunc = L->errfunc;
   L->errfunc = ef;
+  { int nsp_h = nsp_in_host;  /* nspemu v0.2 */
   status = luaD_rawrunprotected(L, func, u);
+  nsp_in_host = nsp_h; }
   if (status != 0) {  /* an error occurred? */
     StkId oldtop = restorestack(L, old_top);
     luaF_close(L, oldtop);  /* close eventual pending closures */

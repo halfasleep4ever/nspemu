@@ -26,6 +26,10 @@ a screenshot. On the calculator, enter shows the next page and esc the previous 
 | PK | 10 keys pressed during a 3 s busy handler: queued or dropped | about 20 s |
 | PC | the CPU clock on USB against battery (a float loop and a table loop every 4 s) | until closed |
 | PD | timer diagnostics: 20 cases of long handlers, paints and timer starts | about 1 min |
+| P7a | table growth by final size (array and hash parts), the same writes into a presized table, lookups in hash tables of 1,024 to 100,000 keys | about 3 min |
+| P7b | `table.sort` with and without a Lua comparator, `..` in loops against `table.concat`, closures, `pcall` / `xpcall`, `gsub` with a function | about 2 min |
+| P8 | call frames (functions with 2 to 160 stack slots), vararg calls, `__index` / `__newindex` chains, the code footprint (N distinct functions against one) and the data footprint | about 3 min |
+| P9 | drawing as large apps draw: a different string in each call against the same one, font changes, colored text on a fill, widths of different strings | about 2 min |
 
 P2 runs are 2 s each, the median of 5. P3 and P4 runs are 0.5 s each, so the 10 ms counter step stays
 under 2%. Every bench case also runs an empty loop of the same shape, so the fit can subtract the loop. A
@@ -105,7 +109,8 @@ on PD's first 10 cases.
 
 ## The fitter
 
-`probe/fit.py` builds one row per bench case:
+The current fitter is `probe/fit.py --v04` (section "The v0.4 fit" below). The first fitter, still in
+`probe/fit.py`, builds one row per bench case:
 
 - The target is the device cycles per loop iteration: the median run time / N x 396,000. Nothing is
   subtracted: the empty loops are rows of their own, so the loop's opcodes are fitted with everything
@@ -152,6 +157,52 @@ The large residuals point to terms the table does not have yet, not to noise:
   Without P5, alloc and gc_per_unit were fitted together and gc came out 0; P5's full collects now give
   the GC its own rows.
 - The string compare per byte and `string.format("%s")` per byte are not in the table.
+
+### The v0.2 to v0.4 fits
+
+From v0.2 on, the counts come from nspemu itself (`probe/gen/remix_nspemu.py`), so every column is a class the
+core charges. v0.3 added table resizes, hash lookups in tables of at least 2^11 / 2^15 nodes, calls from C
+into Lua and upvalues (P7a, P7b). v0.4 adds per-slot call frames, vararg calls, metatable steps, Lua stack
+reallocations and the data-cache misses (`vm.cmiss` for bytecode, `vm.dmiss` for VM data).
+
+v0.4 also fits timed steps of two large apps (the developer's own; their rows are not in this repository).
+An instrumented copy of each app replays key strings through the app's own handlers and times each step with
+the 10 ms counter: the handlers of a key, the mean of 4 or 9 repaints, the background module load. nspemu
+runs the same document and cuts its class counts at the same counter reads, so each step becomes a fit row.
+The counter reads floor, so each reading gets the midpoint of its 10 ms step, given where the step started.
+
+| table | rows | micro MAPE | app A, held out | app B, held out |
+|---|---|---|---|---|
+| `device_fit_v02` | 246 micro | 3.6% | - | - |
+| `device_fit_v03` | 320 micro | 6.5% | 42% (v0.3 run in nspemu) | 50% |
+| `device_fit_v04` | 320 micro + 340 app steps | 8.2% | 18% | 32% (24% when fitted with both) |
+
+The app columns are the mean absolute error over 15 and 12 groups of steps (key handlers, repaints,
+the background load, a fault search), each app predicted by a table fitted without it. How the v0.4 fit
+keeps the app rows honest:
+
+- NNLS with Huber reweighting (k = 1.345 robust sigmas), so a step with a garbage-collector pause at a
+  different point than in nspemu does not move the table.
+- A class that no micro row measures keeps its micro value: the app rows cannot invent a cost for it.
+  (Without this rule the fit priced `timer.getMilliSecCounter` at 870,000 cycles and failed the held-out
+  app by 2,000 percent.)
+- A prior pulls each measured class toward its micro-only value. Its weight (0.03) was chosen by the
+  cross-validation over 0 to 3; larger weights keep the micro fit and lose the apps.
+
+What the app steps showed (v0.3 against the handheld): repaints and key handlers took about 2x the predicted
+time in both apps, while a tight fault-search loop was only 9 percent slow. No single opcode or C function
+class explains it: the gap scales with the code a step touches. In the fit, the bytecode-miss class takes
+about 6,000 cycles per miss, far above one 32-byte line fill. So it stands for the whole large-app effect
+(instruction cache, TLB, the interpreter's own code, draw code), not for the data cache alone. P8 times the
+code footprint directly, and P9 times draws with a different string in each call.
+
+The first handheld runs of P8 and P9 (`probe/results/P8_*.json`, `P9_*.json`) say the footprint is real but
+small. A pass over 256 different functions costs about 1.1 ms more than 256 calls of one function
+(2.9 against 1.8 ms); the v0.4 table predicts 9.6 ms more. A call frame costs about 8 cycles per stack slot
+(a call takes 1.0 us with 2 slots, 4.2 us with 162). Drawing a different one-character string each call is
+27 percent slower than drawing the same one (0.12 against 0.095 ms a draw), and 7 percent slower with 8
+characters; changing fonts costs about 9 percent. So code footprint alone does not explain the 2x of large
+apps. These rows are not in the v0.4 fit yet.
 
 ### Timing anchors
 
@@ -200,6 +251,7 @@ A cost table is one JSON object:
 | `cfunc` | `{name: {"call": cycles, "per_unit": cycles}}` for C functions (`string.sub`, `table.insert`, `math.sqrt`, `clfast.solve`, ...) |
 | `draw` | `{gc method: {"call", "per_pixel", "per_glyph"}}`, plus `frame` (per paint; per_pixel = the painted area) |
 | `alloc` | `{"per_call", "per_byte"}` per allocation (Mac `lua_Alloc` calls with nsize > 0, and bytes of growth) |
+| `cache` | optional: `{"kb", "ways", "line"}`, the geometry of the data-cache model (default 16, 4, 32) |
 | `gc_per_unit` | cycles per `lgc.c` singlestep work unit |
 | `load` | `{"fixed_cycles", "per_source_byte"}` for opening the document |
 | `notes` | how the table was made |
@@ -207,7 +259,11 @@ A cost table is one JSON object:
 Units: string functions count bytes of the main input (`string.rep` and `string.format` with `%s`: output
 bytes; `loadstring`: source bytes). Table functions count elements (`table.sort`: N log2 N). Pseudo-names
 for VM work: `vm.concat` (per result byte), `vm.newtable` and `vm.rehash` (per slot), `vm.num2str` and
-`vm.str2num` (per conversion), `vm.setlist` (per element); `event` is charged per handler call. Extra keys
+`vm.str2num` (per conversion), `vm.setlist` (per element); `event` is charged per handler call. v0.3 and v0.4
+add `vm.resize` (per resize + per array slot), `vm.resize:hash` (per hash node), `vm.hlook:L` / `:XL`,
+`vm.ccall`, `vm.upval`, `vm.upclose`, `vm.callslot` (per stack slot a Lua call clears), `vm.vararg` (per
+vararg call + per argument), `vm.mthop` (per metatable step), `vm.stackslot` (per slot of a stack
+reallocation), `vm.cmiss` and `vm.dmiss` (per data-cache-model miss). Extra keys
 such as `string.format:%d`, `drawLine:dashed` or `drawString:24` hold variants.
 
 Drawing pixels: fillRect w x h; drawRect 2(w + h); drawLine max(|dx|, |dy|) + 1; drawArc pi x d x

@@ -1,0 +1,730 @@
+{
+ "cases": {
+  "call_a3": {
+   "R": 10,
+   "body": "f(a, b, c)",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "3 arguments, 3 parameters",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 30,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 30
+   }
+  },
+  "call_f160": {
+   "R": 10,
+   "body": "g()",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "the same with 160 locals (about 162 slots)",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "LOADBOOL": 10,
+    "RETURN": 10,
+    "TEST": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10
+   }
+  },
+  "call_f2": {
+   "R": 10,
+   "body": "f()",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a call of an empty function (2 slots)",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10
+   }
+  },
+  "call_f40": {
+   "R": 10,
+   "body": "g()",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a call of a function with 40 locals in a block that never runs (about 42 slots)",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "LOADBOOL": 10,
+    "RETURN": 10,
+    "TEST": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10
+   }
+  },
+  "call_r2": {
+   "R": 10,
+   "body": "a, b = f(a, b)",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "2 arguments, 2 results",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 60,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 40
+   }
+  },
+  "code_diff1024": {
+   "R": 1,
+   "body": "for j = 1, 1024 do fs[j]() end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "1024 calls of 1024 distinct functions (a 12-add body, about 40 bytecodes)",
+   "ops": {
+    "ADD": 12288,
+    "ADD#num": 12288,
+    "CALL": 1024,
+    "FORLOOP": 1026,
+    "FORLOOP#num": 1026,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 1024,
+    "LOADK": 1027,
+    "RETURN": 1024
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3
+   }
+  },
+  "code_diff256": {
+   "R": 1,
+   "body": "for j = 1, 256 do fs[j]() end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "256 calls of 256 distinct functions (a 12-add body, about 40 bytecodes)",
+   "ops": {
+    "ADD": 3072,
+    "ADD#num": 3072,
+    "CALL": 256,
+    "FORLOOP": 258,
+    "FORLOOP#num": 258,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 256,
+    "LOADK": 259,
+    "RETURN": 256
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3
+   }
+  },
+  "code_diff64": {
+   "R": 1,
+   "body": "for j = 1, 64 do fs[j]() end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "64 calls of 64 distinct functions (a 12-add body, about 40 bytecodes)",
+   "ops": {
+    "ADD": 768,
+    "ADD#num": 768,
+    "CALL": 64,
+    "FORLOOP": 66,
+    "FORLOOP#num": 66,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 64,
+    "LOADK": 67,
+    "RETURN": 64
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3
+   }
+  },
+  "code_same1024": {
+   "R": 1,
+   "body": "for j = 1, 1024 do fs[j]() end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "1024 calls of one function (a 12-add body, about 40 bytecodes)",
+   "ops": {
+    "ADD": 12288,
+    "ADD#num": 12288,
+    "CALL": 1024,
+    "FORLOOP": 1026,
+    "FORLOOP#num": 1026,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 1024,
+    "LOADK": 1027,
+    "RETURN": 1024
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3
+   }
+  },
+  "code_same256": {
+   "R": 1,
+   "body": "for j = 1, 256 do fs[j]() end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "256 calls of one function (a 12-add body, about 40 bytecodes)",
+   "ops": {
+    "ADD": 3072,
+    "ADD#num": 3072,
+    "CALL": 256,
+    "FORLOOP": 258,
+    "FORLOOP#num": 258,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 256,
+    "LOADK": 259,
+    "RETURN": 256
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 1,
+    "LOADK": 3
+   }
+  },
+  "data_diff256": {
+   "R": 1,
+   "body": "for j = 1, 256 do c = ts[j].x end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field of 256 distinct tables, 256 times",
+   "ops": {
+    "FORLOOP": 258,
+    "FORLOOP#num": 258,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 512,
+    "LOADK": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 2,
+    "LOADK": 3
+   }
+  },
+  "data_diff4096": {
+   "R": 1,
+   "body": "for j = 1, 4096 do c = ts[j].x end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field of 4096 distinct tables, 4096 times",
+   "ops": {
+    "FORLOOP": 4098,
+    "FORLOOP#num": 4098,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 8192,
+    "LOADK": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 2,
+    "LOADK": 3
+   }
+  },
+  "data_same256": {
+   "R": 1,
+   "body": "for j = 1, 256 do c = ts[j].x end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field of one table, 256 times",
+   "ops": {
+    "FORLOOP": 258,
+    "FORLOOP#num": 258,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 512,
+    "LOADK": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 2,
+    "LOADK": 3
+   }
+  },
+  "data_same4096": {
+   "R": 1,
+   "body": "for j = 1, 4096 do c = ts[j].x end",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field of one table, 4096 times",
+   "ops": {
+    "FORLOOP": 4098,
+    "FORLOOP#num": 4098,
+    "FORPREP": 1,
+    "FORPREP#num": 1,
+    "GETTABLE": 8192,
+    "LOADK": 3
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 2,
+    "FORPREP": 1,
+    "GETTABLE": 2,
+    "LOADK": 3
+   }
+  },
+  "empty_8": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "empty_8_end": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "mt_fn": {
+   "R": 10,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "__index is a function (a call from the VM into Lua)",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 10,
+    "LOADK": 10,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 10
+   }
+  },
+  "mt_get0": {
+   "R": 10,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field of the table itself (no metatable step)",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 10
+   }
+  },
+  "mt_get1": {
+   "R": 10,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a field one __index step away",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 10
+   }
+  },
+  "mt_get2": {
+   "R": 10,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "two __index steps",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 10
+   }
+  },
+  "mt_get3": {
+   "R": 10,
+   "body": "c = o.x",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "three __index steps",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "GETTABLE": 10
+   }
+  },
+  "mt_self1": {
+   "R": 10,
+   "body": "o:m()",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a method call through the class (one __index step), as UI objects do",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "RETURN": 10,
+    "SELF": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "SELF": 10
+   }
+  },
+  "mt_set1": {
+   "R": 10,
+   "body": "o.y = c",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "a store one __newindex step away",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "SETTABLE": 10
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1,
+    "SETTABLE": 10
+   }
+  },
+  "rec_40": {
+   "R": 1,
+   "body": "c = rec(40)",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "41 nested calls (not tail calls)",
+   "ops": {
+    "ADD": 40,
+    "ADD#num": 40,
+    "CALL": 41,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 41,
+    "LOADK": 2,
+    "LT": 41,
+    "LT#num": 41,
+    "MOVE": 1,
+    "RETURN": 41,
+    "SUB": 40,
+    "SUB#num": 40
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 1,
+    "FORLOOP": 1,
+    "GETUPVAL": 1,
+    "LOADK": 1,
+    "MOVE": 1
+   }
+  },
+  "va_0": {
+   "R": 10,
+   "body": "v()",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 1040,
+    "alloc_calls": 20.001,
+    "gc_units": 867.312
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a vararg function, no arguments",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10
+   }
+  },
+  "va_3": {
+   "R": 10,
+   "body": "v(a, b, c)",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 1520,
+    "alloc_calls": 30,
+    "gc_units": 1138.856
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a vararg function, 3 arguments",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 30,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 30
+   }
+  },
+  "va_8": {
+   "R": 10,
+   "body": "v(a, b, c, a, b, c, a, b)",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 2320,
+    "alloc_calls": 30,
+    "gc_units": 1643.648
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a vararg function, 8 arguments",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 80,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 80
+   }
+  },
+  "va_fixed": {
+   "R": 10,
+   "body": "v(a, b, c)",
+   "cf": {},
+   "counts": {
+    "alloc_bytes": 1360,
+    "alloc_calls": 30,
+    "gc_units": 1060.512
+   },
+   "dr": {},
+   "kind": null,
+   "note": "a fixed parameter and 2 varargs",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 30,
+    "RETURN": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 30
+   }
+  },
+  "va_ret3": {
+   "R": 10,
+   "body": "a, b, c = v(a, b, c)",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "return ... with 3 arguments",
+   "ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETUPVAL": 10,
+    "MOVE": 60,
+    "RETURN": 10,
+    "VARARG": 10
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 10,
+    "FORLOOP": 1,
+    "GETUPVAL": 10,
+    "MOVE": 60
+   }
+  }
+ },
+ "probe": "P8",
+ "reps": 5,
+ "static_differs": [
+  "call_f2",
+  "call_f40",
+  "call_f160",
+  "call_a3",
+  "call_r2",
+  "va_0",
+  "va_3",
+  "va_8",
+  "va_ret3",
+  "va_fixed",
+  "mt_self1",
+  "mt_fn",
+  "rec_40",
+  "code_diff64",
+  "code_diff256",
+  "code_diff1024",
+  "code_same256",
+  "code_same1024",
+  "data_diff256",
+  "data_same256",
+  "data_diff4096",
+  "data_same4096"
+ ],
+ "tag": "P8  ",
+ "target_ms": 500
+}

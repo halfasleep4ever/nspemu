@@ -16,6 +16,7 @@
 #include "lobject.h"
 #include "lstate.h"
 #include "lstring.h"
+#include "lnspemu.h"
 
 
 
@@ -53,7 +54,9 @@ static TString *newlstr (lua_State *L, const char *str, size_t l,
   stringtable *tb;
   if (l+1 > (MAX_SIZET - sizeof(TString))/sizeof(char))
     luaM_toobig(L);
+  nsp_akind = NSPA_STR;  /* nspemu */
   ts = cast(TString *, luaM_malloc(L, (l+1)*sizeof(char)+sizeof(TString)));
+  nsp_misc(NSPM_NEWSTR, 1); nsp_misc(NSPM_NEWSTR_BYTE, (nsp_u64)l);  /* nspemu */
   ts->tsv.len = l;
   ts->tsv.hash = h;
   ts->tsv.marked = luaC_white(G(L));

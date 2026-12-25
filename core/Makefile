@@ -39,7 +39,7 @@ build/clfast.o: clfast/clfast.c clfast/shim/os.h | build
 	  '-DCLFAST_DOCDIR=nsp_docdir()' -Iclfast/shim -I$(LUA) -c $< -o $@
 
 nspemu: $(OBJ)
-	$(CC) -O2 $(OBJ) -lm -o $@
+	$(CC) -O2 $(OBJ) -lm -o $@.tmp && mv -f $@.tmp $@
 
 # stock Lua 5.1.5 (unpatched): the reference interpreter for the tests and the probe tools
 build/orig/%.o: $(ORIG)/%.c $(wildcard $(ORIG)/*.h) | build/orig
@@ -51,9 +51,10 @@ bin/lua: $(ORIG_OBJ) build/orig/lua.o | bin
 bin/luac: $(ORIG_OBJ) build/orig/luac.o build/orig/print.o | bin
 	$(CC) -O2 $^ -lm -o $@
 
-# The glyph file is rendered on this Mac from its own fonts (CoreText). It is not part of the
+# The glyph file is rendered on this Mac from its own fonts (CoreText), fitted to the handheld's
+# measured metrics (fonts/metrics.txt). It is not part of the
 # repository. If it cannot be made, the core still runs and draws text as outline boxes.
-$(GLYPHS): ../fonts/make_fonts.m ../fonts/codepoints.txt
+$(GLYPHS): ../fonts/make_fonts.m ../fonts/codepoints.txt ../fonts/metrics.txt
 	-sh ../fonts/build.sh || echo "warning: fonts/glyphs.bin was not made; text will be drawn as boxes"
 
 fonts:

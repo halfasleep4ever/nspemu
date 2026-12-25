@@ -113,6 +113,22 @@ nspemu does not reproduce the stall.
 
 - 10 keys pressed during a 3 s busy handler all arrive after it ends, in order, 0 to 20 ms apart,
   all within 120 ms. Keys queue; they are not dropped. [PK]
+- What the math keys send to `on.charIn` (the PK log, decoded byte for byte) [PK]:
+
+| key | string |
+|---|---|
+| sin, cos, tan | `sin(` `cos(` `tan(` |
+| ctrl+sin (sin⁻¹) | `sin` U+F005 `(` (a private-use character) |
+| ln (ctrl+e^x), log (ctrl+10^x) | `ln(` `log(` |
+| 10^x | `10^(` |
+| x², √ (ctrl+x²) | `^2` `√(` (U+221A) |
+| π | `π` (U+03C0) |
+| EE | `ᴇ` (U+1D07) |
+| subtract, (−) negative | `-` (ASCII), `−` (U+2212) |
+| ×, ÷, +, ^ | `*` `/` `+` `^` (ASCII) |
+| e^x | no event at all |
+
+  In the key syntax, `{minus}` is the (−) negative key; a plain `-` is the subtract key.
 
 ## Fonts
 
@@ -167,8 +183,21 @@ nspemu does not reproduce the stall.
 - Opening a 1.72 MB Lua script takes about 5 s.
 - The per-opcode, per-call and per-pixel costs are in the fitted tables in `costs/`.
 
+[app-timing probes on two large apps, December 25]
+
+- Repaints of a text-heavy screen take 40 to 50 ms (a menu screen) and 90 to 180 ms (a page of worked
+  steps). Short key handlers take 10 to 60 ms each.
+- The table fitted to the benchmarks alone (v0.3) predicted about half of these times, in both apps. A tight
+  numeric search loop in the same app was only 9 percent slower than predicted.
+- A search with a 3 s clock guard listed all its cases after the app had finished loading (3,380 ms for the
+  key), but stopped with 3 cases not tried right after a cold open. A freshly opened app is slower than a warm
+  one.
+- `platform.window` can be replaced by a script's own table (a proxy): the OS then calls the proxy.
+
 ## Not measured yet
 
+- Why large apps run about 2x slower than their benchmark classes predict (caches, the TLB, the OS draw
+  code). P8 and P9 test the two main suspects.
 - The CPU clock on battery against USB (one forum post says 288 MHz on USB and 396 MHz on battery). The
   probe PC is built for it but has not run.
 - The event order on close, key repeat, and the window size in split views.

@@ -101,6 +101,7 @@ void luaF_close (lua_State *L, StkId level) {
     GCObject *o = obj2gco(uv);
     lua_assert(!isblack(o) && uv->v != &uv->u.value);
     L->openupval = uv->next;  /* remove from `open' list */
+    nsp_misc(NSPM_UPCLOSE, 1);  /* nspemu v0.3 */
     if (isdead(g, o))
       luaF_freeupval(L, uv);  /* free upvalue */
     else {

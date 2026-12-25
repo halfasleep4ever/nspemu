@@ -1,0 +1,336 @@
+{
+ "cases": {
+  "color_var": {
+   "R": 5,
+   "body": "j = j % 64 + 1; gc:setColorRGB(j, 96, 108)",
+   "dr": {
+    "setColorRGB": [
+     1,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "setColorRGB with a different color each call",
+   "nsp": {
+    "kx|ADD|whole": 4.922,
+    "kx|ADD|zero": 0.078,
+    "kx|MOD|whole": 5.0,
+    "misc|CALLSLOT": 10.0,
+    "nx|ADD": 5.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 5.0,
+    "op|ADD": 5.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 10.0,
+    "op|MOD": 5.0,
+    "op|MOVE": 5.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "empty_9": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "misc|CMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_9_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "font_cycle3": {
+   "R": 3,
+   "body": "gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'b', 9); gc:setFont('sansserif', 'r', 10)",
+   "dr": {
+    "setFont": [
+     3,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "three different fonts in turn (the apps switch r 9, b 9, r 10)",
+   "nsp": {
+    "misc|CALLSLOT": 18.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 9.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 27.0,
+    "op|SELF": 9.0
+   },
+   "px": false
+  },
+  "font_same3": {
+   "R": 3,
+   "body": "gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'r', 9)",
+   "dr": {
+    "setFont": [
+     3,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "the same font three times",
+   "nsp": {
+    "misc|CALLSLOT": 18.0,
+    "misc|DMISS": -0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 9.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 27.0,
+    "op|SELF": 9.0
+   },
+   "px": false
+  },
+  "str_diff1": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "a different single character each call",
+   "nsp": {
+    "key|get|arr": 3.0,
+    "kx|ADD|whole": 2.953,
+    "kx|ADD|zero": 0.047,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "nx|ADD": 3.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 3.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 3.0,
+    "op|GETUPVAL": 3.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str_diff8": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "a different 8-character string each call (64 in turn)",
+   "nsp": {
+    "key|get|arr": 3.0,
+    "kx|ADD|whole": 2.953,
+    "kx|ADD|zero": 0.047,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "misc|CMISS": -0.001,
+    "nx|ADD": 3.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 3.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 3.0,
+    "op|GETUPVAL": 3.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str_diff8_b10": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "a different string each call, bold 10",
+   "nsp": {
+    "key|get|arr": 3.0,
+    "kx|ADD|whole": 2.953,
+    "kx|ADD|zero": 0.047,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "nx|ADD": 3.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 3.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 3.0,
+    "op|GETUPVAL": 3.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str_diff8_col": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the same, gray text on a light blue fill (as the apps' rows)",
+   "nsp": {
+    "key|get|arr": 3.0,
+    "kx|ADD|whole": 2.953,
+    "kx|ADD|zero": 0.047,
+    "kx|MOD|whole": 3.0,
+    "misc|CALLSLOT": 6.0,
+    "nx|ADD": 3.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 3.0,
+    "op|ADD": 3.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 3.0,
+    "op|GETUPVAL": 3.0,
+    "op|LOADK": 9.0,
+    "op|MOD": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str_same1": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "the same 1 character",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "str_same8": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the same 8-character string each call (as P4)",
+   "nsp": {
+    "misc|CALLSLOT": 6.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 3.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 9.0,
+    "op|MOVE": 3.0,
+    "op|SELF": 3.0
+   },
+   "px": true
+  },
+  "sw_diff8": {
+   "R": 5,
+   "body": "j = j % 64 + 1; c = gc:getStringWidth(S[j])",
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the width of a different string each call",
+   "nsp": {
+    "key|get|arr": 5.0,
+    "kx|ADD|whole": 4.922,
+    "kx|ADD|zero": 0.078,
+    "kx|MOD|whole": 5.0,
+    "misc|CALLSLOT": 10.0,
+    "nx|ADD": 5.0,
+    "nx|FORLOOP": 1.0,
+    "nx|MOD": 5.0,
+    "op|ADD": 5.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 5.0,
+    "op|GETUPVAL": 5.0,
+    "op|MOD": 5.0,
+    "op|MOVE": 5.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  },
+  "sw_same8": {
+   "R": 5,
+   "body": "c = gc:getStringWidth(s)",
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the width of the same string",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 5.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0,
+    "op|SELF": 5.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P9",
+ "tag": "P9  "
+}

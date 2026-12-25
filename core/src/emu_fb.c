@@ -166,49 +166,76 @@ static int f_arc(lua_State *L) {
   return ret(L);
 }
 
-/* ------------------------------------------------------------------ glyphs */
-typedef struct { unsigned cp; short xo, yo; unsigned short w, h; unsigned char *a; } Glyph;
-typedef struct { int size, cellh, base, n; Glyph *g; int ascii[128]; } Font;
-static Font fonts[48];
-static int fonts_ok;
-/* the stub's advance widths (Helvetica, 1/1000 em); other bytes 600 (tests/ref_stub.lua) */
-static short HW[128];
-static void hw_init(void) {
-  static const short t[] = {32,278,33,278,34,355,35,556,36,556,37,889,38,667,39,222,40,333,41,333,42,389,43,584,
-    44,278,45,333,46,278,47,278,58,278,59,278,60,584,61,584,62,584,63,556,64,1015,65,667,66,667,67,722,68,722,
-    69,667,70,611,71,778,72,722,73,278,74,500,75,667,76,556,77,833,78,722,79,778,80,667,81,778,82,722,83,667,
-    84,611,85,722,86,667,87,944,88,667,89,667,90,611,91,278,92,278,93,278,94,469,95,556,96,222,97,556,98,556,
-    99,500,100,556,101,556,102,278,103,556,104,556,105,222,106,222,107,500,108,222,109,833,110,556,111,556,
-    112,556,113,556,114,333,115,500,116,278,117,556,118,500,119,722,120,500,121,500,122,500,123,334,124,260,
-    125,334,126,584};
-  int i;
-  for (i = 0; i < 128; i++) HW[i] = 600;
-  for (i = 0; i < (int)(sizeof t / sizeof t[0]); i += 2) HW[t[i]] = t[i + 1];
-  for (i = 48; i <= 57; i++) HW[i] = 556;
-}
+/* ------------------------------------------------------------------ fonts and glyphs
+ * Metrics come from the handheld (fonts/metrics.txt, probe P6): the advance width of every character
+ * 32..126 and the line height of each of the 56 fonts (2 families x 4 styles x sizes 7 9 10 11 12 16 24;
+ * size 16 is derived from 24). Widths add up with no kerning (P6 checked 17 strings per font).
+ * Other characters: the advance of the rendered glyph (fonts/glyphs.bin, CoreText at the fitted em), or
+ * the width of '0' without the glyph file. A control character (< 32 or 127) is CTRLW(size) wide
+ * (P6: "\t" and "\n" are 12 at size 12; other sizes are a guess: the size). A byte that does not start
+ * a valid UTF-8 sequence is 0 wide and not drawn (P6: "\176" = 0, "\194\176" = 6 at size 12).
+ * Font id = family x 28 + style x 7 + size index. */
+#define NFONT 56
+#define CTRLW(sz) (sz)
+typedef struct { unsigned cp; short xo, yo; unsigned short w, h, adv; unsigned char *a; } Glyph;
+typedef struct { int size, cellh, base, n, mw[95], hasm; Glyph *g; int ascii[128]; } Font;
+static Font fonts[NFONT];
+static int fonts_ok, metrics_ok;
+static const int FSZ[7] = {7, 9, 10, 11, 12, 16, 24};
 static unsigned rd32(FILE *f) { unsigned char b[4]; if (fread(b, 1, 4, f) != 4) return 0; return b[0] | b[1] << 8 | b[2] << 16 | (unsigned)b[3] << 24; }
 static unsigned rd16(FILE *f) { unsigned char b[2]; if (fread(b, 1, 2, f) != 2) return 0; return b[0] | b[1] << 8; }
+static int font_index(int fam, int sty, int size) {
+  int id;
+  for (id = 0; id < 7 && FSZ[id] != size; id++) ;
+  if (fam < 0 || fam > 1 || sty < 0 || sty > 3 || id >= 7) return -1;
+  return fam * 28 + sty * 7 + id;
+}
+/* metrics.txt: family style size height w32 .. w126 */
+int emu_metrics_load(const char *path) {
+  FILE *f = fopen(path, "r");
+  char line[2048];
+  int n = 0;
+  if (!f) return 0;
+  while (fgets(line, sizeof line, f)) {
+    char fam[16], sty[8], *p;
+    int size, h, used, id, k;
+    if (line[0] == '#') continue;
+    if (sscanf(line, "%15s %7s %d %d%n", fam, sty, &size, &h, &used) != 4) continue;
+    id = font_index(strcmp(fam, "serif") == 0 ? 1 : strcmp(fam, "sansserif") == 0 ? 0 : -1,
+                    !strcmp(sty, "r") ? 0 : !strcmp(sty, "b") ? 1 : !strcmp(sty, "i") ? 2 : !strcmp(sty, "bi") ? 3 : -1, size);
+    if (id < 0) continue;
+    fonts[id].size = size; fonts[id].cellh = h;
+    if (!fonts[id].base) fonts[id].base = (int)floor(0.76 * h + 0.5);   /* as fonts/make_fonts.m BASEF */
+    p = line + used;
+    for (k = 0; k < 95; k++) fonts[id].mw[k] = (int)strtol(p, &p, 10);
+    fonts[id].hasm = 1;
+    n++;
+  }
+  fclose(f);
+  metrics_ok = n == NFONT;
+  return metrics_ok;
+}
 int emu_fonts_load(const char *path) {
   FILE *f = fopen(path, "rb");
   unsigned nf, i, j;
   char mg[4];
-  hw_init();
   if (!f) return 0;
-  if (fread(mg, 1, 4, f) != 4 || memcmp(mg, "NSPF", 4) != 0) { fclose(f); return 0; }
+  if (fread(mg, 1, 4, f) != 4 || memcmp(mg, "NSP2", 4) != 0) { fclose(f); return 0; }
   nf = rd32(f);
-  for (i = 0; i < nf && i < 48; i++) {
+  for (i = 0; i < nf && i < NFONT; i++) {
     int fam = fgetc(f), sty = fgetc(f), size = fgetc(f), id;
-    static const int SZ[6] = {7, 9, 10, 11, 12, 24};
     Font *F;
     (void)fgetc(f);
-    for (id = 0; id < 6 && SZ[id] != size; id++) ;
-    F = &fonts[fam * 24 + sty * 6 + (id % 6)];
+    id = font_index(fam, sty, size);
+    if (id < 0) { fclose(f); return 0; }
+    F = &fonts[id];
     F->size = size; F->cellh = (int)rd16(f); F->base = (int)rd16(f); F->n = (int)rd32(f);
     F->g = (Glyph *)calloc((size_t)F->n, sizeof(Glyph));
     for (j = 0; j < 128; j++) F->ascii[j] = -1;
     for (j = 0; j < (unsigned)F->n; j++) {
       Glyph *g = &F->g[j];
       g->cp = rd32(f); g->xo = (short)rd16(f); g->yo = (short)rd16(f); g->w = (unsigned short)rd16(f); g->h = (unsigned short)rd16(f);
+      g->adv = (unsigned short)rd16(f);
       g->a = (unsigned char *)malloc((size_t)g->w * g->h + 1);
       if (fread(g->a, 1, (size_t)g->w * g->h, f) != (size_t)g->w * g->h) { fclose(f); return 0; }
       if (g->cp < 128) F->ascii[g->cp] = (int)j;
@@ -220,6 +247,7 @@ int emu_fonts_load(const char *path) {
 }
 static Glyph *glyph(Font *F, unsigned cp) {
   int lo = 0, hi = F->n - 1;
+  if (!F->g) return NULL;
   if (cp < 128) return F->ascii[cp] >= 0 ? &F->g[F->ascii[cp]] : NULL;
   while (lo <= hi) {                       /* glyphs are sorted by code point */
     int m = (lo + hi) / 2;
@@ -227,6 +255,40 @@ static Glyph *glyph(Font *F, unsigned cp) {
     if (F->g[m].cp < cp) lo = m + 1; else hi = m - 1;
   }
   return NULL;
+}
+/* the next character of s at *i: its code point (0x110000 = an invalid byte) and its byte length */
+static unsigned next_cp(const unsigned char *s, size_t n, size_t i, int *len) {
+  unsigned c = s[i];
+  int k, need = c < 0x80 ? 0 : (c & 0xE0) == 0xC0 ? 1 : (c & 0xF0) == 0xE0 ? 2 : (c & 0xF8) == 0xF0 ? 3 : -1;
+  *len = 1;
+  if (need < 0) return 0x110000;
+  if (need > 0 && i + (size_t)need >= n) return 0x110000;
+  for (k = 1; k <= need; k++) if ((s[i + k] & 0xC0) != 0x80) return 0x110000;
+  if (need == 1) c = (c & 31) << 6 | (s[i + 1] & 63);
+  else if (need == 2) c = (c & 15) << 12 | (s[i + 1] & 63) << 6 | (s[i + 2] & 63);
+  else if (need == 3) c = (c & 7) << 18 | (s[i + 1] & 63) << 12 | (s[i + 2] & 63) << 6 | (s[i + 3] & 63);
+  *len = need + 1;
+  return c;
+}
+static int adv_of(Font *F, unsigned cp) {
+  Glyph *g;
+  if (cp == 0x110000) return 0;
+  if (cp >= 32 && cp <= 126) return F->mw[cp - 32];
+  if (cp < 32 || cp == 127) return CTRLW(F->size);
+  g = glyph(F, cp);
+  return g ? g->adv : F->mw['0' - 32];
+}
+static Font *font_of(int fid) { return (fid >= 0 && fid < NFONT && fonts[fid].hasm) ? &fonts[fid] : NULL; }
+/* width(s, fontid) -> the measured width in px, the number of characters */
+static int f_textwidth(lua_State *L) {
+  size_t n, i = 0;
+  const unsigned char *s = (const unsigned char *)luaL_checklstring(L, 1, &n);
+  Font *F = font_of((int)luaL_checkinteger(L, 2));
+  long w = 0, nch = 0;
+  if (!F) return luaL_error(L, "no metrics for font %d", (int)lua_tointeger(L, 2));
+  while (i < n) { int len; unsigned cp = next_cp(s, n, i, &len); w += adv_of(F, cp); if (cp != 0x110000) nch++; i += (size_t)len; }
+  lua_pushnumber(L, (lua_Number)w); lua_pushnumber(L, (lua_Number)nch);
+  return 2;
 }
 static void blend(int x, int y, unsigned short c, int a) {
   unsigned short d;
@@ -240,77 +302,47 @@ static void blend(int x, int y, unsigned short c, int a) {
   R += (r - R) * a / 255; G += (g - G) * a / 255; B += (b - B) * a / 255;
   fb[y][x] = (unsigned short)(R << 11 | G << 5 | B);
 }
-/* No glyph file (fonts/glyphs.bin not made): each character becomes an outline box on the same
- * pen positions, so the layout and the pixel counts stay close to the real text. */
-static int text_boxes(lua_State *L, const unsigned char *s, size_t n, int x0, int y0, int fid,
-                      unsigned short c, int bold) {
-  static const int SZ[6] = {7, 9, 10, 11, 12, 24};
-  int size = SZ[fid % 6], cellh = (int)ceil(1.5 * size), bh = (int)(size * 0.85 + 0.5), nglyph = 0;
-  int top = y0 + (cellh - bh) / 2;
-  double scale = size * 1.2 * (bold ? 1.08 : 1.0) / 1000.0, cum = 0;
-  size_t i = 0;
-  while (i < n) {
-    unsigned cp = s[i];
-    int len = 1, units;
-    if (cp >= 0xF0 && i + 3 < n) len = 4;
-    else if (cp >= 0xE0 && i + 2 < n) len = 3;
-    else if (cp >= 0xC0 && i + 1 < n) len = 2;
-    units = cp < 128 ? HW[cp] : 600 * len;
-    if (cp != 32) {
-      int bx0 = x0 + (int)floor(cum * scale) + 1, bx1 = x0 + (int)floor((cum + units) * scale) - 2, k;
-      if (bx1 < bx0) bx1 = bx0;
-      for (k = bx0; k <= bx1; k++) { px(k, top, c); px(k, top + bh - 1, c); }
-      for (k = top + 1; k < top + bh - 1; k++) { px(bx0, k, c); px(bx1, k, c); }
-      nglyph++;
-    }
-    cum += units;
-    i += (size_t)len;
-  }
-  lua_pushnumber(L, (lua_Number)npx); lua_pushnumber(L, nglyph);
-  return 2;
-}
-/* text(s, x, ytop, fontid, color, bold) -> pixels, glyphs. Pen positions follow the stub's
- * widths (so text lines up with getStringWidth); the bitmaps come from fonts/glyphs.bin. */
+/* text(s, x, ytop, fontid, color) -> ink pixels, characters, width. The pen moves by the measured
+ * advance widths (the same as getStringWidth); the bitmaps come from fonts/glyphs.bin. Without the glyph
+ * file each character is an outline box on the same pen positions. */
 static int f_text(lua_State *L) {
   size_t n, i = 0;
   const unsigned char *s = (const unsigned char *)luaL_checklstring(L, 1, &n);
   double x = luaL_checknumber(L, 2), y = luaL_checknumber(L, 3);
-  int fid = (int)luaL_checkinteger(L, 4), bold = lua_toboolean(L, 6), nglyph = 0;
+  Font *F = font_of((int)luaL_checkinteger(L, 4));
   unsigned short c = col(L, 5);
-  Font *F = (fid >= 0 && fid < 48) ? &fonts[fid] : NULL;
-  double scale, cum = 0;
-  int x0 = ri(x), y0 = ri(y);
+  int x0 = ri(x), y0 = ri(y), pen = 0, nch = 0;
   npx = 0;
-  if (!F) { lua_pushnumber(L, 0); lua_pushnumber(L, 0); return 2; }
-  if (!fonts_ok || !F->g) return text_boxes(L, s, n, x0, y0, fid, c, bold);
-  scale = F->size * 1.2 * (bold ? 1.08 : 1.0) / 1000.0;
+  if (!F) { lua_pushnumber(L, 0); lua_pushnumber(L, 0); lua_pushnumber(L, 0); return 3; }
   while (i < n) {
-    unsigned cp = s[i]; int len = 1, units, gx, gy;
-    Glyph *g;
-    if (cp >= 0xF0 && i + 3 < n) { cp = (cp & 7) << 18 | (s[i+1] & 63) << 12 | (s[i+2] & 63) << 6 | (s[i+3] & 63); len = 4; }
-    else if (cp >= 0xE0 && i + 2 < n) { cp = (cp & 15) << 12 | (s[i+1] & 63) << 6 | (s[i+2] & 63); len = 3; }
-    else if (cp >= 0xC0 && i + 1 < n) { cp = (cp & 31) << 6 | (s[i+1] & 63); len = 2; }
-    units = cp < 128 ? HW[cp] : 600 * len;
-    g = glyph(F, cp);
-    if (!g && cp >= 128) g = glyph(F, '?');
-    if (g && cp != 32) {
-      int a, b, px0 = x0 + (int)floor(cum * scale) + g->xo;
-      for (b = 0; b < g->h; b++) {
-        gy = y0 + g->yo + b;
-        for (a = 0; a < g->w; a++) { gx = px0 + a; blend(gx, gy, c, g->a[b * g->w + a]); }
-      }
-      nglyph++;
+    int len, adv;
+    unsigned cp = next_cp(s, n, i, &len);
+    Glyph *g = NULL;
+    adv = adv_of(F, cp);
+    if (cp != 0x110000) nch++;
+    if (cp > 32 && cp != 127 && cp != 0x110000) {
+      g = glyph(F, cp);
+      if (!g && fonts_ok) g = glyph(F, '?');
     }
-    cum += units;
+    if (g) {
+      int a, b, px0 = x0 + pen + g->xo;
+      for (b = 0; b < g->h; b++) for (a = 0; a < g->w; a++) blend(px0 + a, y0 + g->yo + b, c, g->a[b * g->w + a]);
+    } else if (!fonts_ok && cp > 32 && cp != 127 && cp != 0x110000 && adv > 2) {
+      int bh = F->cellh * 6 / 10, top = y0 + F->base - bh, bx0 = x0 + pen + 1, bx1 = x0 + pen + adv - 2, k;
+      for (k = bx0; k <= bx1; k++) { px(k, top, c); px(k, top + bh - 1, c); }
+      for (k = top + 1; k < top + bh - 1; k++) { px(bx0, k, c); px(bx1, k, c); }
+    }
+    pen += adv;
     i += (size_t)len;
   }
-  lua_pushnumber(L, (lua_Number)npx); lua_pushnumber(L, nglyph);
-  return 2;
+  lua_pushnumber(L, (lua_Number)npx); lua_pushnumber(L, nch); lua_pushnumber(L, pen);
+  return 3;
 }
+/* fontinfo(fontid) -> line height, baseline (px below the top) */
 static int f_fontinfo(lua_State *L) {
-  int fid = (int)luaL_checkinteger(L, 1);
-  if (fid < 0 || fid >= 48 || !fonts_ok) return 0;
-  lua_pushinteger(L, fonts[fid].cellh); lua_pushinteger(L, fonts[fid].base);
+  Font *F = font_of((int)luaL_checkinteger(L, 1));
+  if (!F) return 0;
+  lua_pushinteger(L, F->cellh); lua_pushinteger(L, F->base);
   return 2;
 }
 /* image(s, x, y): a TI image string (20-byte header, 16 bpp). The pixel format is taken as
@@ -413,7 +445,7 @@ int emu_fb_open(lua_State *L) {
   static const luaL_Reg f[] = {
     {"fb_clear", f_clear}, {"fb_clip", f_clip}, {"fb_pen", f_pen}, {"fb_fillrect", f_fillrect},
     {"fb_line", f_line}, {"fb_rect", f_rect}, {"fb_poly", f_poly}, {"fb_arc", f_arc}, {"fb_text", f_text},
-    {"fb_fontinfo", f_fontinfo}, {"fb_image", f_image}, {"fb_hash", f_hash}, {"fb_png", f_png},
+    {"fb_fontinfo", f_fontinfo}, {"fb_textwidth", f_textwidth}, {"fb_image", f_image}, {"fb_hash", f_hash}, {"fb_png", f_png},
     {"fb_getpx", f_getpx}, {NULL, NULL}};
   const luaL_Reg *r;
   for (r = f; r->name; r++) { lua_pushcfunction(L, r->func); lua_setfield(L, -2, r->name); }

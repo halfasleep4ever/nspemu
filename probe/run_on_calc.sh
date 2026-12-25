@@ -6,7 +6,8 @@
 #   screenshot per page (enter = next page) and decodes them into results/PROBE_<time>.json.
 #   Without OPEN_KEYS it asks you to open the document by hand.
 #   PROBE: P1 P2a P2b P2c P3 P4 P5 P6 PK PC PD (PC = the battery run: unplug and replug when it says so;
-#   PD = the timer diagnostic, polled every 4 s).
+#   PD = the timer diagnostic, polled every 4 s). v0.3: P7a P7b (micro probes), AC AT (app-timing probes,
+#   from apps/tns/). v0.4: P8 (call frames, varargs, metatable steps, code and data footprint), P9 (drawing as the apps draw).
 # Shots: results/shots/PROBE_<time>/.
 # USB tool: NSP_TOOL = a command (for example "python3 /path/to/tool.py") with these subcommands:
 #   send FILE.tns        copy a document to the top of My Documents
@@ -19,9 +20,10 @@ HERE=${0:A:h}
 NSP=${NSP_TOOL:?set NSP_TOOL to the USB tool command (see the header of this script)}
 probe=${1:?usage: run_on_calc.sh PROBE [OPEN_KEYS...]}; shift
 TNS=$HERE/tns/$probe.tns
+[[ -f $TNS ]] || TNS=$HERE/apps/tns/$probe.tns     # v0.3: the app-timing probes (apps/build_apps.py)
 [[ -f $TNS ]] || { echo "no $TNS (run gen/build.py)"; exit 1; }
 typeset -A EST   # estimated seconds on the handheld until the first result page
-EST=(P1 60 P2a 400 P2b 380 P2c 330 P3 320 P4 200 P5 360 P6 30 PK 20 PC 0 PD 30)
+EST=(P1 60 P2a 400 P2b 380 P2c 330 P3 320 P4 200 P5 360 P6 30 PK 20 PC 0 PD 30 P7a 240 P7b 180 AC 90 AT 40 P8 180 P9 100)
 # While it waits, the driver presses tab (the wake key) after every poll shot that shows no result page.
 # A probe whose timer has had no tick for 3 s records stall.<n> and restarts its timer; otherwise tab is ignored.
 POLL=20; [[ $probe == PD ]] && POLL=4

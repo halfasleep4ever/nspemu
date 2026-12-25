@@ -27,6 +27,14 @@ BENCH = {
     "P2c": ("2.7", "P2c ", 2000, 5, False),
     "P3":  ("2.7", "P3  ", 500, 5, False),
     "P4":  ("2.2", "P4  ", 500, 5, True),
+    # v0.3: the cost classes v0.2 had no rows for (table growth, large hash tables, sort, string building,
+    # closures, pcall)
+    "P7a": ("2.7", "P7a ", 500, 5, False),
+    "P7b": ("2.7", "P7b ", 500, 5, False),
+    # v0.4: call frames, varargs, metatable steps (what app code does in its calls)
+    "P8":  ("2.7", "P8  ", 500, 5, False),
+    # v0.4: drawing as the apps draw (different strings, font changes, colored text), inside on.paint like P4
+    "P9":  ("2.2", "P9  ", 500, 5, True),
 }
 HAND = {  # probe -> (apiLevel, tag, file in lib/)
     "P1": ("9.9", "P1  ", "p1_info.lua"),
@@ -70,6 +78,8 @@ def assemble(probe, quick=False):
         lines.append('PCONF = {TAG = "%s", TARGET = %d, REPS = %d, IN_PAINT = %s, CAL_MS = %d}'
                      % (tag, target, reps, "true" if inpaint else "false", min(100, target)))
         lines.extend(open(os.path.join(LIB, "common.lua")).read().rstrip("\n").split("\n"))
+        if getattr(CASES, "PRELUDE", {}).get(probe):
+            lines.extend(CASES.PRELUDE[probe].split("\n"))
         flines = {}
         for c in CASES.PROBES[probe]:
             flines[c["id"]] = lua_case(c, lines)

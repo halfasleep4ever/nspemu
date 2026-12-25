@@ -263,6 +263,7 @@ static int numusehash (const Table *t, int *nums, int *pnasize) {
 
 static void setarrayvector (lua_State *L, Table *t, int size) {
   int i;
+  nsp_akind = NSPA_ARRAY;  /* nspemu */
   luaM_reallocvector(L, t->array, t->sizearray, size, TValue);
   for (i=t->sizearray; i<size; i++)
      setnilvalue(&t->array[i]);
@@ -282,6 +283,7 @@ static void setnodevector (lua_State *L, Table *t, int size) {
     if (lsize > MAXBITS)
       luaG_runerror(L, "table overflow");
     size = twoto(lsize);
+    nsp_akind = NSPA_NODE;  /* nspemu */
     t->node = luaM_newvector(L, size, Node);
     for (i=0; i<size; i++) {
       Node *n = gnode(t, i);
@@ -301,6 +303,9 @@ static void resize (lua_State *L, Table *t, int nasize, int nhsize) {
   int oldhsize = t->lsizenode;
   Node *nold = t->node;  /* save old hash ... */
   nsp_misc(NSPM_REHASH_ELEM, (nsp_u64)(nasize + nhsize + twoto(oldhsize)));  /* nspemu: slots touched */
+  nsp_misc(NSPM_REHASH, 1);  /* nspemu v0.3: per resize, per array slot, per hash node (old + new) */
+  nsp_misc(NSPM_REHASH_ASLOT, (nsp_u64)(oldasize + nasize));
+  nsp_misc(NSPM_REHASH_HSLOT, (nsp_u64)(twoto(oldhsize) + (nhsize > 0 ? twoto(ceillog2(nhsize)) : 0)));
   if (nasize > oldasize)  /* array part must grow? */
     setarrayvector(L, t, nasize);
   /* create new hash part with appropriate size */
@@ -313,6 +318,7 @@ static void resize (lua_State *L, Table *t, int nasize, int nhsize) {
         setobjt2t(L, luaH_setnum(L, t, i+1), &t->array[i]);
     }
     /* shrink array */
+    nsp_akind = NSPA_ARRAY;  /* nspemu */
     luaM_reallocvector(L, t->array, oldasize, nasize, TValue);
   }
   /* re-insert elements from hash part */
@@ -358,7 +364,9 @@ static void rehash (lua_State *L, Table *t, const TValue *ek) {
 
 
 Table *luaH_new (lua_State *L, int narray, int nhash) {
-  Table *t = luaM_new(L, Table);
+  Table *t;
+  nsp_akind = NSPA_TABLE;  /* nspemu */
+  t = luaM_new(L, Table);
   luaC_link(L, obj2gco(t), LUA_TTABLE);
   t->metatable = NULL;
   t->flags = cast_byte(~0);

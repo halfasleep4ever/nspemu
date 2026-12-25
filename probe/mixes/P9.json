@@ -1,0 +1,424 @@
+{
+ "cases": {
+  "color_var": {
+   "R": 5,
+   "body": "j = j % 64 + 1; gc:setColorRGB(j, 96, 108)",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "setColorRGB": [
+     1,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "setColorRGB with a different color each call",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 10,
+    "MOD": 5,
+    "MOD#num": 5,
+    "MOVE": 5,
+    "SELF": 5
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "LOADK": 10,
+    "MOD": 5,
+    "MOVE": 5,
+    "SELF": 5
+   }
+  },
+  "empty_9": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "empty_9_end": {
+   "R": 0,
+   "body": "",
+   "cf": {},
+   "counts": {},
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "ops": {
+    "FORLOOP": 1,
+    "FORLOOP#num": 1
+   },
+   "px": false,
+   "static_ops": {
+    "FORLOOP": 1
+   }
+  },
+  "font_cycle3": {
+   "R": 3,
+   "body": "gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'b', 9); gc:setFont('sansserif', 'r', 10)",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "setFont": [
+     3,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "three different fonts in turn (the apps switch r 9, b 9, r 10)",
+   "ops": {
+    "CALL": 9,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 27,
+    "SELF": 9
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 9,
+    "FORLOOP": 1,
+    "LOADK": 27,
+    "SELF": 9
+   }
+  },
+  "font_same3": {
+   "R": 3,
+   "body": "gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'r', 9)",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "setFont": [
+     3,
+     0,
+     0
+    ]
+   },
+   "kind": null,
+   "note": "the same font three times",
+   "ops": {
+    "CALL": 9,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 27,
+    "SELF": 9
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 9,
+    "FORLOOP": 1,
+    "LOADK": 27,
+    "SELF": 9
+   }
+  },
+  "str_diff1": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "a different single character each call",
+   "ops": {
+    "ADD": 3,
+    "ADD#num": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "SELF": 3
+   }
+  },
+  "str_diff8": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "a different 8-character string each call (64 in turn)",
+   "ops": {
+    "ADD": 3,
+    "ADD#num": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "SELF": 3
+   }
+  },
+  "str_diff8_b10": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "a different string each call, bold 10",
+   "ops": {
+    "ADD": 3,
+    "ADD#num": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "SELF": 3
+   }
+  },
+  "str_diff8_col": {
+   "R": 3,
+   "body": "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the same, gray text on a light blue fill (as the apps' rows)",
+   "ops": {
+    "ADD": 3,
+    "ADD#num": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "MOD#num": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "ADD": 3,
+    "CALL": 3,
+    "FORLOOP": 1,
+    "GETTABLE": 3,
+    "GETUPVAL": 3,
+    "LOADK": 9,
+    "MOD": 3,
+    "SELF": 3
+   }
+  },
+  "str_same1": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     1
+    ]
+   },
+   "kind": null,
+   "note": "the same 1 character",
+   "ops": {
+    "CALL": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "CALL": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "str_same8": {
+   "R": 3,
+   "body": "gc:drawString(s, 5, 30, 'top')",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "drawString": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the same 8-character string each call (as P4)",
+   "ops": {
+    "CALL": 3,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "LOADK": 9,
+    "MOVE": 3,
+    "SELF": 3
+   },
+   "px": true,
+   "static_ops": {
+    "CALL": 3,
+    "FORLOOP": 1,
+    "LOADK": 9,
+    "MOVE": 3,
+    "SELF": 3
+   }
+  },
+  "sw_diff8": {
+   "R": 5,
+   "body": "j = j % 64 + 1; c = gc:getStringWidth(S[j])",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the width of a different string each call",
+   "ops": {
+    "ADD": 5,
+    "ADD#num": 5,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "GETTABLE": 5,
+    "GETUPVAL": 5,
+    "MOD": 5,
+    "MOD#num": 5,
+    "MOVE": 5,
+    "SELF": 5
+   },
+   "px": false,
+   "static_ops": {
+    "ADD": 5,
+    "CALL": 5,
+    "FORLOOP": 1,
+    "GETTABLE": 5,
+    "GETUPVAL": 5,
+    "MOD": 5,
+    "MOVE": 5,
+    "SELF": 5
+   }
+  },
+  "sw_same8": {
+   "R": 5,
+   "body": "c = gc:getStringWidth(s)",
+   "cf": {},
+   "counts": {},
+   "dr": {
+    "getStringWidth": [
+     1,
+     0,
+     8
+    ]
+   },
+   "kind": null,
+   "note": "the width of the same string",
+   "ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "FORLOOP#num": 1,
+    "MOVE": 10,
+    "SELF": 5
+   },
+   "px": false,
+   "static_ops": {
+    "CALL": 5,
+    "FORLOOP": 1,
+    "MOVE": 10,
+    "SELF": 5
+   }
+  }
+ },
+ "probe": "P9",
+ "reps": 5,
+ "static_differs": [],
+ "tag": "P9  ",
+ "target_ms": 500
+}

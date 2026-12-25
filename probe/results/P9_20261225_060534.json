@@ -1,0 +1,60 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "api": "2.2",
+  "b.color_var": "13440,530,530,530,530,530",
+  "b.empty_9": "737280,550,550,550,550,560",
+  "b.empty_9_end": "703768,530,530,530,530,530",
+  "b.font_cycle3": "2750,530,540,530,540,540",
+  "b.font_same3": "3024,550,540,540,540,540",
+  "b.str_diff1": "1512,550,550,550,550,550",
+  "b.str_diff8": "561,520,520,520,520,520",
+  "b.str_diff8_b10": "517,500,540,520,500,500",
+  "b.str_diff8_col": "561,520,550,530,610,580",
+  "b.str_same1": "1833,530,530,520,520,530",
+  "b.str_same8": "611,530,530,530,520,530",
+  "b.sw_diff8": "2016,540,530,530,540,530",
+  "b.sw_same8": "2750,530,510,510,500,510",
+  "cases": "13",
+  "mem_kb": "133.5",
+  "probe": "P9  ",
+  "px.str_diff1": "119.796875",
+  "px.str_diff8": "892.5",
+  "px.str_diff8_b10": "1059.25",
+  "px.str_diff8_col": "892.5",
+  "px.str_same1": "119",
+  "px.str_same8": "935",
+  "reps": "5",
+  "stalls": "0",
+  "tabs_ok": "1",
+  "target_ms": "500",
+  "total_ms": "38500",
+  "ver": "3",
+  "version": "Lua 5.1"
+ },
+ "missing": [],
+ "npages": 2,
+ "pages_found": [
+  1,
+  2
+ ],
+ "payload_bytes": 734,
+ "probe": "P9",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/P9_20261225_060534/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/P9_20261225_060534/page_2.png",
+   "pages": [
+    2
+   ]
+  }
+ ]
+}

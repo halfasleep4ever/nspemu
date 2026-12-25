@@ -115,6 +115,7 @@ void luaV_gettable (lua_State *L, const TValue *t, TValue *key, StkId val) {
     if (ttistable(t)) {  /* `t' is a table? */
       Table *h = hvalue(t);
       const TValue *res = luaH_get(h, key); /* do a primitive get */
+      if (nsp_charge_on && !nsp_in_host) { nsp_cacc(h, 1); nsp_cacc(res, 1); }  /* nspemu v0.4 */
       if (!ttisnil(res) ||  /* result is no nil? */
           (tm = fasttm(L, h->metatable, TM_INDEX)) == NULL) { /* or no TM? */
         setobj2s(L, val, res);
@@ -128,6 +129,7 @@ void luaV_gettable (lua_State *L, const TValue *t, TValue *key, StkId val) {
       callTMres(L, val, tm, t, key);
       return;
     }
+    nsp_misc(NSPM_MTHOP, 1);  /* nspemu v0.4: one more step through an __index table */
     t = tm;  /* else repeat with `tm' */ 
   }
   luaG_runerror(L, "loop in gettable");
@@ -142,6 +144,7 @@ void luaV_settable (lua_State *L, const TValue *t, TValue *key, StkId val) {
     if (ttistable(t)) {  /* `t' is a table? */
       Table *h = hvalue(t);
       TValue *oldval = luaH_set(L, h, key); /* do a primitive set */
+      if (nsp_charge_on && !nsp_in_host) { nsp_cacc(h, 1); nsp_cacc(oldval, 1); }  /* nspemu v0.4 */
       if (!ttisnil(oldval) ||  /* result is no nil? */
           (tm = fasttm(L, h->metatable, TM_NEWINDEX)) == NULL) { /* or no TM? */
         setobj2t(L, oldval, val);
@@ -158,6 +161,7 @@ void luaV_settable (lua_State *L, const TValue *t, TValue *key, StkId val) {
       return;
     }
     /* else repeat with `tm' */
+    nsp_misc(NSPM_MTHOP, 1);  /* nspemu v0.4: one more step through a __newindex table */
     setobj(L, &temp, tm);  /* avoid pointing inside table (may rehash) */
     t = &temp;
   }
@@ -208,6 +212,7 @@ static int l_strcmp (const TString *ls, const TString *rs) {
   size_t ll = ls->tsv.len;
   const char *r = getstr(rs);
   size_t lr = rs->tsv.len;
+  nsp_misc(NSPM_STRCMP_BYTE, (nsp_u64)(ll < lr ? ll : lr));  /* nspemu */
   for (;;) {
     int temp = strcoll(l, r);
     if (temp != 0) return temp;
@@ -372,14 +377,38 @@ static void Arith (lua_State *L, StkId ra, const TValue *rb,
 #define NSPX_TM_POW NSPX_POW
 /* nspemu: extra cycles for a number operation (soft float on the device) */
 #define NSPX(x)	(nsp_cycles += nsp_nx[x], nsp_nc[x]++)
+/* v0.2: a number operation by operand kind (zero, whole, fraction): replaces NSPX for these ops */
+static int nsp_isint (lua_Number v) { return v == floor(v) && v < 9007199254740992.0 && v > -9007199254740992.0; }
+static int nsp_kind2 (lua_Number b, lua_Number c, lua_Number r) {
+  if (b == 0 || c == 0) return NSPK_ZERO;
+  return (nsp_isint(b) && nsp_isint(c) && nsp_isint(r)) ? NSPK_WHOLE : NSPK_FRAC;
+}
+#define NSPXK(x, k)	{ int k_ = (k); nsp_cycles += nsp_kx[x][k_]; nsp_kc[x][k_]++; nsp_nc[x]++; }
+/* v0.2: GETTABLE / SETTABLE by key kind */
+static int nsp_keykind (const TValue *t, const TValue *key) {
+  if (ttisnumber(key)) {
+    if (ttistable(t)) {
+      lua_Number n = nvalue(key);
+      int k = (int)n;
+      if ((lua_Number)k == n && k >= 1 && k <= hvalue(t)->sizearray) return NSPT_ARR;
+    }
+    return NSPT_HNUM;
+  }
+  return ttisstring(key) ? NSPT_STR : NSPT_OTHER;
+}
+#define NSPT(g, t, key)	{ int k_ = nsp_keykind(t, key); nsp_cycles += nsp_tk[g][k_]; nsp_tc[g][k_]++; \
+  if (k_ != NSPT_ARR && nsp_tc == nsp_key_count && ttistable(t)) nsp_hlook(hvalue(t)->lsizenode); }
+/* v0.3: a lookup by a constant string key (GETGLOBAL, SETGLOBAL, SELF) in table h */
+#define NSPH(h)	{ if (nsp_tc == nsp_key_count) nsp_hlook((h)->lsizenode); }
 
 #define arith_op(op,tm) { \
         TValue *rb = RKB(i); \
         TValue *rc = RKC(i); \
         if (ttisnumber(rb) && ttisnumber(rc)) { \
           lua_Number nb = nvalue(rb), nc = nvalue(rc); \
-          NSPX(NSPX_##tm); \
-          setnvalue(ra, op(nb, nc)); \
+          lua_Number nr_ = op(nb, nc); \
+          NSPXK(NSPX_##tm, nsp_kind2(nb, nc, nr_)); \
+          setnvalue(ra, nr_); \
         } \
         else \
           Protect(Arith(L, ra, rb, rc, tm)); \
@@ -394,24 +423,30 @@ void luaV_execute (lua_State *L, int nexeccalls) {
   const Instruction *pc;
   const nsp_u32 *nsp_oc, *nsp_nx;  /* nspemu: this function's cost tables */
   nsp_u64 *nsp_cc, *nsp_nc;        /* nspemu: this function's counters */
+  nsp_u32 (*nsp_kx)[NSPK_N], (*nsp_tk)[NSPT_N];   /* nspemu v0.2: by operand / key kind */
+  nsp_u64 (*nsp_kc)[NSPK_N], (*nsp_tc)[NSPT_N];
  reentry:  /* entry point */
   lua_assert(isLua(L->ci));
   pc = L->savedpc;
   cl = &clvalue(L->ci->func)->l;
   base = L->base;
   k = cl->p->k;
+  nsp_in_host = cl->p->nsp_host;  /* nspemu v0.2 */
   if (cl->p->nsp_host || !nsp_charge_on) {  /* nspemu: host code is free */
     nsp_oc = nsp_zero_cost; nsp_nx = nsp_zero_extra;
     nsp_cc = nsp_dummy_count; nsp_nc = nsp_dummy_count + NSP_NOPS;
+    nsp_kx = nsp_zero_kind; nsp_kc = nsp_dummy_kind; nsp_tk = nsp_zero_key; nsp_tc = nsp_dummy_key;
   } else {
     nsp_oc = nsp_op_cost; nsp_nx = nsp_num_extra;
     nsp_cc = nsp_op_count; nsp_nc = nsp_num_count;
+    nsp_kx = nsp_kind_cost; nsp_kc = nsp_kind_count; nsp_tk = nsp_key_cost; nsp_tc = nsp_key_count;
   }
   /* main loop of interpreter */
   for (;;) {
     const Instruction i = *pc++;
     StkId ra;
     nsp_cycles += nsp_oc[GET_OPCODE(i)]; nsp_cc[GET_OPCODE(i)]++;  /* nspemu */
+    if (nsp_cc == nsp_op_count) nsp_cacc(pc - 1, 0);  /* nspemu v0.4: the bytecode fetch (app code) */
     if ((L->hookmask & (LUA_MASKLINE | LUA_MASKCOUNT)) &&
         (--L->hookcount == 0 || L->hookmask & LUA_MASKLINE)) {
       traceexec(L, pc);
@@ -432,6 +467,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         continue;
       }
       case OP_LOADK: {
+        if (nsp_cc == nsp_op_count) nsp_cacc(KBx(i), 1);  /* nspemu v0.4 */
         setobj2s(L, ra, KBx(i));
         continue;
       }
@@ -449,6 +485,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
       }
       case OP_GETUPVAL: {
         int b = GETARG_B(i);
+        if (nsp_cc == nsp_op_count) { nsp_cacc(cl->upvals[b], 1); nsp_cacc(cl->upvals[b]->v, 1); }  /* nspemu v0.4 */
         setobj2s(L, ra, cl->upvals[b]->v);
         continue;
       }
@@ -457,10 +494,13 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         TValue *rb = KBx(i);
         sethvalue(L, &g, cl->env);
         lua_assert(ttisstring(rb));
+        NSPH(cl->env);  /* nspemu v0.3 */
+        if (nsp_cc == nsp_op_count) nsp_cacc(rb, 1);  /* nspemu v0.4 */
         Protect(luaV_gettable(L, &g, rb, ra));
         continue;
       }
       case OP_GETTABLE: {
+        NSPT(0, RB(i), RKC(i));  /* nspemu v0.2 */
         Protect(luaV_gettable(L, RB(i), RKC(i), ra));
         continue;
       }
@@ -468,16 +508,19 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         TValue g;
         sethvalue(L, &g, cl->env);
         lua_assert(ttisstring(KBx(i)));
+        NSPH(cl->env);  /* nspemu v0.3 */
         Protect(luaV_settable(L, &g, KBx(i), ra));
         continue;
       }
       case OP_SETUPVAL: {
         UpVal *uv = cl->upvals[GETARG_B(i)];
+        if (nsp_cc == nsp_op_count) { nsp_cacc(uv, 1); nsp_cacc(uv->v, 1); }  /* nspemu v0.4 */
         setobj(L, uv->v, ra);
         luaC_barrier(L, uv, ra);
         continue;
       }
       case OP_SETTABLE: {
+        NSPT(1, ra, RKB(i));  /* nspemu v0.2 */
         Protect(luaV_settable(L, ra, RKB(i), RKC(i)));
         continue;
       }
@@ -495,6 +538,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
       case OP_SELF: {
         StkId rb = RB(i);
         setobjs2s(L, ra+1, rb);
+        if (ttistable(rb)) NSPH(hvalue(rb));  /* nspemu v0.3 */
         Protect(luaV_gettable(L, rb, RKC(i), ra));
         continue;
       }
@@ -526,7 +570,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         TValue *rb = RB(i);
         if (ttisnumber(rb)) {
           lua_Number nb = nvalue(rb);
-          NSPX(NSPX_UNM);  /* nspemu */
+          NSPXK(NSPX_UNM, nb == 0 ? NSPK_ZERO : nsp_isint(nb) ? NSPK_WHOLE : NSPK_FRAC);  /* nspemu */
           setnvalue(ra, luai_numunm(nb));
         }
         else {
@@ -577,7 +621,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
       case OP_EQ: {
         TValue *rb = RKB(i);
         TValue *rc = RKC(i);
-        if (ttisnumber(rb) && ttisnumber(rc)) NSPX(NSPX_EQ);  /* nspemu */
+        if (ttisnumber(rb) && ttisnumber(rc)) NSPXK(NSPX_EQ, nsp_kind2(nvalue(rb), nvalue(rc), 0));  /* nspemu */
         Protect(
           if (equalobj(L, rb, rc) == GETARG_A(i))
             dojump(L, pc, GETARG_sBx(*pc));
@@ -586,7 +630,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         continue;
       }
       case OP_LT: {
-        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) NSPX(NSPX_LT);  /* nspemu */
+        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) NSPXK(NSPX_LT, nsp_kind2(nvalue(RKB(i)), nvalue(RKC(i)), 0));  /* nspemu */
         Protect(
           if (luaV_lessthan(L, RKB(i), RKC(i)) == GETARG_A(i))
             dojump(L, pc, GETARG_sBx(*pc));
@@ -595,7 +639,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         continue;
       }
       case OP_LE: {
-        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) NSPX(NSPX_LE);  /* nspemu */
+        if (ttisnumber(RKB(i)) && ttisnumber(RKC(i))) NSPXK(NSPX_LE, nsp_kind2(nvalue(RKB(i)), nvalue(RKC(i)), 0));  /* nspemu */
         Protect(
           if (lessequal(L, RKB(i), RKC(i)) == GETARG_A(i))
             dojump(L, pc, GETARG_sBx(*pc));
@@ -765,6 +809,7 @@ void luaV_execute (lua_State *L, int nexeccalls) {
         nup = p->nups;
         ncl = luaF_newLclosure(L, nup, cl->env);
         ncl->l.p = p;
+        if (nup) nsp_misc(NSPM_UPVAL, (nsp_u64)nup);  /* nspemu v0.3 */
         for (j=0; j<nup; j++, pc++) {
           if (GET_OPCODE(*pc) == OP_GETUPVAL)
             ncl->l.upvals[j] = cl->upvals[GETARG_B(*pc)];

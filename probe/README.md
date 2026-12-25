@@ -20,6 +20,8 @@ On the calculator, enter shows the next page and esc the previous one.
 | PK | Key queue: 10 keys pressed during a 3 s busy handler: do they queue or drop | about 20 s | 2 |
 | PC | CPU clock on USB against battery: a float loop and a table loop every 4 s, logged with the ms counter | runs until closed | 1 (live) |
 | PD | Timer diagnostic, 20 cases: P1's exact stage-1 sequence; handlers of 50 to 2000 ms followed by a paint (at once, or 3 or 10 ticks later); long paints; timer.start inside on.timer; long handlers without a paint; starts in on.paint | about 1 min | 3 |
+| P7a | v0.3: table growth by final size (array part 16 to 65,536, hash part 16 to 32,768, string keys, `t[#t + 1]`, `table.insert`), the same writes without a resize, and lookups in large hash tables (1,024 to 100,000 string and number keys; 50 constant keys and 512 keys read through a key array) | about 3 min (its main chunk makes 100,000 key strings first: about 5 s) | about 4 |
+| P7b | v0.3: `table.sort` of 100 / 1,000 / 10,000 numbers with and without a Lua comparator, records by a field, strings; `..` in loops against `table.concat`; closures in loops; pcall, xpcall and errors; gsub with a Lua function | about 2 min | about 3 |
 
 P2 runs are 2 s each, the median of 5; P3 and P4 runs are 0.5 s each (the 1 ms counter step is then under 0.2%).
 Every bench case also runs an empty loop of the same kind, so the fit can subtract the loop.
@@ -29,6 +31,19 @@ A case that fails (for example `image.new`) is recorded as `e.<id>` and skipped;
 It frees the memory before it builds its result text.
 If the OS shows an error or resets the document instead, the polling shots in `results/shots/P5_*` show the heap size reached.
 Run P5 last, after every other result is saved.
+
+## v0.3: the new rows and the app-timing probes
+
+P7a and P7b are bench probes like P3 (0.5 s runs, the median of 5). They price the classes the v0.3 core counts:
+table resizes (per resize, per array slot, per hash node), lookups in large hash tables (by node count: at least
+2^11 and 2^15 nodes, `hlook_bits` in the table), calls from C into Lua, and upvalues.
+`gen/remix_nspemu.py` counts every case with nspemu into `mixes_v03/`, and `fit.py --v03` fits them.
+`selftest_fit_v03.py` checks the fit on synthetic results.
+
+`apps/` (not in the public copy) holds the app-timing probes AC and AT: copies of two large apps with a harness
+appended (`apps/harness.lua`, `apps/build_apps.py`). The harness replays key strings through the app's own handlers
+and times each step. `apps/run_emu.py` runs the same documents in nspemu; `apps/validate.py` prints the
+handheld / v0.2 / v0.3 table. `run_on_calc.sh AC` finds `apps/tns/AC.tns` by itself.
 
 ## Timer rules and the wake key
 

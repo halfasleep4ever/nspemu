@@ -1,0 +1,584 @@
+{
+ "cases": {
+  "call_a3": {
+   "R": 10,
+   "body": "f(a, b, c)",
+   "dr": {},
+   "kind": null,
+   "note": "3 arguments, 3 parameters",
+   "nsp": {
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|MOVE": 30.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "call_f160": {
+   "R": 10,
+   "body": "g()",
+   "dr": {},
+   "kind": null,
+   "note": "the same with 160 locals (about 162 slots)",
+   "nsp": {
+    "misc|CALLSLOT": 1600.0,
+    "misc|DMISS": 0.001,
+    "misc|STACKSLOT": 0.044,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|LOADBOOL": 10.0,
+    "op|RETURN": 10.0,
+    "op|TEST": 10.0
+   },
+   "px": false
+  },
+  "call_f2": {
+   "R": 10,
+   "body": "f()",
+   "dr": {},
+   "kind": null,
+   "note": "a call of an empty function (2 slots)",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "call_f40": {
+   "R": 10,
+   "body": "g()",
+   "dr": {},
+   "kind": null,
+   "note": "a call of a function with 40 locals in a block that never runs (about 42 slots)",
+   "nsp": {
+    "misc|CALLSLOT": 400.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|LOADBOOL": 10.0,
+    "op|RETURN": 10.0,
+    "op|TEST": 10.0
+   },
+   "px": false
+  },
+  "call_r2": {
+   "R": 10,
+   "body": "a, b = f(a, b)",
+   "dr": {},
+   "kind": null,
+   "note": "2 arguments, 2 results",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|MOVE": 60.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "code_diff1024": {
+   "R": 1,
+   "body": "for j = 1, 1024 do fs[j]() end",
+   "dr": {},
+   "kind": null,
+   "note": "1024 calls of 1024 distinct functions (a 12-add body, about 40 bytecodes)",
+   "nsp": {
+    "key|get|arr": 1024.0,
+    "kx|ADD|whole": 12288.0,
+    "misc|CALLSLOT": 2048.0,
+    "misc|CMISS": 2567.0,
+    "misc|DMISS": 3585.0,
+    "nx|ADD": 12288.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "op|ADD": 12288.0,
+    "op|CALL": 1024.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 1027.0,
+    "op|RETURN": 1024.0
+   },
+   "px": false
+  },
+  "code_diff256": {
+   "R": 1,
+   "body": "for j = 1, 256 do fs[j]() end",
+   "dr": {},
+   "kind": null,
+   "note": "256 calls of 256 distinct functions (a 12-add body, about 40 bytecodes)",
+   "nsp": {
+    "key|get|arr": 256.0,
+    "kx|ADD|whole": 3072.0,
+    "misc|CALLSLOT": 512.0,
+    "misc|CMISS": 636.0,
+    "misc|DMISS": 897.0,
+    "nx|ADD": 3072.0,
+    "nx|FORLOOP": 258.0,
+    "nx|FORPREP": 1.0,
+    "op|ADD": 3072.0,
+    "op|CALL": 256.0,
+    "op|FORLOOP": 258.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 256.0,
+    "op|LOADK": 259.0,
+    "op|RETURN": 256.0
+   },
+   "px": false
+  },
+  "code_diff64": {
+   "R": 1,
+   "body": "for j = 1, 64 do fs[j]() end",
+   "dr": {},
+   "kind": null,
+   "note": "64 calls of 64 distinct functions (a 12-add body, about 40 bytecodes)",
+   "nsp": {
+    "key|get|arr": 64.0,
+    "kx|ADD|whole": 768.0,
+    "misc|CALLSLOT": 128.0,
+    "misc|CMISS": 51.0,
+    "misc|DMISS": 60.06,
+    "nx|ADD": 768.0,
+    "nx|FORLOOP": 66.0,
+    "nx|FORPREP": 1.0,
+    "op|ADD": 768.0,
+    "op|CALL": 64.0,
+    "op|FORLOOP": 66.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 64.0,
+    "op|LOADK": 67.0,
+    "op|RETURN": 64.0
+   },
+   "px": false
+  },
+  "code_same1024": {
+   "R": 1,
+   "body": "for j = 1, 1024 do fs[j]() end",
+   "dr": {},
+   "kind": null,
+   "note": "1024 calls of one function (a 12-add body, about 40 bytecodes)",
+   "nsp": {
+    "key|get|arr": 1024.0,
+    "kx|ADD|whole": 12288.0,
+    "misc|CALLSLOT": 2048.0,
+    "misc|CMISS": 1.0,
+    "misc|DMISS": 37.0,
+    "nx|ADD": 12288.0,
+    "nx|FORLOOP": 1026.0,
+    "nx|FORPREP": 1.0,
+    "op|ADD": 12288.0,
+    "op|CALL": 1024.0,
+    "op|FORLOOP": 1026.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 1024.0,
+    "op|LOADK": 1027.0,
+    "op|RETURN": 1024.0
+   },
+   "px": false
+  },
+  "code_same256": {
+   "R": 1,
+   "body": "for j = 1, 256 do fs[j]() end",
+   "dr": {},
+   "kind": null,
+   "note": "256 calls of one function (a 12-add body, about 40 bytecodes)",
+   "nsp": {
+    "key|get|arr": 256.0,
+    "kx|ADD|whole": 3072.0,
+    "misc|CALLSLOT": 512.0,
+    "misc|CMISS": -0.2,
+    "nx|ADD": 3072.0,
+    "nx|FORLOOP": 258.0,
+    "nx|FORPREP": 1.0,
+    "op|ADD": 3072.0,
+    "op|CALL": 256.0,
+    "op|FORLOOP": 258.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 256.0,
+    "op|LOADK": 259.0,
+    "op|RETURN": 256.0
+   },
+   "px": false
+  },
+  "data_diff256": {
+   "R": 1,
+   "body": "for j = 1, 256 do c = ts[j].x end",
+   "dr": {},
+   "kind": null,
+   "note": "a field of 256 distinct tables, 256 times",
+   "nsp": {
+    "key|get|arr": 256.0,
+    "key|get|str": 256.0,
+    "misc|DMISS": 469.0,
+    "nx|FORLOOP": 258.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 258.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 512.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "data_diff4096": {
+   "R": 1,
+   "body": "for j = 1, 4096 do c = ts[j].x end",
+   "dr": {},
+   "kind": null,
+   "note": "a field of 4096 distinct tables, 4096 times",
+   "nsp": {
+    "key|get|arr": 4096.0,
+    "key|get|str": 4096.0,
+    "misc|CMISS": 1.0,
+    "misc|DMISS": 10242.0,
+    "nx|FORLOOP": 4098.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 4098.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 8192.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "data_same256": {
+   "R": 1,
+   "body": "for j = 1, 256 do c = ts[j].x end",
+   "dr": {},
+   "kind": null,
+   "note": "a field of one table, 256 times",
+   "nsp": {
+    "key|get|arr": 256.0,
+    "key|get|str": 256.0,
+    "misc|CMISS": -0.02,
+    "nx|FORLOOP": 258.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 258.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 512.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "data_same4096": {
+   "R": 1,
+   "body": "for j = 1, 4096 do c = ts[j].x end",
+   "dr": {},
+   "kind": null,
+   "note": "a field of one table, 4096 times",
+   "nsp": {
+    "key|get|arr": 4096.0,
+    "key|get|str": 4096.0,
+    "misc|CMISS": 1.0,
+    "misc|DMISS": 2050.0,
+    "nx|FORLOOP": 4098.0,
+    "nx|FORPREP": 1.0,
+    "op|FORLOOP": 4098.0,
+    "op|FORPREP": 1.0,
+    "op|GETTABLE": 8192.0,
+    "op|LOADK": 3.0
+   },
+   "px": false
+  },
+  "empty_8": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_8_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "misc|CMISS": -0.002,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "mt_fn": {
+   "R": 10,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "__index is a function (a call from the VM into Lua)",
+   "nsp": {
+    "key|get|str": 10.0,
+    "misc|CALLSLOT": 10.0,
+    "misc|CCALL": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 10.0,
+    "op|LOADK": 10.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "mt_get0": {
+   "R": 10,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "a field of the table itself (no metatable step)",
+   "nsp": {
+    "key|get|str": 10.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 10.0
+   },
+   "px": false
+  },
+  "mt_get1": {
+   "R": 10,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "a field one __index step away",
+   "nsp": {
+    "key|get|str": 10.0,
+    "misc|DMISS": 0.002,
+    "misc|MTHOP": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 10.0
+   },
+   "px": false
+  },
+  "mt_get2": {
+   "R": 10,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "two __index steps",
+   "nsp": {
+    "key|get|str": 10.0,
+    "misc|DMISS": 0.001,
+    "misc|MTHOP": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 10.0
+   },
+   "px": false
+  },
+  "mt_get3": {
+   "R": 10,
+   "body": "c = o.x",
+   "dr": {},
+   "kind": null,
+   "note": "three __index steps",
+   "nsp": {
+    "key|get|str": 10.0,
+    "misc|DMISS": 0.001,
+    "misc|MTHOP": 30.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 10.0
+   },
+   "px": false
+  },
+  "mt_self1": {
+   "R": 10,
+   "body": "o:m()",
+   "dr": {},
+   "kind": null,
+   "note": "a method call through the class (one __index step), as UI objects do",
+   "nsp": {
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.001,
+    "misc|MTHOP": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|RETURN": 10.0,
+    "op|SELF": 10.0
+   },
+   "px": false
+  },
+  "mt_set1": {
+   "R": 10,
+   "body": "o.y = c",
+   "dr": {},
+   "kind": null,
+   "note": "a store one __newindex step away",
+   "nsp": {
+    "key|set|str": 10.0,
+    "misc|DMISS": 0.001,
+    "misc|MTHOP": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 10.0
+   },
+   "px": false
+  },
+  "rec_40": {
+   "R": 1,
+   "body": "c = rec(40)",
+   "dr": {},
+   "kind": null,
+   "note": "41 nested calls (not tail calls)",
+   "nsp": {
+    "alloc|bytes": 0.144,
+    "kx|ADD|zero": 40.0,
+    "kx|LT|zero": 41.0,
+    "kx|SUB|whole": 40.0,
+    "misc|CALLSLOT": 82.0,
+    "misc|DMISS": 0.001,
+    "misc|STACKSLOT": 0.018,
+    "nx|ADD": 40.0,
+    "nx|FORLOOP": 1.0,
+    "nx|LT": 41.0,
+    "nx|SUB": 40.0,
+    "op|ADD": 40.0,
+    "op|CALL": 41.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 41.0,
+    "op|LOADK": 2.0,
+    "op|LT": 41.0,
+    "op|MOVE": 1.0,
+    "op|RETURN": 41.0,
+    "op|SUB": 40.0
+   },
+   "px": false
+  },
+  "va_0": {
+   "R": 10,
+   "body": "v()",
+   "dr": {},
+   "kind": null,
+   "note": "a vararg function, no arguments",
+   "nsp": {
+    "alloc|bytes": 1040.0,
+    "alloc|calls": 20.0,
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.001,
+    "misc|GC_FREE": 8.01,
+    "misc|GC_UNIT": 647.12,
+    "misc|STACKSLOT": 0.083,
+    "misc|VARARG": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "va_3": {
+   "R": 10,
+   "body": "v(a, b, c)",
+   "dr": {},
+   "kind": null,
+   "note": "a vararg function, 3 arguments",
+   "nsp": {
+    "alloc|bytes": 1520.0,
+    "alloc|calls": 30.0,
+    "misc|CALLSLOT": 10.0,
+    "misc|GC_FREE": 8.208,
+    "misc|GC_UNIT": 1203.936,
+    "misc|VARARG": 10.0,
+    "misc|VARARG_ARG": 30.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|MOVE": 30.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "va_8": {
+   "R": 10,
+   "body": "v(a, b, c, a, b, c, a, b)",
+   "dr": {},
+   "kind": null,
+   "note": "a vararg function, 8 arguments",
+   "nsp": {
+    "alloc|bytes": 2320.0,
+    "alloc|calls": 30.0,
+    "misc|CALLSLOT": 10.0,
+    "misc|DMISS": 0.001,
+    "misc|GC_FREE": 10.754,
+    "misc|GC_UNIT": 1805.424,
+    "misc|VARARG": 10.0,
+    "misc|VARARG_ARG": 80.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|MOVE": 80.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "va_fixed": {
+   "R": 10,
+   "body": "v(a, b, c)",
+   "dr": {},
+   "kind": null,
+   "note": "a fixed parameter and 2 varargs",
+   "nsp": {
+    "alloc|bytes": 1360.0,
+    "alloc|calls": 30.0,
+    "misc|DMISS": 0.001,
+    "misc|GC_FREE": 9.177,
+    "misc|GC_UNIT": 942.312,
+    "misc|VARARG": 10.0,
+    "misc|VARARG_ARG": 30.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|MOVE": 30.0,
+    "op|RETURN": 10.0
+   },
+   "px": false
+  },
+  "va_ret3": {
+   "R": 10,
+   "body": "a, b, c = v(a, b, c)",
+   "dr": {},
+   "kind": null,
+   "note": "return ... with 3 arguments",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.002,
+    "misc|VARARG": 10.0,
+    "misc|VARARG_ARG": 30.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 10.0,
+    "op|MOVE": 60.0,
+    "op|RETURN": 10.0,
+    "op|VARARG": 10.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P8",
+ "tag": "P8  "
+}

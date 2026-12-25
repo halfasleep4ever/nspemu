@@ -81,6 +81,7 @@ static int new_state(char *err, size_t errn) {
   close_state();
   emu_arena_reset();
   nmods = 0;
+  nsp_in_host = 1;                                   /* the state and its libraries belong to the host */
   L = lua_newstate(emu_alloc, NULL);
   if (!L) { snprintf(err, errn, "cannot create a Lua state"); return 0; }
   luaL_openlibs(L);
@@ -151,6 +152,8 @@ int main(int argc, char **argv) {
   }
   snprintf(fontp, sizeof fontp, "%s/fonts/glyphs.bin", root);
   if (!emu_fonts_load(fontp)) fprintf(stderr, "nspemu: no glyph file (%s): text is drawn as boxes. Run `make fonts` in core/ to render it from this Mac\'s fonts.\n", fontp);
+  snprintf(fontp, sizeof fontp, "%s/fonts/metrics.txt", root);
+  if (!emu_metrics_load(fontp)) { fprintf(stderr, "nspemu: no font metrics (%s)\n", fontp); return 2; }
   set_setting("mode", "simulation");
   setvbuf(stdout, NULL, _IOLBF, 0);
   while (getline(&line, &cap, stdin) > 0) {

@@ -1,0 +1,414 @@
+{
+ "cases": {
+  "empty_2b": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_2b_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "getglobal": {
+   "R": 50,
+   "body": "c = G_PROBE",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETGLOBAL": 50.0
+   },
+   "px": false
+  },
+  "getupval": {
+   "R": 50,
+   "body": "c = u",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 50.0
+   },
+   "px": false
+  },
+  "gt_arr1k": {
+   "R": 1,
+   "body": "c = t[1] c = t[21] c = t[41] c = t[61] c = t[81] c = t[101] c = t[121] c = t[141] c = t[161] c = t[181] c = t[201] c = t[221] c = t[241] c = t[261] c = t[281] c = t[301] c = t[321] c = t[341] c = t[361] c = t[381] c = t[401] c = t[421] c = t[441] c = t[461] c = t[481] c = t[501] c = t[521] c = t[541] c = t[561] c = t[581] c = t[601] c = t[621] c = t[641] c = t[661] c = t[681] c = t[701] c = t[721] c = t[741] c = t[761] c = t[781] c = t[801] c = t[821] c = t[841] c = t[861] c = t[881] c = t[901] c = t[921] c = t[941] c = t[961] c = t[981]",
+   "dr": {},
+   "kind": null,
+   "note": "50 keys spread over a 1024-entry array (about 16 KB on the device)",
+   "nsp": {
+    "key|get|arr": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_arr64k": {
+   "R": 1,
+   "body": "c = t[1] c = t[1311] c = t[2621] c = t[3931] c = t[5241] c = t[6551] c = t[7861] c = t[9171] c = t[10481] c = t[11791] c = t[13101] c = t[14411] c = t[15721] c = t[17031] c = t[18341] c = t[19651] c = t[20961] c = t[22271] c = t[23581] c = t[24891] c = t[26201] c = t[27511] c = t[28821] c = t[30131] c = t[31441] c = t[32751] c = t[34061] c = t[35371] c = t[36681] c = t[37991] c = t[39301] c = t[40611] c = t[41921] c = t[43231] c = t[44541] c = t[45851] c = t[47161] c = t[48471] c = t[49781] c = t[51091] c = t[52401] c = t[53711] c = t[55021] c = t[56331] c = t[57641] c = t[58951] c = t[60261] c = t[61571] c = t[62881] c = t[64191]",
+   "dr": {},
+   "kind": null,
+   "note": "50 keys spread over a 65536-entry array (about 1 MB)",
+   "nsp": {
+    "key|get|arr": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_arr8_k": {
+   "R": 50,
+   "body": "c = t[3]",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|get|arr": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_arr8_r": {
+   "R": 50,
+   "body": "c = t[k]",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|get|arr": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_hnum": {
+   "R": 50,
+   "body": "c = t[0.5]",
+   "dr": {},
+   "kind": null,
+   "note": "number key in the hash part",
+   "nsp": {
+    "key|get|hnum": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_hstr4k": {
+   "R": 1,
+   "body": "c = t.k1 c = t.k82 c = t.k163 c = t.k244 c = t.k325 c = t.k406 c = t.k487 c = t.k568 c = t.k649 c = t.k730 c = t.k811 c = t.k892 c = t.k973 c = t.k1054 c = t.k1135 c = t.k1216 c = t.k1297 c = t.k1378 c = t.k1459 c = t.k1540 c = t.k1621 c = t.k1702 c = t.k1783 c = t.k1864 c = t.k1945 c = t.k2026 c = t.k2107 c = t.k2188 c = t.k2269 c = t.k2350 c = t.k2431 c = t.k2512 c = t.k2593 c = t.k2674 c = t.k2755 c = t.k2836 c = t.k2917 c = t.k2998 c = t.k3079 c = t.k3160 c = t.k3241 c = t.k3322 c = t.k3403 c = t.k3484 c = t.k3565 c = t.k3646 c = t.k3727 c = t.k3808 c = t.k3889 c = t.k3970",
+   "dr": {},
+   "kind": null,
+   "note": "50 string keys of a 4096-key hash",
+   "nsp": {
+    "key|get|str": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_hstr8": {
+   "R": 50,
+   "body": "c = t.x",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|get|str": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_hstr_r": {
+   "R": 50,
+   "body": "c = t[s]",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|get|str": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "gt_miss": {
+   "R": 50,
+   "body": "c = t.q",
+   "dr": {},
+   "kind": null,
+   "note": "key not in the table",
+   "nsp": {
+    "key|get|str": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|GETTABLE": 50.0
+   },
+   "px": false
+  },
+  "jmp_else": {
+   "R": 25,
+   "body": "if a then c = 1 else c = 2 end",
+   "dr": {},
+   "kind": null,
+   "note": "TEST, LOADK, JMP",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|JMP": 25.0,
+    "op|LOADK": 25.0,
+    "op|TEST": 25.0
+   },
+   "px": false
+  },
+  "len_str": {
+   "R": 50,
+   "body": "c = #s",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LEN": 50.0
+   },
+   "px": false
+  },
+  "len_tab8": {
+   "R": 50,
+   "body": "c = #t",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LEN": 50.0
+   },
+   "px": false
+  },
+  "loadbool": {
+   "R": 50,
+   "body": "c = true",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADBOOL": 50.0
+   },
+   "px": false
+  },
+  "loadk": {
+   "R": 50,
+   "body": "c = 12345.5",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 50.0
+   },
+   "px": false
+  },
+  "loadnil": {
+   "R": 50,
+   "body": "c = nil",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADNIL": 1.0
+   },
+   "px": false
+  },
+  "move": {
+   "R": 50,
+   "body": "c = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 50.0
+   },
+   "px": false
+  },
+  "not": {
+   "R": 50,
+   "body": "c = not a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|NOT": 50.0
+   },
+   "px": false
+  },
+  "setglobal": {
+   "R": 50,
+   "body": "G_PROBE = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETGLOBAL": 50.0
+   },
+   "px": false
+  },
+  "setupval": {
+   "R": 50,
+   "body": "u = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETUPVAL": 50.0
+   },
+   "px": false
+  },
+  "st_arr64k": {
+   "R": 1,
+   "body": "t[1] = a t[1311] = a t[2621] = a t[3931] = a t[5241] = a t[6551] = a t[7861] = a t[9171] = a t[10481] = a t[11791] = a t[13101] = a t[14411] = a t[15721] = a t[17031] = a t[18341] = a t[19651] = a t[20961] = a t[22271] = a t[23581] = a t[24891] = a t[26201] = a t[27511] = a t[28821] = a t[30131] = a t[31441] = a t[32751] = a t[34061] = a t[35371] = a t[36681] = a t[37991] = a t[39301] = a t[40611] = a t[41921] = a t[43231] = a t[44541] = a t[45851] = a t[47161] = a t[48471] = a t[49781] = a t[51091] = a t[52401] = a t[53711] = a t[55021] = a t[56331] = a t[57641] = a t[58951] = a t[60261] = a t[61571] = a t[62881] = a t[64191] = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|set|arr": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 50.0
+   },
+   "px": false
+  },
+  "st_arr8_k": {
+   "R": 50,
+   "body": "t[3] = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|set|arr": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 50.0
+   },
+   "px": false
+  },
+  "st_hstr4k": {
+   "R": 1,
+   "body": "t.k1 = a t.k82 = a t.k163 = a t.k244 = a t.k325 = a t.k406 = a t.k487 = a t.k568 = a t.k649 = a t.k730 = a t.k811 = a t.k892 = a t.k973 = a t.k1054 = a t.k1135 = a t.k1216 = a t.k1297 = a t.k1378 = a t.k1459 = a t.k1540 = a t.k1621 = a t.k1702 = a t.k1783 = a t.k1864 = a t.k1945 = a t.k2026 = a t.k2107 = a t.k2188 = a t.k2269 = a t.k2350 = a t.k2431 = a t.k2512 = a t.k2593 = a t.k2674 = a t.k2755 = a t.k2836 = a t.k2917 = a t.k2998 = a t.k3079 = a t.k3160 = a t.k3241 = a t.k3322 = a t.k3403 = a t.k3484 = a t.k3565 = a t.k3646 = a t.k3727 = a t.k3808 = a t.k3889 = a t.k3970 = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|set|str": 50.0,
+    "misc|HLOOK_L": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 50.0
+   },
+   "px": false
+  },
+  "st_hstr8": {
+   "R": 50,
+   "body": "t.x = a",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "key|set|str": 50.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|SETTABLE": 50.0
+   },
+   "px": false
+  },
+  "test": {
+   "R": 50,
+   "body": "if a then end",
+   "dr": {},
+   "kind": null,
+   "note": "TEST (its JMP is not dispatched)",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|TEST": 50.0
+   },
+   "px": false
+  },
+  "testset_and": {
+   "R": 50,
+   "body": "c = a and b",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 50.0,
+    "op|TESTSET": 50.0
+   },
+   "px": false
+  },
+  "testset_or": {
+   "R": 50,
+   "body": "c = a or b",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 50.0,
+    "op|TESTSET": 50.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P2b",
+ "tag": "P2b "
+}

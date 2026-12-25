@@ -2,10 +2,15 @@
  * A deterministic arena: one big region at a fixed address, size classes with free lists.
  * The same sequence of allocations gives the same addresses in every run, so pairs() over
  * tables keyed by tables or functions (address hashes) visits keys in the same order.
- * It counts the bytes Lua asks for (emu_mac_bytes) and a device-equivalent estimate
- * (emu_dev_bytes, 32-bit pointers; see emu_dev_size). With emu_heap_cap > 0 a growing request
- * over the cap is refused, so Lua 5.1 raises "not enough memory" at once (5.1 has no
- * emergency GC). Frees and shrinks are never refused (Lua 5.1 manual, lua_Alloc). */
+ * It counts the bytes Lua asks for (emu_mac_bytes) and two device estimates (32-bit Lua 5.1 on the
+ * handheld; see emu_dev_size):
+ *   the count (emu_dev_bytes): what the handheld's collectgarbage("count") would read;
+ *   the heap (emu_heap_bytes): the count plus the malloc overhead of each block (emu_heap_size_of).
+ * With emu_heap_cap > 0 a growing request whose new block does not fit next to the live heap is refused, so
+ * Lua 5.1 raises "not enough memory" at once (5.1 has no emergency GC). A growing realloc needs the old and
+ * the new block at once (the handheld's realloc copies). Frees and shrinks are never refused (Lua 5.1
+ * manual, lua_Alloc). Each block carries a 16-byte header with its device size, so a free subtracts the
+ * same device size that its allocation added. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +18,7 @@
 #include "emu.h"
 
 size_t emu_mac_bytes, emu_mac_peak, emu_dev_bytes, emu_dev_peak, emu_heap_cap;
+size_t emu_heap_bytes, emu_heap_peak, emu_dev_mark, emu_dev_base, emu_heap_mark, emu_heap_base;
 nsp_u64 emu_alloc_calls, emu_alloc_bytes;
 nsp_u32 emu_alloc_cost_call, emu_alloc_cost_byte;
 int emu_arena_fixed;
@@ -20,6 +26,8 @@ int emu_arena_fixed;
 #define ARENA_ADDR ((void *)0x200000000000ULL)
 #define ARENA_SIZE (8ULL << 30)        /* 8 GB of address space, committed lazily */
 #define NCLASS 160
+#define HDR 16                          /* per block: device size (u32), kind (u32), pad */
+#define HOSTBIT 0x100u                  /* in kind: the block belongs to host code */
 
 static char *arena, *top;
 static size_t csize[NCLASS];
@@ -62,19 +70,33 @@ void emu_arena_reset(void) {
   if (top > arena) madvise(arena, (size_t)(top - arena), MADV_FREE);
   top = arena;
   memset(freel, 0, sizeof freel);
-  emu_mac_bytes = emu_mac_peak = emu_dev_bytes = emu_dev_peak = 0;
+  emu_mac_bytes = emu_mac_peak = emu_dev_bytes = emu_dev_peak = emu_heap_bytes = emu_heap_peak = 0;
+  emu_dev_mark = emu_dev_base = emu_heap_mark = emu_heap_base = 0;
 }
 
-/* device-equivalent size of one block (an ESTIMATE, not a measurement): small blocks are
- * mostly pointer-heavy structures (Table 64 -> ~40 B, Node 40 -> 32 B, TString header 24 -> 16 B,
- * closures, upvalues), so they shrink by about a quarter; large blocks are TValue arrays (16 B on
- * both) or string bytes (header 8 B smaller). Plus a 4-byte malloc header on the device, 8-aligned. */
-size_t emu_dev_size(size_t n) {
-  size_t d;
+/* the device size of a block that is n bytes on this Mac (64-bit), by what it is (lnspemu.h NSPA_*):
+ *   string: TString header 24 -> 16 bytes (n - 8); Table: 64 -> 32; hash nodes: Node 40 -> 32 (n x 4/5);
+ *   array part: TValue 16 -> 16 (n); anything else (closures, upvalues, protos, call infos, buffers):
+ *   up to 128 bytes mostly pointers (about 3/4), larger blocks mostly TValue or byte arrays (n).
+ * Measured on the handheld (P5): 80,000 tables {k, k, k} in one array read 8,412 KB - 124 KB = 106 B each
+ * (32 + 3 x 16 + the outer array), as this rule gives. */
+size_t emu_dev_size(size_t n, int kind) {
   if (n == 0) return 0;
-  d = (n <= 128) ? (n * 3 + 3) / 4 : n - 8;
-  return (d + 4 + 7) & ~(size_t)7;
+  switch (kind) {
+    case NSPA_STR: return n - 8;
+    case NSPA_TABLE: return 32;
+    case NSPA_NODE: return n / 5 * 4;
+    case NSPA_ARRAY: return n;
+    default: return n <= 128 ? ((n * 3 + 3) / 4 + 3) & ~(size_t)3 : n;
+  }
 }
+/* the device heap use of a block of d count bytes: a 16-byte malloc header, 32-byte granules. This is a
+ * model fitted to P5, not TI's allocator: 262,145 small tables (32 B each) in one array fail when the array
+ * grows to 2^19 entries (12,410 KB count), while 1,719 strings of 16 KB fail at 27,713 KB. */
+size_t emu_heap_size_of(size_t d) { return d ? (d + 16 + 31) & ~(size_t)31 : 0; }
+static size_t nonneg(size_t a, size_t mark, size_t base) { return a >= mark ? a - mark + base : (mark - a < base ? base - (mark - a) : 0); }
+size_t emu_devcount_bytes(void) { return nonneg(emu_dev_bytes, emu_dev_mark, emu_dev_base); }
+size_t emu_dev_heapuse(void) { return nonneg(emu_heap_bytes, emu_heap_mark, emu_heap_base); }
 
 static void *a_get(size_t n) {
   int c = cls(n);
@@ -93,32 +115,48 @@ static void a_put(void *p, size_t n) {
   freel[c] = p;
 }
 
+typedef struct { unsigned dev, kind; unsigned long long pad; } Hdr;
+
 void *emu_alloc(void *ud, void *ptr, size_t osize, size_t nsize) {
-  size_t od, nd;
-  void *np;
+  size_t od = 0, nd, oh = 0, nh;
+  int kind = nsp_akind, host = 0;
+  Hdr *oldh = NULL, *nh_;
+  char *np;
   (void)ud;
+  nsp_akind = NSPA_GEN;
   if (!inited) arena_init();
-  if (ptr == NULL) osize = 0;
-  od = emu_dev_size(osize); nd = emu_dev_size(nsize);
+  if (ptr == NULL) { osize = 0; host = nsp_in_host; }
+  else {
+    oldh = (Hdr *)((char *)ptr - HDR);
+    od = oldh->dev; oh = emu_heap_size_of(od);
+    host = (oldh->kind & HOSTBIT) != 0;               /* a block keeps its owner ... */
+    if (kind == NSPA_GEN) kind = (int)(oldh->kind & ~HOSTBIT);   /* ... and its kind when it grows */
+  }
+  /* v0.2: a block that host (emulator) code allocates is not on the handheld: it counts 0 device bytes and
+   * the heap cap does not apply to it (the screen-text records of a long paint, the API layer's tables) */
   if (nsize == 0) {
-    if (ptr) a_put(ptr, osize);
-    emu_mac_bytes -= osize; emu_dev_bytes -= od;
+    if (ptr) a_put(oldh, osize + HDR);
+    emu_mac_bytes -= osize; emu_dev_bytes -= od; emu_heap_bytes -= oh;
     return NULL;
   }
-  if (nsize > osize && emu_heap_cap && emu_dev_bytes - od + nd > emu_heap_cap)
-    return NULL;                                   /* over the cap: "not enough memory" */
-  if (ptr && cls(osize) == cls(nsize)) np = ptr;   /* same class: in place */
+  nd = host ? 0 : emu_dev_size(nsize, kind); nh = emu_heap_size_of(nd);
+  if (!host && nsize > osize && emu_heap_cap && emu_dev_heapuse() + nh > emu_heap_cap)
+    return NULL;                                   /* no room for the new block: "not enough memory" */
+  if (ptr && cls(osize + HDR) == cls(nsize + HDR)) np = (char *)oldh;   /* same class: in place */
   else {
-    np = a_get(nsize);
+    np = (char *)a_get(nsize + HDR);
     if (!np) { if (nsize <= osize) return ptr; return NULL; }
-    if (ptr) { memcpy(np, ptr, osize < nsize ? osize : nsize); a_put(ptr, osize); }
+    if (ptr) { memcpy(np + HDR, ptr, osize < nsize ? osize : nsize); a_put(oldh, osize + HDR); }
   }
-  emu_mac_bytes += nsize - osize; emu_dev_bytes += nd - od;
+  nh_ = (Hdr *)np;
+  nh_->dev = (unsigned)nd; nh_->kind = (unsigned)kind | (host ? HOSTBIT : 0);
+  emu_mac_bytes += nsize - osize; emu_dev_bytes += nd - od; emu_heap_bytes += nh - oh;
   if (emu_mac_bytes > emu_mac_peak) emu_mac_peak = emu_mac_bytes;
   if (emu_dev_bytes > emu_dev_peak) emu_dev_peak = emu_dev_bytes;
-  if (nsp_charge_on && nsize > osize) {
+  if (emu_heap_bytes > emu_heap_peak) emu_heap_peak = emu_heap_bytes;
+  if (nsp_charge_on && !nsp_in_host && nsize > osize) {   /* v0.2: host allocations are free */
     emu_alloc_calls++; emu_alloc_bytes += nsize - osize;
     nsp_cycles += emu_alloc_cost_call + (nsp_u64)emu_alloc_cost_byte * (nsize - osize);
   }
-  return np;
+  return np + HDR;
 }

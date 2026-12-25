@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """test_nspemu.py: the nspemu checks (run through tests/run.sh, after `make -C core`).
   determinism  the same keys give the same screen hash and clock twice (fresh core each time)
-  stub         simulation mode: 10 key strings on examples/demo.lua give the same text screen as the
-               reference stub (tests/ref_stub.lua) running the same app under stock Lua 5.1.5
+  stub         simulation mode with `set fonts stub`: 10 key strings on examples/demo.lua give the
+               same text screen as the reference stub (tests/ref_stub.lua) running the same app under
+               stock Lua 5.1.5
   platform     the legal mode hides nrequire, io, os and debug; Ndless mode loads clfast and its
                files land in the sandbox; on.save state comes back after close + reopen
   timing       realistic-fast: luaSum(200000) and a 40x40 solve land near the handheld's times
                with costs/device_v0.json and with the newest costs/device_fit_*.json
+  device       the handheld's measured rules (tests/device/rules.lua): font details, the window in the
+               main chunk, the open order, the counter step, the timer error and tick spacing, the lost
+               invalidate, the libraries, the number text, keys while busy, the stall option, memory
   app          only with NSPEMU_APP=/path/to/app.lua: the app opens, runs and repaints without an
                error in both main modes, and twice gives the same screen (NSPEMU_APP_KEYS = keys to
                type, optional)
@@ -20,6 +24,7 @@ from nspclient import Core  # noqa: E402
 
 LUA = os.environ.get("NSPEMU_LUA") or os.path.join(ROOT, "core", "bin", "lua")
 DEMO = os.path.join(ROOT, "examples", "demo.lua")
+RULES = os.path.join(HERE, "device", "rules.lua")
 KEYS = ["", "2{enter}", "{down}{enter}", "1", "3abc{bs}{bs}x", "{up}{enter}hi", "1{esc}{down}", "9",
         "{tab}{tab}", "3hello{enter}w{esc}3"]
 passed = failed = skipped = 0
@@ -80,6 +85,7 @@ def t_stub():
         want = ref.stdout.rstrip("\n")
         c = Core()
         c.must("mode simulation")
+        c.must("set fonts stub")       # the stub's width estimates (the device metrics give other screens)
         got = emu_screen(c, DEMO, keys)
         c.close()
         same = got == want and ref.returncode == 0
@@ -166,6 +172,74 @@ def t_timing():
         check(abs(ms_solve - 121.5) / 121.5 < 0.30, "timing %s: 40x40 solve within 30%% of the handheld" % name)
 
 
+def ex(c, code):
+    ok, r, _ = c.cmd("exec " + code)
+    return r.split(" ms ", 1)[1] if ok and " ms " in r else ("ERR " + r)
+
+
+def t_device():
+    c = Core()
+    c.must("mode realistic-fast"); c.must("set restore off")
+    c.must("load " + RULES)
+    # P6 details: lone byte 0 wide, degree sign 6, tab and newline 12, "Hello" 38 at sansserif r 12, empty height 21,
+    # size 8 measures like 7 (MMMMMMMMMM = 80, height 13)
+    r = ex(c, "return platform.withGC(function(gc) gc:setFont('sansserif', 'r', 12); local a = gc:getStringWidth('\\176') .. '/' .. gc:getStringWidth('\\194\\176') .. ' ' .. gc:getStringWidth('\\t') .. '/' .. gc:getStringWidth('a\\nb') .. ' ' .. gc:getStringWidth('Hello') .. ' ' .. gc:getStringHeight(''); gc:setFont('sansserif', 'r', 8); return a .. ' ' .. gc:getStringWidth('MMMMMMMMMM') .. ' ' .. gc:getStringHeight('M') end)")
+    check(r == "0/6 12/30 38 21 80 13", "device fonts: the P6 details (high bytes, control characters, size 8)", r)
+    w = ex(c, "return WIN")
+    check(w == "318x212", "device: the window is 318x212 in the main chunk", w)
+    log = ex(c, "return table.concat(LOG, ' ')")
+    want = "main@0 construction@0 resize 318x212@0 activate@0 getFocus@0 loseFocus@10 deactivate@10 activate@10 getFocus@10 paint@20"
+    check(log == want, "device: the open order and its times (P1)", log)
+    check(ex(c, "return PAINTARGS") == "0,0,318,212", "device: on.paint gets the area 0, 0, 318, 212", ex(c, "return PAINTARGS"))
+    r = ex(c, "local a = timer.getMilliSecCounter(); local n = 0; while timer.getMilliSecCounter() == a do n = n + 1 end; return (timer.getMilliSecCounter() - a)")
+    check(r == "10", "device: the ms counter steps by 10 ms", r)
+    r = ex(c, "return select(2, pcall(timer.start, 0.005))")
+    check(r == "bad argument #1 to '?' (expected >  0.01)", "device: timer.start(0.005) raises the handheld's error", r)
+    for mode, want in (("busy30", "40"), ("busy5", "20"), ("nil", "10")):
+        ex(c, "MODE = %s; TICKS = {}; timer.start(0.01)" % (repr(mode) if mode != "nil" else "nil"))
+        c.must("run 1000")
+        ex(c, "timer.stop()")
+        g = ex(c, "return gaps()").split(",")
+        common = max(set(g), key=g.count)
+        check(common == want, "device: ticks %s ms apart with %s handlers (P1)" % (want, mode), ",".join(g[:12]))
+    p0 = int(ex(c, "return PAINTS"))
+    ex(c, "INPAINT = true; platform.window:invalidate()")
+    c.must("run 500")
+    p1 = int(ex(c, "return PAINTS"))
+    check(p1 - p0 == 1, "device: an invalidate inside on.paint is lost (P4)", "%d paints" % (p1 - p0))
+    libs = ex(c, "return type(package) .. type(gcinfo) .. type(require) .. type(math.mod) .. type(io) .. type(os) .. type(bit) .. type(string.uchar)")
+    check(libs == "tablefunctionfunctionnilnilnilnilfunction", "device: package, gcinfo, require there; math.mod, io, os, bit not", libs)
+    r = ex(c, "return tostring(0/0), tostring(math.huge), string.format('%.17g', 0.1), string.format('%d', 2^31), tonumber('1e-310')")
+    check(r == "undef 1.7976931348623e+308 0.1 2147483647 0", "device: number text (undef, huge, 16 digits, %d clamp, no denormals)", r)
+    # keys pressed while a 3 s handler runs: they wait, then come in order on the 10 ms steps (PK)
+    c.must("key enter")
+    t = int(float(c.stats()["total_ms"]))
+    c.must("key a @%d" % (t - 2000)); c.must("key b @%d" % (t - 1500)); c.must("key c @%d" % (t - 1000))
+    k = ex(c, "return KEYS")
+    check(k.startswith("a@3") and "b@" in k and "c@" in k, "device: keys pressed while busy arrive after it, in order (PK)", k)
+    c.close()
+    # the stall option: busy 500 ms + invalidate + timer.start in on.timer (PD busy500_inval_start)
+    for st, stalls in (("off", False), ("on", True)):
+        c = Core()
+        c.must("mode realistic-fast"); c.must("set restore off"); c.must("set timerstall " + st)
+        c.must("load " + RULES)
+        ex(c, "MODE = 'stall'; N = 0; timer.start(0.01)")
+        c.must("run 2000")
+        n = int(ex(c, "return N"))
+        check((n <= 3) == stalls, "device: timerstall %s: %s" % (st, "the timer stops after one more tick" if stalls else "the timer keeps ticking"), "%d ticks" % n)
+        c.close()
+    # memory (P5): 262,145 small tables in one array fail near 12.4 MB; 16 KB strings near 27.7 MB
+    c = Core()
+    c.must("mode realistic-fast"); c.must("set restore off")
+    c.must("load " + RULES)
+    r = ex(c, "local t = {}; local ok = pcall(function() for k = 1, 1e6 do t[k] = {} end end); local n = #t; t = nil; return n")
+    check(r == "262144", "device memory: small tables stop at 262,145 entries (P5)", r)
+    r = ex(c, "collectgarbage('collect'); local t, P = {}, string.rep('x', 16368); local ok = pcall(function() for k = 1, 4000 do t[k] = P .. string.format('%015d', k) end end); local n, kb = #t, collectgarbage('count'); t = nil; collectgarbage('collect'); return n, math.floor(kb)")
+    n, kb = (r.split() + ["0", "0"])[:2]
+    check(abs(int(n) - 1719) <= 20 and abs(int(kb) - 27713) <= 300, "device memory: 16 KB strings stop near 1,719 and 27,713 KB (P5)", r)
+    c.close()
+
+
 def t_app():
     app = os.environ.get("NSPEMU_APP")
     if not app:
@@ -194,7 +268,7 @@ def t_app():
 
 
 def main():
-    groups = sys.argv[1:] or ["determinism", "stub", "platform", "timing", "app"]
+    groups = sys.argv[1:] or ["determinism", "stub", "platform", "timing", "device", "app"]
     for g in groups:
         print("== " + g, flush=True)
         globals()["t_" + g]()

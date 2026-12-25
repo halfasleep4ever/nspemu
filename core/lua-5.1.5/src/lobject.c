@@ -18,6 +18,7 @@
 #include "ldo.h"
 #include "lmem.h"
 #include "lobject.h"
+#include "lnspemu.h"
 #include "lstate.h"
 #include "lstring.h"
 #include "lvm.h"
@@ -93,6 +94,7 @@ int luaO_str2d (const char *s, lua_Number *result) {
   if (endptr == s) return 0;  /* conversion failed */
   if (*endptr == 'x' || *endptr == 'X')  /* maybe an hexadecimal constant? */
     *result = cast_num(strtoul(s, &endptr, 16));
+  else nsp_str2d_fix(s, endptr, result);  /* nspemu: 16 digits at most, no denormals (P1) */
   if (*endptr == '\0') return 1;  /* most common case */
   while (isspace(cast(unsigned char, *endptr))) endptr++;
   if (*endptr != '\0') return 0;  /* invalid trailing characters? */

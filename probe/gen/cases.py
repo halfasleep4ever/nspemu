@@ -333,4 +333,273 @@ P4.append(case("full_text", "gc:setColorRGB(255, 255, 255); gc:fillRect(0, 0, 31
                px="gc:setFont('sansserif', 'r', 9); local L = string.rep('Abcdefghij', 6):sub(1, 52); return 16 * gc:getStringWidth(L) * gc:getStringHeight(L)"))
 P4.append(empty("empty_4_end"))
 
-PROBES = {"P2a": P2A, "P2b": P2B, "P2c": P2C, "P3": P3, "P4": P4}
+# ---------------------------------------------------------------- v0.3: P7a: table growth and large hash tables
+# Sizes are final sizes. grow_* builds a fresh table each iteration (the resizes are in the timed loop);
+# fill_* writes the same keys into a table that already has its size (no resize): the pair prices the resizes.
+# lk_* reads 50 constant keys spread over a table of N keys (a small working set); lkr_* reads 512 keys
+# spread over it through a key array (a large working set). BIGTAB (PRELUDE) keeps the last big table, so
+# the lk and lkr cases of one size build it once.
+PRELUDE = {}
+PRELUDE["P7a"] = """-- KS: the 100,000 key strings 'k1' .. 'k100000', made once in the main chunk (about 5 s on the handheld,
+-- like a large app's open), so no timer tick has to make them
+KS = {}
+for k = 1, 100000 do KS[k] = "k" .. k end
+-- BIGTAB(kind, n): a table of n keys ('s': 'k1' .. 'kn', 'n': -1 .. -n), cached for the next case
+function BIGTAB(kind, n)
+  local c = BIGTAB_C
+  if c and c.kind == kind and c.n == n then return c.t end
+  BIGTAB_C = nil; c = nil
+  collectgarbage("collect")
+  local t = {}
+  if kind == "s" then local ks = KS; for k = 1, n do t[ks[k]] = k end else for k = 1, n do t[-k] = k end end
+  BIGTAB_C = {kind = kind, n = n, t = t}
+  return t
+end
+-- SPREADKEYS(kind, n, m): m keys spread evenly over 1 .. n, as an array
+function SPREADKEYS(kind, n, m)
+  local K = {}
+  for j = 1, m do
+    local i = 1 + math.floor((j - 1) * n / m)
+    K[j] = kind == "s" and KS[i] or -i
+  end
+  return K
+end"""
+
+def heavy_cn(work):
+    """mix-count iterations for a heavy body (about `work` VM steps per iteration)"""
+    if work >= 50000:
+        return (1, 3)
+    if work >= 5000:
+        return (2, 12)
+    if work >= 500:
+        return (10, 60)
+    return (100, 1100)
+
+P7A = [empty("empty_7a")]
+for N in [16, 128, 1024, 8192, 65536]:
+    P7A.append(case("grow_a%d" % N, "local t = {}; for k = 1, %d do t[k] = k end" % N, R=1, cn=heavy_cn(N),
+                    note="a fresh array grown to %d entries (resizes in the loop)" % N))
+for N in [1024, 65536]:
+    P7A.append(case("fill_a%d" % N, "for k = 1, %d do t[k] = k end" % N, R=1, inner="local t = A",
+                    outer=ARR_OUT(N), cn=heavy_cn(N), note="the same writes into an array that has its size"))
+for N in [16, 128, 1024, 8192, 32768]:
+    P7A.append(case("grow_h%d" % N, "local t = {}; for k = 1, %d do t[-k] = k end" % N, R=1, cn=heavy_cn(N),
+                    note="a fresh hash part grown to %d number keys" % N))
+for N in [1024, 32768]:
+    P7A.append(case("fill_h%d" % N, "for k = 1, %d do t[-k] = k end" % N, R=1, inner="local t = H",
+                    outer="local H = {}\n    for k = 1, %d do H[-k] = k end" % N, cn=heavy_cn(N),
+                    note="the same writes into a hash part that has its size"))
+for N in [128, 4096]:
+    P7A.append(case("grow_s%d" % N, "local t = {}; for k = 1, %d do t[K[k]] = k end" % N, R=1,
+                    outer="local K = SPREADKEYS('s', %d, %d)" % (N, N), cn=heavy_cn(N),
+                    note="a fresh table grown to %d string keys (keys made outside the loop)" % N))
+P7A += [case("grow_len1024", "local t = {}; for k = 1, 1024 do t[#t + 1] = k end", R=1, cn=heavy_cn(1024),
+             note="append with t[#t + 1]"),
+        case("grow_ins1024", "local t = {}; for k = 1, 1024 do insert(t, k) end", R=1, inner="local insert = table.insert",
+             cf={"table.insert": (1024, 0)}, cn=heavy_cn(1024), note="append with table.insert")]
+for kind in ["s", "n"]:
+    for N in [1024, 4096, 16384, 65536, 100000]:
+        keys = spread(50, N)
+        body = multi("c = t.k%d", keys) if kind == "s" else multi("c = t[-%d]", keys)
+        P7A.append(case("lk_%s%d" % (kind, N), body, R=1, inner="local t, c = T, 0",
+                        outer="local T = BIGTAB('%s', %d)" % (kind, N), cn=(20, 220),
+                        note="50 constant %s keys spread over %d keys" % ("string" if kind == "s" else "number", N)))
+        m = 512
+        P7A.append(case("lkr_%s%d" % (kind, N), "for j = 1, %d do c = t[K[j]] end" % m, R=1,
+                        inner="local t, K, c = T, KEYS, 0",
+                        outer="local T = BIGTAB('%s', %d)\n    local KEYS = SPREADKEYS('%s', %d, %d)" % (kind, N, kind, N, m),
+                        cn=heavy_cn(m), note="512 keys spread over %d keys, read through a key array" % N))
+    P7A.append(case("lkr_%s512" % kind, "for j = 1, 512 do c = t[K[j]] end", R=1, inner="local t, K, c = T, KEYS, 0",
+                    outer="local T = BIGTAB('%s', 512)\n    local KEYS = SPREADKEYS('%s', 512, 512)" % (kind, kind),
+                    cn=heavy_cn(512), note="the baseline: every key of a 512-key table"))
+P7A.append(empty("empty_7a_end"))
+
+# ---------------------------------------------------------------- v0.3: P7b: sort, string building, closures, pcall
+LCG = ("local src = {}\n    local x = 12345\n    for k = 1, %d do x = (x * 16807) %% 2147483647; src[k] = x %% 100000 + 0.5 end")
+def sort_case(id, N, cmp, note):
+    inner = "local sort, w, src, lt = table.sort, {}, SRC, LT"
+    outer = (LCG % N).replace("local src", "local SRC").replace("src[k]", "SRC[k]") + \
+            "\n    local LT = function(a, b) return a < b end"
+    body = "for j = 1, %d do w[j] = src[j] end; sort(w%s)" % (N, ", lt" if cmp else "")
+    return case(id, body, R=1, inner=inner, outer=outer, cf={"table.sort": (1, round(N * math.log(N, 2)))},
+                cn=heavy_cn(N * 14), note=note)
+
+P7B = [empty("empty_7b")]
+for N in [100, 1000, 10000]:
+    P7B.append(sort_case("sortn%d" % N, N, False, "table.sort of %d numbers, no comparator" % N))
+    P7B.append(sort_case("sortc%d" % N, N, True, "table.sort of %d numbers, a Lua comparator" % N))
+P7B += [case("sortf1000", "for j = 1, 1000 do w[j] = src[j] end; sort(w, byk)", R=1,
+             inner="local sort, w, src, byk = table.sort, {}, SRC, BYK",
+             outer=(LCG % 1000).replace("local src", "local SRC").replace("src[k] = x % 100000 + 0.5",
+                                                                           "SRC[k] = {k = x % 100000}") +
+                   "\n    local BYK = function(a, b) return a.k < b.k end",
+             cf={"table.sort": (1, round(1000 * math.log(1000, 2)))}, cn=heavy_cn(14000),
+             note="1000 records sorted by a field"),
+        case("sorts1000", "for j = 1, 1000 do w[j] = src[j] end; sort(w)", R=1,
+             inner="local sort, w, src = table.sort, {}, SRC",
+             outer=(LCG % 1000).replace("local src", "local SRC").replace("src[k] = x % 100000 + 0.5",
+                                                                           "SRC[k] = 'w' .. (x % 100000)"),
+             cf={"table.sort": (1, round(1000 * math.log(1000, 2)))}, cn=heavy_cn(14000),
+             note="1000 strings, no comparator (string compares)")]
+for N in [16, 128, 512, 1024]:
+    P7B.append(case("cat_loop%d" % N, "local s = ''; for k = 1, %d do s = s .. 'abcdefgh' end" % N, R=1,
+                    cn=heavy_cn(N * max(1, N // 64)), note="s = s .. 8 bytes, %d times (quadratic copy)" % N))
+for N in [16, 128, 1024, 4096]:
+    P7B.append(case("tcat_loop%d" % N, "local t = {}; for k = 1, %d do t[k] = 'abcdefgh' end; c = concat(t)" % N, R=1,
+                    inner="local concat, c = table.concat", cf={"table.concat": (1, N)}, cn=heavy_cn(N),
+                    note="%d pieces of 8 bytes into a table, then table.concat" % N))
+P7B += [case("cat_num256", "local s = ''; for k = 1, 256 do s = s .. k .. ',' end", R=1, cn=heavy_cn(2000),
+             note="numbers and commas appended to a string"),
+        case("tcat_fmt256", "local t = {}; for k = 1, 256 do t[k] = format('%d,', k) end; c = concat(t)", R=1,
+             inner="local format, concat, c = string.format, table.concat", cn=heavy_cn(2000),
+             note="string.format pieces, then table.concat"),
+        case("clo_loop64", "for k = 1, 64 do fs[k] = function() return k end end", R=1, inner="local fs = {}",
+             cn=heavy_cn(640), note="a closure over the loop variable, 64 times (CLOSURE, an upvalue, CLOSE)"),
+        case("clo_up3", "c = function() return a, b, d end", R=10, inner="local a, b, d, c = 1, 2, 3",
+             note="a closure with 3 upvalues from locals"),
+        case("clo_parent", "c = function() return u end", R=10, inner="local c", outer="local u = 5",
+             note="a closure over an upvalue of its parent"),
+        case("clo_call", "c = (function(x) return x + 1 end)(a)", R=10, inner="local a, c = 1, 0",
+             note="make a closure and call it at once"),
+        case("call_work", "g()", R=1, outer="local function g() local s = 0; for j = 1, 20 do s = s + j end; return s end",
+             note="a direct call of a function with a 20-step loop"),
+        case("pcall_work", "pcall(g)", R=1, inner="local pcall = pcall", cf={"pcall": (1, 0)},
+             outer="local function g() local s = 0; for j = 1, 20 do s = s + j end; return s end",
+             note="the same function through pcall"),
+        case("pcall_args", "a, b, c = pcall(f, a, b, c)", R=5, inner="local pcall, a, b, c = pcall, 1, 2, 3",
+             cf={"pcall": (1, 0)}, outer="local function f(x, y, z) return y, z end",
+             note="pcall with 3 arguments and 2 results"),
+        case("pcall_err_lua", "pcall(f)", R=5, inner="local pcall = pcall", cf={"pcall": (1, 0), "error": (1, 0)},
+             outer="local function f() error('bad input') end",
+             note="an error raised in a Lua function (the message gets its position)"),
+        case("pcall_err_tab", "pcall(f)", R=5, inner="local pcall = pcall", cf={"pcall": (1, 0), "error": (1, 0)},
+             outer="local E = {}\n    local function f() error(E) end", note="an error with a table value"),
+        case("pcall_nested", "pcall(pcall, f)", R=5, inner="local pcall = pcall", cf={"pcall": (2, 0)},
+             outer="local function f() end", note="pcall of pcall"),
+        case("xpcall_ok", "xpcall(f, h)", R=5, inner="local xpcall = xpcall", cf={"xpcall": (1, 0)},
+             outer="local function f() end\n    local function h(e) return e end", note="xpcall, no error"),
+        case("gsub_fn64", "c = gsub(s, '%a', fn)", R=1, inner="local gsub, c = string.gsub\n    local s = string.rep('ab', 32)",
+             outer="local function fn(x) return x end", cf={"string.gsub": (1, 64)}, cn=heavy_cn(640),
+             note="gsub with a Lua function, 64 calls from C"),
+        empty("empty_7b_end")]
+
+# ---------------------------------------------------------------- v0.4: P8: call frames, varargs, metatable steps
+# The apps run 2x slower on the handheld than v0.3 predicts in their typing and paint code, which is call-heavy
+# (REPORT_v04.md). These cases price what a call does beyond CALL + RETURN: the stack slots it clears (the callee's
+# maxstacksize; the locals of an `if false` block take registers but never run), vararg calls, and the steps
+# through __index / __newindex tables (methods of a class, class chains).
+def locals_block(n):
+    return "if false then local " + ", ".join("a%d" % k for k in range(1, n + 1)) + " end"
+P8 = [empty("empty_8"),
+      case("call_f2", "f()", R=10, outer="local function f() end", note="a call of an empty function (2 slots)"),
+      case("call_f40", "g()", R=10, outer="local function g() %s end" % locals_block(40),
+           note="a call of a function with 40 locals in a block that never runs (about 42 slots)"),
+      case("call_f160", "g()", R=10, outer="local function g() %s end" % locals_block(160),
+           note="the same with 160 locals (about 162 slots)"),
+      case("call_a3", "f(a, b, c)", R=10, inner="local a, b, c = 1, 2, 3", outer="local function f(x, y, z) end",
+           note="3 arguments, 3 parameters"),
+      case("call_r2", "a, b = f(a, b)", R=10, inner="local a, b = 1, 2", outer="local function f(x, y) return y, x end",
+           note="2 arguments, 2 results"),
+      case("va_0", "v()", R=10, outer="local function v(...) end", note="a vararg function, no arguments"),
+      case("va_3", "v(a, b, c)", R=10, inner="local a, b, c = 1, 2, 3", outer="local function v(...) end",
+           note="a vararg function, 3 arguments"),
+      case("va_8", "v(a, b, c, a, b, c, a, b)", R=10, inner="local a, b, c = 1, 2, 3", outer="local function v(...) end",
+           note="a vararg function, 8 arguments"),
+      case("va_ret3", "a, b, c = v(a, b, c)", R=10, inner="local a, b, c = 1, 2, 3",
+           outer="local function v(...) return ... end", note="return ... with 3 arguments"),
+      case("va_fixed", "v(a, b, c)", R=10, inner="local a, b, c = 1, 2, 3", outer="local function v(x, ...) return x end",
+           note="a fixed parameter and 2 varargs"),
+      case("mt_get0", "c = o.x", R=10, inner="local o, c = O0, 0", outer="local O0 = {x = 1}",
+           note="a field of the table itself (no metatable step)"),
+      case("mt_get1", "c = o.x", R=10, inner="local o, c = O1, 0",
+           outer="local C1 = {x = 1}\n    local O1 = setmetatable({}, {__index = C1})", note="a field one __index step away"),
+      case("mt_get2", "c = o.x", R=10, inner="local o, c = O2, 0",
+           outer="local C1 = {x = 1}\n    local C2 = setmetatable({}, {__index = C1})\n    local O2 = setmetatable({}, {__index = C2})",
+           note="two __index steps"),
+      case("mt_get3", "c = o.x", R=10, inner="local o, c = O3, 0",
+           outer=("local C1 = {x = 1}\n    local C2 = setmetatable({}, {__index = C1})\n"
+                  "    local C3 = setmetatable({}, {__index = C2})\n    local O3 = setmetatable({}, {__index = C3})"),
+           note="three __index steps"),
+      case("mt_self1", "o:m()", R=10, inner="local o = OM",
+           outer="local CM = {}\n    function CM.m(self) end\n    CM.__index = CM\n    local OM = setmetatable({}, CM)",
+           note="a method call through the class (one __index step), as UI objects do"),
+      case("mt_fn", "c = o.x", R=10, inner="local o, c = OF, 0",
+           outer="local OF = setmetatable({}, {__index = function(t, k) return 1 end})",
+           note="__index is a function (a call from the VM into Lua)"),
+      case("mt_set1", "o.y = c", R=10, inner="local o, c = ON, 1",
+           outer="local N = {}\n    local ON = setmetatable({}, {__newindex = N})", note="a store one __newindex step away"),
+      case("rec_40", "c = rec(40)", R=1, inner="local c",
+           outer="local function rec(n) if n > 0 then return rec(n - 1) + 0 end return 0 end",
+           note="41 nested calls (not tail calls)"),
+      ]
+# the code footprint: N calls per iteration of N distinct functions (each compiled apart: its own bytecode, about
+# 150 bytes) against N calls of one of them. Bytecode is data to the interpreter, so a footprint larger than the
+# data cache misses on every pass; the same function hits. The data footprint: a field of N distinct small tables
+# against the same table N times.
+FBODY = "return function() local x = 1 " + " ".join("x = x + %d" % k for k in range(1, 13)) + " return x end"
+def code_case(id, N, same):
+    mk = ("local SRC = %r\n    local FS = {}\n    local f0 = loadstring(SRC)()\n"
+          "    for k = 1, %d do FS[k] = %s end" % (FBODY, N, "f0" if same else "loadstring(SRC)()"))
+    return case(id, "for j = 1, %d do fs[j]() end" % N, R=1, inner="local fs = FS", outer=mk, cn=heavy_cn(N * 20),
+                note="%d calls of %s (a 12-add body, about 40 bytecodes)" % (N, "one function" if same else "%d distinct functions" % N))
+for N in [64, 256, 1024]:
+    P8.append(code_case("code_diff%d" % N, N, False))
+P8.append(code_case("code_same256", 256, True))
+P8.append(code_case("code_same1024", 1024, True))
+def data_case(id, N, same):
+    mk = "local TS = {}\n    local t0 = {x = 1}\n    for k = 1, %d do TS[k] = %s end" % (N, "t0" if same else "{x = k}")
+    return case(id, "for j = 1, %d do c = ts[j].x end" % N, R=1, inner="local ts, c = TS, 0", outer=mk,
+                cn=heavy_cn(N * 4), note="a field of %s, %d times" % ("one table" if same else "%d distinct tables" % N, N))
+for N in [256, 4096]:
+    P8.append(data_case("data_diff%d" % N, N, False))
+    P8.append(data_case("data_same%d" % N, N, True))
+P8.append(empty("empty_8_end"))
+
+# ---------------------------------------------------------------- v0.4: P9: drawing as the apps draw (inside on.paint)
+# P4 drew the same string again and again. The apps draw a different string in each call, change the font often,
+# and draw colored text on colored fills. Their repaints take 2x what P4's costs predict (REPORT_v04.md). These
+# cases put the same call with the same argument next to a different argument in each call.
+WORDS = ["Ohm's la", "Voltage ", "Current ", "Resistor", "Divider ", "Power (W", "Energy u", "Charge +",
+         "Field + ", "Force of", "Series R", "Parallel", "Kirchhof", "LED + R ", "Photon E", "Wire gau"]
+S64 = [(WORDS[k % 16][:4] + "%04d" % (k * 37 % 10000)) for k in range(64)]
+C64 = list("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-")
+def strs(name, xs):
+    return "local %s = {%s}" % (name, ", ".join('"%s"' % x.replace('"', '\\"') for x in xs))
+def px_avg(var, xs, font):
+    return ("gc:setFont(%s); %s; local s = 0; for k = 1, #%s do s = s + gc:getStringWidth(%s[k]) * gc:getStringHeight(%s[k]) end; "
+            "return s / #%s" % (font, strs(var, xs), var, var, var, var))
+F9 = "'sansserif', 'r', 9"
+P9 = [empty("empty_9"),
+      d("str_same8", "gc:drawString(s, 5, 30, 'top')", "drawString", 3, 1, 0, 8,
+        inner="gc:setFont(%s); gc:setColorRGB(0, 0, 0)\n    local s = %r" % (F9, S64[0]),
+        px="gc:setFont(%s); local s = %r; return gc:getStringWidth(s) * gc:getStringHeight(s)" % (F9, S64[0]),
+        note="the same 8-character string each call (as P4)"),
+      d("str_diff8", "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')", "drawString", 3, 1, 0, 8,
+        inner="gc:setFont(%s); gc:setColorRGB(0, 0, 0)\n    local j = 0" % F9, outer=strs("S", S64),
+        px=px_avg("S", S64, F9), note="a different 8-character string each call (64 in turn)"),
+      d("str_same1", "gc:drawString(s, 5, 30, 'top')", "drawString", 3, 1, 0, 1,
+        inner="gc:setFont(%s); gc:setColorRGB(0, 0, 0)\n    local s = 'o'" % F9,
+        px="gc:setFont(%s); return gc:getStringWidth('o') * gc:getStringHeight('o')" % F9, note="the same 1 character"),
+      d("str_diff1", "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')", "drawString", 3, 1, 0, 1,
+        inner="gc:setFont(%s); gc:setColorRGB(0, 0, 0)\n    local j = 0" % F9, outer=strs("S", C64),
+        px=px_avg("S", C64, F9), note="a different single character each call"),
+      d("str_diff8_col", "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')", "drawString", 3, 1, 0, 8,
+        inner=("gc:setColorRGB(226, 232, 242); gc:fillRect(0, 0, 318, 80); gc:setFont(%s); gc:setColorRGB(88, 96, 108)\n"
+               "    local j = 0") % F9, outer=strs("S", S64), px=px_avg("S", S64, F9),
+        note="the same, gray text on a light blue fill (as the apps' rows)"),
+      d("str_diff8_b10", "j = j % 64 + 1; gc:drawString(S[j], 5, 30, 'top')", "drawString", 3, 1, 0, 8,
+        inner="gc:setFont('sansserif', 'b', 10); gc:setColorRGB(0, 0, 0)\n    local j = 0", outer=strs("S", S64),
+        px=px_avg("S", S64, "'sansserif', 'b', 10"), note="a different string each call, bold 10"),
+      d("sw_same8", "c = gc:getStringWidth(s)", "getStringWidth", 5, 1, 0, 8,
+        inner="gc:setFont(%s)\n    local c, s = 0, %r" % (F9, S64[0]), note="the width of the same string"),
+      d("sw_diff8", "j = j % 64 + 1; c = gc:getStringWidth(S[j])", "getStringWidth", 5, 1, 0, 8,
+        inner="gc:setFont(%s)\n    local c, j = 0, 0" % F9, outer=strs("S", S64), note="the width of a different string each call"),
+      d("font_cycle3", "gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'b', 9); gc:setFont('sansserif', 'r', 10)",
+        "setFont", 3, 3, 0, note="three different fonts in turn (the apps switch r 9, b 9, r 10)"),
+      d("font_same3", "gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'r', 9); gc:setFont('sansserif', 'r', 9)",
+        "setFont", 3, 3, 0, note="the same font three times"),
+      d("color_var", "j = j % 64 + 1; gc:setColorRGB(j, 96, 108)", "setColorRGB", 5, 1, 0, inner="local j = 0",
+        note="setColorRGB with a different color each call"),
+      empty("empty_9_end")]
+
+PROBES = {"P2a": P2A, "P2b": P2B, "P2c": P2C, "P3": P3, "P4": P4, "P7a": P7A, "P7b": P7B, "P8": P8, "P9": P9}
