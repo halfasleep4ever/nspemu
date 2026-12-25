@@ -110,7 +110,8 @@ local function apply_costs(mode)
   if realistic then
     local path = setting("costs", "")
     if path == "" then
-      path = E.root .. "/costs/device_fit_v04.json"   -- v0.4: micro rows + app rows, cross-validated
+      path = E.root .. "/costs/device_fit_v07.json"   -- v0.7: v0.4 + P10, GC unit held at 15 (docs/CALIBRATION.md)
+      if not readfile(path) then path = E.root .. "/costs/device_fit_v04.json" end
       if not readfile(path) then path = E.root .. "/costs/device_v0.json" end
     end
     local src = readfile(path)

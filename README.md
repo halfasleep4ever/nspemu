@@ -113,7 +113,7 @@ small Python client.
 
 Settings (`set <key> <value>`):
 
-- `costs <json path>`: the cost table (default `costs/device_fit_v04.json`, fitted per class to the
+- `costs <json path>`: the cost table (default `costs/device_fit_v07.json`, fitted per class to the
   handheld's benchmark rows and to whole-app timings; `costs/device_v0.json` is the first cut, fitted to
   whole-workload anchors).
 - `cache KB,WAYS,LINE`: the geometry of the data-cache model (default 16,4,32; a table may set its own).
@@ -183,7 +183,7 @@ per iteration.
 
 ## Calibration
 
-`costs/device_fit_v04.json` is the default table. It is fitted per class (opcodes, number operations by
+`costs/device_fit_v07.json` is the default table (v0.7, below). Like `costs/device_fit_v04.json`, it is fitted per class (opcodes, number operations by
 operand kind, table gets and sets by key kind, new strings, C functions, allocations, GC work, draw
 calls, table resizes, call frames, data-cache misses) from 320 benchmark rows measured on the handheld
 with the probe pack in `probe/`, plus about 340 timed steps of two large apps (key handlers and repaints).
@@ -191,10 +191,14 @@ The counts behind the fit come from nspemu itself: `probe/gen/remix_nspemu.py` r
 simulation mode and writes `probe/mixes_v04/`. The app steps were cross-validated: a table fitted with
 one app predicts the other app's steps within 18 to 32 percent on average (the micro-only table: 42 to 50
 percent). Version 0.5 added the probes P8, P9 and P10 (call frames, drawing as apps draw, a large live
-heap). A table fitted with their rows did worse on the held-out apps (27 and 33 percent), so the v0.4 table
-stays the default; what the new probes found is in `docs/CALIBRATION.md` and `docs/DEVICE_FACTS.md`.
+heap). A table fitted with all their rows did worse on the held-out apps (27 and 33 percent), so the v0.4
+table stayed the default; what the new probes found is in `docs/CALIBRATION.md` and `docs/DEVICE_FACTS.md`.
 Version 0.6 reads number text as the handheld does in every mode (`tonumber`, string arithmetic and source literals;
 probes PN to PN4), makes `math.huge` the largest double and prints inf as `∞`.
+Version 0.7 makes `costs/device_fit_v07.json` the default: the v0.4 rows plus P10, with the GC price per unit
+and the `string.format` price per format byte held at their P10 values. Held out, it predicts the two apps
+within 16 and 28 percent (v0.4: 18 and 32). `costs/device_fit_v04.json` stays in the repository and is the
+fallback when the v0.7 table is missing.
 `docs/CALIBRATION.md` has the tables. `costs/device_v0.json` is the first cut: prior costs scaled to 7 whole-workload anchors by
 `tools/fit_v0.py`. `docs/CALIBRATION.md` describes the probes, the screenshot code that brings the
 results back, the fitter and the table format. `docs/DEVICE_FACTS.md` lists what the probes measured.

@@ -214,7 +214,7 @@ about 4,300 cycles, and the held-out app errors get worse:
 
 | table | micro rows | app A, held out | app B, held out |
 |---|---|---|---|
-| `device_fit_v04` (the default) | 320 | 18% | 32% |
+| `device_fit_v04` (then the default) | 320 | 18% | 32% |
 | v0.5 candidate (+ P8, P9, P10) | 423 | 27% | 33% |
 
 (Full nspemu runs of each app with a table fitted without it.) So the candidate is not the default.
@@ -231,6 +231,49 @@ What P10 showed on the handheld (microseconds per loop iteration, heap of 0 agai
   by P5's full collects. So the GC cost of a large heap is in the counts but under-priced.
 - Independent of the heap: a 3-piece concat that makes a 30-character string costs 1.7x the v0.4 price,
   `string.format` 1.9 to 2.2x, `drawString` of a new string 1.25x. A one-piece `s .. j` is priced right.
+
+### v0.7: P10 in the fit, with two prices held
+
+The v0.7 table is the v0.4 fit with the 61 P10 rows added. P8 and P9 stay out, as in v0.4: with them in, the
+held-out error gets worse again (23 percent on app A). Two prices come from P10 alone and are held, not
+fitted:
+
+- `gc_per_unit` = 15 cycles. P10 measured 13 to 17 cycles a work unit on a large heap. The apps keep 3 to
+  6 MB live, so this is their price.
+- `string.format` = 750 cycles per format-string byte (the micro-only fit's own value once P10 is in; the
+  app rows pulled it to 232 when it was free).
+
+One GC price does not fit every heap (P5's full collects cost about 6 cycles a unit, P10 on an empty heap
+7.5). So in the fit the GC units of micro rows on a small heap get their own column, which the table does not
+keep: the core has one GC price. Everything else is refit as in v0.4 (NNLS with Huber weights, a prior to the
+micro-only fit, its weight chosen by cross-validation: 0.01). The fitter is `probe/apps/crossval_v07.py`
+(`--fix CLASS=PRICE` holds a class, `--gc-micro` adds the small-heap GC column). With no options it gives the
+v0.4 numbers again. The app rows it reads are not in this repository.
+
+| table | app A, held out | app B, held out | app A, fitted with both | app B, fitted with both |
+|---|---|---|---|---|
+| `device_fit_v04` | 17.7% | 32.3% | 18.4% | 24.2% |
+| `device_fit_v07` (the default) | 15.8% | 27.7% | 17.6% | 17.3% |
+
+(Mean absolute error over the timed groups, full nspemu runs, each app predicted by a table fitted without
+it.) v0.7 beats v0.4 on both apps, so it is the default. P10 under v0.7: `string.format` -4 percent (v0.4:
+-54), drawing -4 (-21), new closures -4 (-21), new tables +4 (-7). `tests/run.sh` passes with it.
+
+How far to trust it:
+
+- The gain on app A is small. Most of it comes from one key handler (-29 to -9 percent). On the groups of
+  100 ms or more the two tables tie (21.0 against 20.3 percent). The gain on app B is clearer (33.0 to 26.4
+  percent on those groups).
+- Full collects (`collectgarbage("collect")`) are now charged 15 a unit. The handheld does them at about 6,
+  so a program that calls them often on a large heap runs about 2.5x too slow in nspemu (P5 +167 percent).
+  A separate price for full collects needs a core change.
+- New strings that collide in the Lua 5.1 string hash are still 40 to 75 percent too cheap (P10 `cat`,
+  P2c `concat_new64` and `concat_new1k`). Lua 5.1 hashes only every `(len >> 5) + 1`-th character, so strings
+  whose changing digits sit where the hash skips them share a hash, and interning walks a long chain. No
+  counter sees that walk yet. A price per new-string byte does not fix it: it breaks the long-string rows
+  (P7b +3,000 percent). This explanation is not checked on the handheld.
+- `vm.cmiss`, the `drawString` call price and `RETURN` are still proxies for the large-app effect, not
+  hardware costs.
 
 ### Timing anchors
 

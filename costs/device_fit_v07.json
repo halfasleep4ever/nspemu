@@ -1,0 +1,730 @@
+{
+ "name": "device_fit_v07",
+ "clock_hz": 396000000,
+ "opcode_cycles": {
+  "MOVE": 43,
+  "LOADK": 42,
+  "LOADBOOL": 52,
+  "LOADNIL": 54,
+  "GETUPVAL": 45,
+  "GETGLOBAL": 194,
+  "GETTABLE": 28,
+  "SETGLOBAL": 219,
+  "SETUPVAL": 57,
+  "SETTABLE": 43,
+  "NEWTABLE": 135,
+  "SELF": 202,
+  "ADD": 52,
+  "SUB": 0,
+  "MUL": 52,
+  "DIV": 52,
+  "MOD": 0,
+  "POW": 0,
+  "UNM": 0,
+  "NOT": 62,
+  "LEN": 132,
+  "CONCAT": 481,
+  "JMP": 52,
+  "EQ": 0,
+  "LT": 0,
+  "LE": 0,
+  "TEST": 69,
+  "TESTSET": 65,
+  "CALL": 0,
+  "TAILCALL": 38,
+  "RETURN": 188,
+  "FORLOOP": 52,
+  "FORPREP": 19,
+  "TFORLOOP": 728,
+  "SETLIST": 54,
+  "CLOSE": 5,
+  "CLOSURE": 33,
+  "VARARG": 128
+ },
+ "number_op_extra": {
+  "ADD": 113,
+  "SUB": 202,
+  "MUL": 79,
+  "DIV": 326,
+  "MOD": 1027,
+  "POW": 6515,
+  "UNM": 54,
+  "EQ": 99,
+  "LT": 171,
+  "LE": 175,
+  "FORLOOP": 248,
+  "FORPREP": 0
+ },
+ "cfunc": {
+  "assert": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "clfast.gauss_net": {
+   "call": 20000,
+   "per_unit": 199
+  },
+  "clfast.load": {
+   "call": 3960000,
+   "per_unit": 158
+  },
+  "clfast.save": {
+   "call": 7920000,
+   "per_unit": 673
+  },
+  "clfast.solve": {
+   "call": 20000,
+   "per_unit": 334
+  },
+  "clfast.sum": {
+   "call": 2000,
+   "per_unit": 7
+  },
+  "collectgarbage": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "collectgarbage:collect": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "collectgarbage:count": {
+   "call": 1079,
+   "per_unit": 0
+  },
+  "error": {
+   "call": 837,
+   "per_unit": 0
+  },
+  "event": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "getfenv": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "getmetatable": {
+   "call": 1112,
+   "per_unit": 0
+  },
+  "image.new": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "ipairs": {
+   "call": 842,
+   "per_unit": 0
+  },
+  "load": {
+   "call": 300,
+   "per_unit": 40
+  },
+  "loadstring": {
+   "call": 26403,
+   "per_unit": 124
+  },
+  "loadstring:code": {
+   "call": 0,
+   "per_unit": 736
+  },
+  "math.abs": {
+   "call": 577,
+   "per_unit": 0
+  },
+  "math.atan": {
+   "call": 3862,
+   "per_unit": 0
+  },
+  "math.ceil": {
+   "call": 708,
+   "per_unit": 0
+  },
+  "math.cos": {
+   "call": 2610,
+   "per_unit": 0
+  },
+  "math.exp": {
+   "call": 3595,
+   "per_unit": 0
+  },
+  "math.floor": {
+   "call": 596,
+   "per_unit": 0
+  },
+  "math.fmod": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.log": {
+   "call": 3374,
+   "per_unit": 0
+  },
+  "math.log10": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "math.max": {
+   "call": 680,
+   "per_unit": 0
+  },
+  "math.min": {
+   "call": 689,
+   "per_unit": 0
+  },
+  "math.modf": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.pow": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.random": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "math.sin": {
+   "call": 2544,
+   "per_unit": 0
+  },
+  "math.sqrt": {
+   "call": 3096,
+   "per_unit": 0
+  },
+  "math.tan": {
+   "call": 1500,
+   "per_unit": 0
+  },
+  "next": {
+   "call": 509,
+   "per_unit": 0
+  },
+  "pairs": {
+   "call": 529,
+   "per_unit": 0
+  },
+  "pcall": {
+   "call": 458,
+   "per_unit": 0
+  },
+  "platform.window.invalidate": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawequal": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "rawget": {
+   "call": 520,
+   "per_unit": 0
+  },
+  "rawset": {
+   "call": 595,
+   "per_unit": 0
+  },
+  "select": {
+   "call": 0,
+   "per_unit": 481
+  },
+  "setfenv": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "setmetatable": {
+   "call": 1144,
+   "per_unit": 0
+  },
+  "string.byte": {
+   "call": 747,
+   "per_unit": 51
+  },
+  "string.char": {
+   "call": 0,
+   "per_unit": 308
+  },
+  "string.find": {
+   "call": 993,
+   "per_unit": 8
+  },
+  "string.find:pattern": {
+   "call": 13639,
+   "per_unit": 208
+  },
+  "string.format": {
+   "call": 0,
+   "per_unit": 750
+  },
+  "string.format:%.14g": {
+   "call": 2832,
+   "per_unit": 0
+  },
+  "string.format:%.3e": {
+   "call": 1947,
+   "per_unit": 0
+  },
+  "string.format:%.3f": {
+   "call": 1096,
+   "per_unit": 0
+  },
+  "string.format:%d": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "string.format:%g": {
+   "call": 3749,
+   "per_unit": 0
+  },
+  "string.format:%s": {
+   "call": 0,
+   "per_unit": 14
+  },
+  "string.gmatch": {
+   "call": 1118,
+   "per_unit": 441
+  },
+  "string.gsub": {
+   "call": 1141,
+   "per_unit": 85
+  },
+  "string.gsub:rep": {
+   "call": 223,
+   "per_unit": 0
+  },
+  "string.len": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "string.lower": {
+   "call": 673,
+   "per_unit": 17
+  },
+  "string.match": {
+   "call": 2138,
+   "per_unit": 141
+  },
+  "string.rep": {
+   "call": 598,
+   "per_unit": 46
+  },
+  "string.reverse": {
+   "call": 753,
+   "per_unit": 11
+  },
+  "string.split": {
+   "call": 300,
+   "per_unit": 8
+  },
+  "string.sub": {
+   "call": 867,
+   "per_unit": 9
+  },
+  "string.upper": {
+   "call": 757,
+   "per_unit": 14
+  },
+  "table.concat": {
+   "call": 212,
+   "per_unit": 641
+  },
+  "table.insert": {
+   "call": 642,
+   "per_unit": 486
+  },
+  "table.maxn": {
+   "call": 300,
+   "per_unit": 25
+  },
+  "table.remove": {
+   "call": 760,
+   "per_unit": 0
+  },
+  "table.sort": {
+   "call": 0,
+   "per_unit": 457
+  },
+  "timer.getMilliSecCounter": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "timer.start": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "timer.stop": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "tonumber": {
+   "call": 570,
+   "per_unit": 0
+  },
+  "tostring": {
+   "call": 485,
+   "per_unit": 243
+  },
+  "type": {
+   "call": 738,
+   "per_unit": 0
+  },
+  "unpack": {
+   "call": 591,
+   "per_unit": 98
+  },
+  "var.recall": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "var.store": {
+   "call": 300,
+   "per_unit": 0
+  },
+  "vm.callslot": {
+   "call": 0,
+   "per_unit": 102
+  },
+  "vm.ccall": {
+   "call": 172,
+   "per_unit": 0
+  },
+  "vm.cmiss": {
+   "call": 5919,
+   "per_unit": 0
+  },
+  "vm.concat": {
+   "call": 0,
+   "per_unit": 12
+  },
+  "vm.dmiss": {
+   "call": 222,
+   "per_unit": 0
+  },
+  "vm.get:arr": {
+   "call": 302,
+   "per_unit": 0
+  },
+  "vm.get:hnum": {
+   "call": 740,
+   "per_unit": 0
+  },
+  "vm.get:other": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.get:str": {
+   "call": 157,
+   "per_unit": 0
+  },
+  "vm.hlook:L": {
+   "call": 74,
+   "per_unit": 0
+  },
+  "vm.hlook:XL": {
+   "call": 46,
+   "per_unit": 0
+  },
+  "vm.newstr": {
+   "call": 1950,
+   "per_unit": 0
+  },
+  "vm.newtable": {
+   "call": 0,
+   "per_unit": 98
+  },
+  "vm.num2str": {
+   "call": 7958,
+   "per_unit": 0
+  },
+  "vm.num:ADD:frac": {
+   "call": 110,
+   "per_unit": 0
+  },
+  "vm.num:ADD:whole": {
+   "call": 116,
+   "per_unit": 0
+  },
+  "vm.num:ADD:zero": {
+   "call": 68,
+   "per_unit": 0
+  },
+  "vm.num:DIV:frac": {
+   "call": 594,
+   "per_unit": 0
+  },
+  "vm.num:DIV:whole": {
+   "call": 58,
+   "per_unit": 0
+  },
+  "vm.num:DIV:zero": {
+   "call": 76,
+   "per_unit": 0
+  },
+  "vm.num:EQ:frac": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:EQ:whole": {
+   "call": 197,
+   "per_unit": 0
+  },
+  "vm.num:EQ:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:LE:frac": {
+   "call": 186,
+   "per_unit": 0
+  },
+  "vm.num:LE:whole": {
+   "call": 164,
+   "per_unit": 0
+  },
+  "vm.num:LE:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:LT:frac": {
+   "call": 172,
+   "per_unit": 0
+  },
+  "vm.num:LT:whole": {
+   "call": 171,
+   "per_unit": 0
+  },
+  "vm.num:LT:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:MOD:frac": {
+   "call": 1038,
+   "per_unit": 0
+  },
+  "vm.num:MOD:whole": {
+   "call": 1015,
+   "per_unit": 0
+  },
+  "vm.num:MOD:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:MUL:frac": {
+   "call": 94,
+   "per_unit": 0
+  },
+  "vm.num:MUL:whole": {
+   "call": 65,
+   "per_unit": 0
+  },
+  "vm.num:MUL:zero": {
+   "call": 58,
+   "per_unit": 0
+  },
+  "vm.num:POW:frac": {
+   "call": 6224,
+   "per_unit": 0
+  },
+  "vm.num:POW:whole": {
+   "call": 6807,
+   "per_unit": 0
+  },
+  "vm.num:POW:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:SUB:frac": {
+   "call": 226,
+   "per_unit": 0
+  },
+  "vm.num:SUB:whole": {
+   "call": 178,
+   "per_unit": 0
+  },
+  "vm.num:SUB:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.num:UNM:frac": {
+   "call": 54,
+   "per_unit": 0
+  },
+  "vm.num:UNM:whole": {
+   "call": 54,
+   "per_unit": 0
+  },
+  "vm.num:UNM:zero": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.resize": {
+   "call": 2578,
+   "per_unit": 84
+  },
+  "vm.resize:hash": {
+   "call": 0,
+   "per_unit": 902
+  },
+  "vm.set:arr": {
+   "call": 333,
+   "per_unit": 0
+  },
+  "vm.set:hnum": {
+   "call": 760,
+   "per_unit": 0
+  },
+  "vm.set:other": {
+   "call": 0,
+   "per_unit": 0
+  },
+  "vm.set:str": {
+   "call": 184,
+   "per_unit": 0
+  },
+  "vm.stackslot": {
+   "call": 0,
+   "per_unit": 5
+  },
+  "vm.str2num": {
+   "call": 450,
+   "per_unit": 0
+  },
+  "vm.strcmp": {
+   "call": 0,
+   "per_unit": 11
+  },
+  "vm.upclose": {
+   "call": 44,
+   "per_unit": 0
+  },
+  "vm.upval": {
+   "call": 142,
+   "per_unit": 0
+  },
+  "xpcall": {
+   "call": 495,
+   "per_unit": 0
+  }
+ },
+ "draw": {
+  "clipRect": {
+   "call": 3285,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "drawArc": {
+   "call": 3782,
+   "per_pixel": 78,
+   "per_glyph": 0
+  },
+  "drawArc:partial": {
+   "call": 3782,
+   "per_pixel": 2017,
+   "per_glyph": 0
+  },
+  "drawImage": {
+   "call": 1333,
+   "per_pixel": 33,
+   "per_glyph": 0
+  },
+  "drawLine": {
+   "call": 2154,
+   "per_pixel": 22,
+   "per_glyph": 0
+  },
+  "drawLine:dashed": {
+   "call": 2151,
+   "per_pixel": 21,
+   "per_glyph": 0
+  },
+  "drawLine:diag": {
+   "call": 5908,
+   "per_pixel": 165,
+   "per_glyph": 0
+  },
+  "drawLine:medium": {
+   "call": 3537,
+   "per_pixel": 119,
+   "per_glyph": 0
+  },
+  "drawPolyLine": {
+   "call": 0,
+   "per_pixel": 213,
+   "per_glyph": 0
+  },
+  "drawRect": {
+   "call": 2590,
+   "per_pixel": 22,
+   "per_glyph": 0
+  },
+  "drawString": {
+   "call": 88657,
+   "per_pixel": 26,
+   "per_glyph": 3015
+  },
+  "drawString:24": {
+   "call": 30043,
+   "per_pixel": 29,
+   "per_glyph": 0
+  },
+  "fillArc": {
+   "call": 18313,
+   "per_pixel": 18,
+   "per_glyph": 0
+  },
+  "fillPolygon": {
+   "call": 19684,
+   "per_pixel": 14,
+   "per_glyph": 0
+  },
+  "fillRect": {
+   "call": 1905,
+   "per_pixel": 7,
+   "per_glyph": 0
+  },
+  "getStringHeight": {
+   "call": 5731,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "getStringWidth": {
+   "call": 7305,
+   "per_pixel": 0,
+   "per_glyph": 1719
+  },
+  "setColorRGB": {
+   "call": 1697,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "setColorRGB:hex": {
+   "call": 1437,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "setFont": {
+   "call": 8760,
+   "per_pixel": 0,
+   "per_glyph": 0
+  },
+  "setPen": {
+   "call": 13942,
+   "per_pixel": 0,
+   "per_glyph": 0
+  }
+ },
+ "alloc": {
+  "per_call": 1350,
+  "per_byte": 0
+ },
+ "gc_per_unit": 15,
+ "load": {
+  "fixed_cycles": 118800000,
+  "per_source_byte": 1042
+ },
+ "notes": "nspemu v0.7 table (docs/CALIBRATION.md): probe/apps/crossval_v07.py, micro rows P2a..P7b + P10 + both app probes, lambda 0.01 by cross-validation; gc_per_unit held at 15 (P10: 13 to 17 cycles a unit on a large heap); string.format per format byte held at 750 (P10 fmt); small-heap micro GC units on their own fit column (not kept). v0.4 fit by probe/fit.py --v04 (scipy, Huber IRLS) from 775 handheld benchmark rows; MAPE 15.1%; design rank 208 of 212 columns. The counts per case come from nspemu itself (gen/remix_nspemu.py), so every column is a class the core charges. Cycles are at the 396 MHz virtual clock: device ms x 396000. opcode_cycles = the non-number path (GETTABLE / SETTABLE: the part every key kind pays); a number op of kind K costs opcode_cycles + cfunc 'vm.num:OP:K' (whole: operands and result whole numbers; zero: an operand is 0; frac: the rest), or + number_op_extra (the mean of whole and frac) for a kind with no row. 'vm.get:K' / 'vm.set:K' = GETTABLE / SETTABLE extra by key kind (arr = an integer key inside the array part, hnum = another number key, str = a string key, other). 'vm.newstr' = per new (not yet interned) string + per byte; 'vm.strcmp' per byte of a string compare (the shorter string); 'vm.gcfree' per object the collector frees; 'vm.concat' per byte of a CONCAT result; 'vm.newtable' per preallocated slot; 'vm.rehash' per slot of a table resize; 'vm.num2str' / 'vm.str2num' per conversion. cfunc units are the core's own (core/src/emu_cwrap.c); 'string.find:pattern' = find with a pattern, 'string.gsub:rep' per replacement, 'collectgarbage:collect' / ':count' / ':step' by option; 'string.format' per call + per format byte, ':%s' per byte of %s arguments, ':%d' ':%g' ':%.14g' ':%.3f' ':%.3e' per number conversion. Draw pixels as the fitter defines them (api/nspire_api.lua follows): 'drawLine:diag' = a thin line that is neither horizontal nor vertical, 'drawArc:partial' = an arc under 360 degrees (per pixel; its call = drawArc's). Ops without a measurement get the dispatch cost 52: none. Rows left out: add_gap mul_gap sub_gap (exponent-gap operands). Kept from device_fit_v02.json: load (the document open; fitted to the open anchor in v0.1); cfunc not measured by the probes: clfast.gauss_net clfast.load clfast.save clfast.solve clfast.sum collectgarbage getfenv image.new load math.fmod math.modf math.pow math.random math.tan platform.window.invalidate rawequal setfenv string.len string.split table.maxn timer.start timer.stop var.recall var.store. v0.3 classes: 'vm.resize' per table resize (call) + per array slot of the old and new array (per_unit); 'vm.resize:hash' per hash node of the old and new hash part; 'vm.hlook:L' / 'vm.hlook:XL' per VM lookup with a hash key (GETTABLE, SETTABLE, GETGLOBAL, SETGLOBAL, SELF) in a table of at least 2^11 / 2^15 nodes (XL is added to L); 'vm.ccall' per call from C into Lua; 'vm.upval' per upvalue a new closure takes; 'vm.upclose' per upvalue closed. v0.4 classes: 'vm.callslot' per stack slot a Lua call clears (the callee's maxstacksize - its arguments); 'vm.vararg' per vararg call + per argument it moves; 'vm.mthop' per __index / __newindex step through a table; 'vm.stackslot' per slot of a Lua stack reallocation. v0.7: held (not fitted): cf:string.format:unit = 750, gc:unit = 15.",
+ "cache": {
+  "kb": 16,
+  "ways": 4,
+  "line": 32
+ }
+}
