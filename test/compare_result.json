@@ -1,0 +1,732 @@
+{
+ "scenarios": [
+  {
+   "name": "determinism demo realistic-fast",
+   "native_ms": 7373.9,
+   "wasm64": "same",
+   "wasm64_ms": 7373.9,
+   "wasm32": "DIFF",
+   "wasm32_ms": 7373.8,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=7373.9 heap_kb=63 peak_kb=63 draws=13 frames=25 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.8 cmd_ms=2000.0 total_ms=7373.8 heap_kb=56 peak_kb=56 draws=13 frames=25 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "determinism demo simulation",
+   "native_ms": 7030,
+   "wasm64": "same",
+   "wasm64_ms": 7030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 7030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=7030.0 heap_kb=63 peak_kb=63 draws=13 frames=25 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=7030.0 heap_kb=56 peak_kb=56 draws=13 frames=25 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"\" realistic-fast",
+   "native_ms": 22342.7,
+   "wasm64": "same",
+   "wasm64_ms": 22342.7,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22342.7,
+   "wasm32_first_diff": {
+    "line": 20,
+    "native": "OK last_ms=4.1 cmd_ms=2000.0 total_ms=22342.7 heap_kb=62 peak_kb=62 draws=8 frames=21 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=4.1 cmd_ms=2000.0 total_ms=22342.7 heap_kb=56 peak_kb=56 draws=8 frames=21 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 22,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=21 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=21 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 24,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=21 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=21 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"2{enter}\" realistic-fast",
+   "native_ms": 22353.3,
+   "wasm64": "same",
+   "wasm64_ms": 22353.3,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22353.3,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.1 cmd_ms=2000.0 total_ms=22353.3 heap_kb=62 peak_kb=62 draws=7 frames=33 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.1 cmd_ms=2000.0 total_ms=22353.3 heap_kb=56 peak_kb=56 draws=7 frames=33 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"2{enter}\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=7 frames=33 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=7 frames=33 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"2{enter}\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 25,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=7 frames=33 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=7 frames=33 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{down}{enter}\" realistic-fast",
+   "native_ms": 22353.6,
+   "wasm64": "same",
+   "wasm64_ms": 22353.6,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22353.6,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.6 cmd_ms=2000.0 total_ms=22353.6 heap_kb=62 peak_kb=62 draws=8 frames=23 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.6 cmd_ms=2000.0 total_ms=22353.6 heap_kb=56 peak_kb=56 draws=8 frames=23 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{down}{enter}\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=23 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=23 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{down}{enter}\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 25,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=23 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=23 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"1\" realistic-fast",
+   "native_ms": 22346.6,
+   "wasm64": "same",
+   "wasm64_ms": 22346.6,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22346.6,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=22346.6 heap_kb=63 peak_kb=63 draws=13 frames=22 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=22346.6 heap_kb=56 peak_kb=56 draws=13 frames=22 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"1\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=13 frames=22 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=13 frames=22 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"1\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 25,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=13 frames=22 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=13 frames=22 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"3abc{bs}{bs}x\" realistic-fast",
+   "native_ms": 22403.2,
+   "wasm64": "same",
+   "wasm64_ms": 22403.2,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22403.2,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.2 cmd_ms=2000.0 total_ms=22403.2 heap_kb=63 peak_kb=63 draws=6 frames=28 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.2 cmd_ms=2000.0 total_ms=22403.2 heap_kb=56 peak_kb=56 draws=6 frames=28 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"3abc{bs}{bs}x\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=6 frames=28 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=6 frames=28 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"3abc{bs}{bs}x\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 25,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=6 frames=28 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=6 frames=28 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{up}{enter}hi\" realistic-fast",
+   "native_ms": 22373.2,
+   "wasm64": "same",
+   "wasm64_ms": 22373.2,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22373.2,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.2 cmd_ms=2000.0 total_ms=22373.2 heap_kb=62 peak_kb=62 draws=6 frames=25 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.2 cmd_ms=2000.0 total_ms=22373.2 heap_kb=56 peak_kb=56 draws=6 frames=25 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{up}{enter}hi\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=6 frames=25 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=6 frames=25 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{up}{enter}hi\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 25,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=6 frames=25 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=6 frames=25 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"1{esc}{down}\" realistic-fast",
+   "native_ms": 22364,
+   "wasm64": "same",
+   "wasm64_ms": 22364,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22363.9,
+   "wasm32_first_diff": {
+    "line": 22,
+    "native": "OK last_ms=4.0 cmd_ms=2000.0 total_ms=22364.0 heap_kb=63 peak_kb=63 draws=8 frames=24 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=22363.9 heap_kb=56 peak_kb=56 draws=8 frames=24 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"1{esc}{down}\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 24,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=8 frames=24 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=24 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"1{esc}{down}\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 26,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=8 frames=24 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=24 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"9\" realistic-fast",
+   "native_ms": 22346.6,
+   "wasm64": "same",
+   "wasm64_ms": 22346.6,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22346.5,
+   "wasm32_first_diff": {
+    "line": 22,
+    "native": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=22346.6 heap_kb=62 peak_kb=62 draws=8 frames=22 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=22346.5 heap_kb=56 peak_kb=56 draws=8 frames=22 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"9\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 24,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=22 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=22 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"9\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 26,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=22 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=22 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{tab}{tab}\" realistic-fast",
+   "native_ms": 22353.9,
+   "wasm64": "same",
+   "wasm64_ms": 22353.9,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22353.8,
+   "wasm32_first_diff": {
+    "line": 22,
+    "native": "OK last_ms=3.9 cmd_ms=2000.0 total_ms=22353.9 heap_kb=62 peak_kb=62 draws=8 frames=23 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.8 cmd_ms=2000.0 total_ms=22353.8 heap_kb=56 peak_kb=56 draws=8 frames=23 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{tab}{tab}\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 24,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=23 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=23 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"{tab}{tab}\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 26,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=62 peak_kb=62 draws=8 frames=23 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=8 frames=23 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"3hello{enter}w{esc}3\" realistic-fast",
+   "native_ms": 22433.3,
+   "wasm64": "same",
+   "wasm64_ms": 22433.3,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22433.3,
+   "wasm32_first_diff": {
+    "line": 21,
+    "native": "OK last_ms=3.3 cmd_ms=2000.0 total_ms=22433.3 heap_kb=63 peak_kb=63 draws=6 frames=31 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=3.3 cmd_ms=2000.0 total_ms=22433.3 heap_kb=56 peak_kb=56 draws=6 frames=31 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"3hello{enter}w{esc}3\" simulation frozen",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 23,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=6 frames=31 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=6 frames=31 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo keys \"3hello{enter}w{esc}3\" stub fonts",
+   "native_ms": 22030,
+   "wasm64": "same",
+   "wasm64_ms": 22030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 22030,
+   "wasm32_first_diff": {
+    "line": 25,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=63 peak_kb=63 draws=6 frames=31 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=22030.0 heap_kb=56 peak_kb=56 draws=6 frames=31 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "demo realistic-fast 2 s steps with frame hashes",
+   "native_ms": 16434,
+   "wasm64": "same",
+   "wasm64_ms": 16434,
+   "wasm32": "DIFF",
+   "wasm32_ms": 16433.8,
+   "wasm32_first_diff": {
+    "line": 11,
+    "native": "OK last_ms=4.1 cmd_ms=2000.0 total_ms=2342.7 heap_kb=62 peak_kb=62 draws=8 frames=21 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=4.1 cmd_ms=2000.0 total_ms=2342.7 heap_kb=56 peak_kb=56 draws=8 frames=21 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "draw probe realistic-fast",
+   "native_ms": 817.4,
+   "wasm64": "same",
+   "wasm64_ms": 817.4,
+   "wasm32": "DIFF",
+   "wasm32_ms": 817.4,
+   "wasm32_first_diff": {
+    "line": 44,
+    "native": "OK last_ms=6.9 cmd_ms=60.0 total_ms=817.4 heap_kb=45 peak_kb=45 draws=22 frames=8 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=6.9 cmd_ms=60.0 total_ms=817.4 heap_kb=43 peak_kb=43 draws=22 frames=8 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "timing anchors costs/device_v0.json",
+   "native_ms": 1012.4,
+   "wasm64": "same",
+   "wasm64_ms": 1012.4,
+   "wasm32": "DIFF",
+   "wasm32_ms": 1012.3,
+   "wasm32_first_diff": {
+    "line": 9,
+    "native": "OK 25.455 ms bench ready",
+    "wasm": "OK 25.415 ms bench ready",
+    "cmd": "> execfile tests/anchors/bench.lua"
+   }
+  },
+  {
+   "name": "timing anchors costs/device_fit_v04.json",
+   "native_ms": 1062,
+   "wasm64": "same",
+   "wasm64_ms": 1062,
+   "wasm32": "DIFF",
+   "wasm32_ms": 1060.9,
+   "wasm32_first_diff": {
+    "line": 9,
+    "native": "OK 43.531 ms bench ready",
+    "wasm": "OK 43.455 ms bench ready",
+    "cmd": "> execfile tests/anchors/bench.lua"
+   }
+  },
+  {
+   "name": "timing anchors costs/device_fit_v07.json",
+   "native_ms": 1063.4,
+   "wasm64": "same",
+   "wasm64_ms": 1063.4,
+   "wasm32": "DIFF",
+   "wasm32_ms": 1062.8,
+   "wasm32_first_diff": {
+    "line": 7,
+    "native": "OK opened tests/anchors/blank.lua as blank (realistic-fast) in 330.3 ms",
+    "wasm": "OK opened tests/anchors/blank.lua as blank (realistic-fast) in 330.4 ms",
+    "cmd": "> load tests/anchors/blank.lua"
+   }
+  },
+  {
+   "name": "anchors profile (simulation, frozen)",
+   "native_ms": null,
+   "wasm64": "same",
+   "wasm64_ms": null,
+   "wasm32": "DIFF",
+   "wasm32_ms": null,
+   "wasm32_first_diff": {
+    "line": 15,
+    "native": "| {\"alloc\":{\"bytes\":0,\"calls\":0},\"cf\":{\"event\":{\"n\":1,\"units\":0}},\"key\":{\"get\":{\"arr\":0,\"hnum\":0,\"other\":0,\"str\":1},\"set\":{\"arr\":0,\"hnum\":0,\"other\":0,\"str\":0}},\"kx\":{\"ADD\":{\"frac\":0,\"whole\":199999,\"zero\":1}},\"misc\":{\"CALLSLOT\":7,\"CCALL\":0,\"CMISS\":3,\"DMISS\":10,\"GC_FREE\":0,\"GC_UNIT\":0,\"HLOOK_L\":0,\"HLOOK_XL\":0,\"MTHOP\":0,\"NEWSTR\":0,\"NEWSTR_BYTE\":0,\"NUM2STR\":0,\"REHASH\":0,\"REHASH_ASLOT\":0,\"REHASH_ELEM\":0,\"REHASH_HSLOT\":0,\"STACKSLOT\":0,\"STR2NUM\":0,\"STRCMP_BYTE\":0,\"UPCLOSE\":0,\"UPVAL\":0,\"VARARG\":0,\"VARARG_ARG\":0},\"nx\":{\"ADD\":200000,\"CONCAT_BYTE\":0,\"DIV\":0,\"EQ\":0,\"FORLOOP\":200001,\"FORPREP\":1,\"LE\":0,\"LT\":0,\"MOD\":0,\"MUL\":0,\"NEWTABLE_SLOT\":0,\"POW\":0,\"SUB\":0,\"UNM\":0},\"op\":{\"ADD\":200000,\"CALL\":0,\"CLOSE\":0,\"CLOSURE\":0,\"CONCAT\":0,\"DIV\":0,\"EQ\":0,\"FORLOOP\":200001,\"FORPREP\":1,\"GETGLOBAL\":1,\"GETTABLE\":1,\"GETUPVAL\":1,\"JMP\":0,\"LE\":0,\"LEN\":0,\"LOADBOOL\":0,\"LOADK\":4,\"LOADNIL\":0,\"LT\":0,\"MOD\":0,\"MOVE\":1,\"MUL\":0,\"NEWTABLE\":0,\"NOT\":0,\"POW\":0,\"RETURN\":1,\"SELF\":0,\"SETGLOBAL\":0,\"SETLIST\":0,\"SETTABLE\":0,\"SETUPVAL\":0,\"SUB\":0,\"TAILCALL\":2,\"TEST\":0,\"TESTSET\":0,\"TFORLOOP\":0,\"UNM\":0,\"VARARG\":0}}",
+    "wasm": "| {\"alloc\":{\"bytes\":0,\"calls\":0},\"cf\":{\"event\":{\"n\":1,\"units\":0}},\"key\":{\"get\":{\"arr\":0,\"hnum\":0,\"other\":0,\"str\":1},\"set\":{\"arr\":0,\"hnum\":0,\"other\":0,\"str\":0}},\"kx\":{\"ADD\":{\"frac\":0,\"whole\":199999,\"zero\":1}},\"misc\":{\"CALLSLOT\":7,\"CCALL\":0,\"CMISS\":4,\"DMISS\":9,\"GC_FREE\":0,\"GC_UNIT\":0,\"HLOOK_L\":0,\"HLOOK_XL\":0,\"MTHOP\":0,\"NEWSTR\":0,\"NEWSTR_BYTE\":0,\"NUM2STR\":0,\"REHASH\":0,\"REHASH_ASLOT\":0,\"REHASH_ELEM\":0,\"REHASH_HSLOT\":0,\"STACKSLOT\":0,\"STR2NUM\":0,\"STRCMP_BYTE\":0,\"UPCLOSE\":0,\"UPVAL\":0,\"VARARG\":0,\"VARARG_ARG\":0},\"nx\":{\"ADD\":200000,\"CONCAT_BYTE\":0,\"DIV\":0,\"EQ\":0,\"FORLOOP\":200001,\"FORPREP\":1,\"LE\":0,\"LT\":0,\"MOD\":0,\"MUL\":0,\"NEWTABLE_SLOT\":0,\"POW\":0,\"SUB\":0,\"UNM\":0},\"op\":{\"ADD\":200000,\"CALL\":0,\"CLOSE\":0,\"CLOSURE\":0,\"CONCAT\":0,\"DIV\":0,\"EQ\":0,\"FORLOOP\":200001,\"FORPREP\":1,\"GETGLOBAL\":1,\"GETTABLE\":1,\"GETUPVAL\":1,\"JMP\":0,\"LE\":0,\"LEN\":0,\"LOADBOOL\":0,\"LOADK\":4,\"LOADNIL\":0,\"LT\":0,\"MOD\":0,\"MOVE\":1,\"MUL\":0,\"NEWTABLE\":0,\"NOT\":0,\"POW\":0,\"RETURN\":1,\"SELF\":0,\"SETGLOBAL\":0,\"SETLIST\":0,\"SETTABLE\":0,\"SETUPVAL\":0,\"SUB\":0,\"TAILCALL\":2,\"TEST\":0,\"TESTSET\":0,\"TFORLOOP\":0,\"UNM\":0,\"VARARG\":0}}",
+    "cmd": "> counts",
+    "json": [
+     "misc.CMISS 3->4",
+     "misc.DMISS 10->9"
+    ]
+   }
+  },
+  {
+   "name": "device rules (P1, P4, P6, PK)",
+   "native_ms": 6870.1,
+   "wasm64": "same",
+   "wasm64_ms": 6870.1,
+   "wasm32": "DIFF",
+   "wasm32_ms": 6870.1,
+   "wasm32_first_diff": {
+    "line": 7,
+    "native": "OK 0.664 ms 0/6 12/30 38 21 80 13",
+    "wasm": "OK 0.663 ms 0/6 12/30 38 21 80 13",
+    "cmd": "> exec return platform.withGC(function(gc) gc:setFont('sansserif', 'r', 12); local a = gc:getStringWidth('\\176') .. '/' .. gc:getStringWidth('\\194\\176') .. ' ' .. gc:getStringWidth('\\t') .. '/' .. gc:getStringWidth('a\\nb') .. ' ' .. gc:getStringWidth('Hello') .. ' ' .. gc:getStringHeight(''); gc:setFont('sansserif', 'r', 8); return a .. ' ' .. gc:getStringWidth('MMMMMMMMMM') .. ' ' .. gc:getStringHeight('M') end)"
+   }
+  },
+  {
+   "name": "device timerstall off",
+   "native_ms": 2330.3,
+   "wasm64": "same",
+   "wasm64_ms": 2330.3,
+   "wasm32": "DIFF",
+   "wasm32_ms": 2330.3,
+   "wasm32_first_diff": {
+    "line": 15,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=2330.3 heap_kb=44 peak_kb=44 draws=0 frames=2 mode=realistic-fast timer=10ms",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=2330.3 heap_kb=41 peak_kb=41 draws=0 frames=2 mode=realistic-fast timer=10ms",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "device timerstall on",
+   "native_ms": 2330.3,
+   "wasm64": "same",
+   "wasm64_ms": 2330.3,
+   "wasm32": "DIFF",
+   "wasm32_ms": 2330.3,
+   "wasm32_first_diff": {
+    "line": 15,
+    "native": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=2330.3 heap_kb=40 peak_kb=40 draws=0 frames=2 mode=realistic-fast timer=10ms(stalled)",
+    "wasm": "OK last_ms=0.0 cmd_ms=2000.0 total_ms=2330.3 heap_kb=37 peak_kb=37 draws=0 frames=2 mode=realistic-fast timer=10ms(stalled)",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "device memory (P5)",
+   "native_ms": 4354.7,
+   "wasm64": "same",
+   "wasm64_ms": 4354.7,
+   "wasm32": "DIFF",
+   "wasm32_ms": 3989,
+   "wasm32_first_diff": {
+    "line": 7,
+    "native": "OK 2893.480 ms 262144",
+    "wasm": "OK 2530.781 ms 262144",
+    "cmd": "> exec local t = {}; local ok = pcall(function() for k = 1, 1e6 do t[k] = {} end end); local n = #t; t = nil; return n"
+   }
+  },
+  {
+   "name": "number text realistic-fast",
+   "native_ms": null,
+   "wasm64": "same",
+   "wasm64_ms": null,
+   "wasm32": "DIFF",
+   "wasm32_ms": null,
+   "wasm32_first_diff": {
+    "line": 7,
+    "native": "OK 4.414 ms 0|0;0|0;0|0;nil|ERR;1|1;0.5|0.5;-0.5|-0.5;1|1;1|1;100000|100000;0|0;0|0;5|5;5|5;16|16;nil|ERR;1.7976931348623e+308|1.7976931348623e+308;-1.7976931348623e+308|-1.7976931348623e+308;nil|ERR;nil|ERR;5|5;5|5;nil|ERR;nil|ERR;nil|ERR;nil|ERR;0|0;0|0;0|0;0|0;1|1;5|5;nil|ERR;nil|ERR;0|0;0|0;0|0;1|1;1|1;1.5|1.5;-0.5|-0.5;0|0;0|0;1.7976931348623e+308|1.7976931348623e+308;1.7976931348623e+308|1.7976931348623e+308;0|0;7|7;nil|ERR;nil|ERR;-5|-5;nil|ERR;nil|ERR;26|26;100000|100000;7|7;8|8;nil|ERR;nil|ERR",
+    "wasm": "OK 4.387 ms 0|0;0|0;0|0;nil|ERR;1|1;0.5|0.5;-0.5|-0.5;1|1;1|1;100000|100000;0|0;0|0;5|5;5|5;16|16;nil|ERR;1.7976931348623e+308|1.7976931348623e+308;-1.7976931348623e+308|-1.7976931348623e+308;nil|ERR;nil|ERR;5|5;5|5;nil|ERR;nil|ERR;nil|ERR;nil|ERR;0|0;0|0;0|0;0|0;1|1;5|5;nil|ERR;nil|ERR;0|0;0|0;0|0;1|1;1|1;1.5|1.5;-0.5|-0.5;0|0;0|0;1.7976931348623e+308|1.7976931348623e+308;1.7976931348623e+308|1.7976931348623e+308;0|0;7|7;nil|ERR;nil|ERR;-5|-5;nil|ERR;nil|ERR;26|26;100000|100000;7|7;8|8;nil|ERR;nil|ERR",
+    "cmd": "> exec local S = {\".\", \"-.\", \"+.\", \"..\", \"1.\", \".5\", \"-.5\", \"1e\", \"1e+\", \"1.e5\", \".e5\", \"e5\", \" 5\", \"5 \", \"0x10\", \"0x\", \"1e400\", \"-1e400\", \"inf\", \"nan\", \"+5\", \"5.\", \"1e5.5\", \"--5\", \"1,5\", \"\", \" \", \"-\", \"+\", \"0.\", \".1e1\", \"5E-\", \"0x1p4\", \"1_0\", \"e\", \"E\", \"E5\", \"1E\", \"1e-\", \"1.5e\", \"-.5e\", \"1e-400\", \"4.9e-324\", \"1e308\", \"1.8e308\", \"-0\", \"007\", \"1d5\", \"1f\", \" -5\", \"- 5\", \"1 2\", \"0X1A\", \"1E+05\", \"\\t7\", \"8\\n\", \"2e3x\", \"3x\"}; local L = {}; for i, s in ipairs(S) do local ok, v = pcall(function() return s + 0 end); L[i] = tostring(tonumber(s)) .. '|' .. (ok and tostring(v) or 'ERR') end; return table.concat(L, ';')"
+   }
+  },
+  {
+   "name": "PN3 realistic-fast",
+   "native_ms": 2342.9,
+   "wasm64": "same",
+   "wasm64_ms": 2342.9,
+   "wasm32": "DIFF",
+   "wasm32_ms": 2342.9,
+   "wasm32_first_diff": {
+    "line": 36,
+    "native": "OK last_ms=342.9 cmd_ms=2000.0 total_ms=2342.9 heap_kb=33 peak_kb=33 draws=23 frames=1 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=342.9 cmd_ms=2000.0 total_ms=2342.9 heap_kb=32 peak_kb=32 draws=23 frames=1 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "PN4 realistic-fast",
+   "native_ms": 2342.3,
+   "wasm64": "same",
+   "wasm64_ms": 2342.3,
+   "wasm32": "DIFF",
+   "wasm32_ms": 2342.3,
+   "wasm32_first_diff": {
+    "line": 35,
+    "native": "OK last_ms=342.3 cmd_ms=2000.0 total_ms=2342.3 heap_kb=33 peak_kb=33 draws=22 frames=1 mode=realistic-fast timer=off",
+    "wasm": "OK last_ms=342.3 cmd_ms=2000.0 total_ms=2342.3 heap_kb=32 peak_kb=32 draws=22 frames=1 mode=realistic-fast timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "number text simulation",
+   "native_ms": null,
+   "wasm64": "same",
+   "wasm64_ms": null,
+   "wasm32": "same",
+   "wasm32_ms": null
+  },
+  {
+   "name": "PN3 simulation",
+   "native_ms": 2030,
+   "wasm64": "same",
+   "wasm64_ms": 2030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 2030,
+   "wasm32_first_diff": {
+    "line": 38,
+    "native": "OK last_ms=30.0 cmd_ms=2000.0 total_ms=2030.0 heap_kb=33 peak_kb=33 draws=23 frames=1 mode=simulation timer=off",
+    "wasm": "OK last_ms=30.0 cmd_ms=2000.0 total_ms=2030.0 heap_kb=32 peak_kb=32 draws=23 frames=1 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "PN4 simulation",
+   "native_ms": 2030,
+   "wasm64": "same",
+   "wasm64_ms": 2030,
+   "wasm32": "DIFF",
+   "wasm32_ms": 2030,
+   "wasm32_first_diff": {
+    "line": 37,
+    "native": "OK last_ms=30.0 cmd_ms=2000.0 total_ms=2030.0 heap_kb=33 peak_kb=33 draws=22 frames=1 mode=simulation timer=off",
+    "wasm": "OK last_ms=30.0 cmd_ms=2000.0 total_ms=2030.0 heap_kb=32 peak_kb=32 draws=22 frames=1 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "math library results (libm)",
+   "native_ms": null,
+   "wasm64": "DIFF",
+   "wasm64_ms": null,
+   "wasm64_first_diff": {
+    "line": 7,
+    "native": "OK 13.894 ms 0.9103884927925044 -0.4137545071548974 -2.200310756860667 0.071200887197699 2.367342340209324 26.94191680960156 -0.0690000000000015 -1.448409833642493;0.4015622530549403 -0.9158317295887056 -0.4384672861632338 0.08547767912395386 2.296365793180129 24.5345469688009 -0.03800000000000159 -1.439416799022533;-0.3124565474344306 -0.9499320533413721 0.3289251545259151 0.1026171711615096 2.219964064305709 22.18938539591202 -0.007000000000001672 -1.429006883375731;-0.8668145267086975 -0.4986307013078685 1.738389803185228 0.1231933754532603 2.137238640406053 19.90937799882317 -0.6760000000000017 -1.416819502049688;-0.978242696024237 0.207463798469112 -4.715245277695431 0.1478954017518319 2.047047473868832 17.69786147420496 -0.6450000000000018 -1.402361674351185;-0.5898028565643053 0.8075472682069982 -0.7303632614272202 0.1775505361295537 1.947908151717986 15.55865450294238 -0.614000000000001 -1.384941932778374;0.1000177963472393 0.9949856483456644 0.1005218482432748 0.2131519472984661 1.83784757342081 13.49618123955389 -0.5830000000000011 -1.363560947945421;0.7387307876269649 0.6740006108395185 1.096038750924603 0.2558919484420837 1.714158223204503 11.51564329589581 -0.5520000000000012 -1.336722545567767;0.9999629253996823 0.008610913198344568 116.1273958250936 0.3072019285181413 1.572981375423485 9.623267534595895 -0.5210000000000012 -1.302090448677478;0.7502283282299196 -0.6611788377748793 -1.134682910836539 0.3688002903562429 1.408544970054711 7.82667836841411 -0.4900000000000013 -1.255827883934401;0.1171377989551965 -0.9931156710353191 -0.1179498042086888 0.4427500010268232 1.211643310630156 6.135487649514333 -0.4590000000000005 -1.191242582366043;-0.575808468117567 -0.8175846182775828 0.7042799671679624 0.5315276818787179 0.9662231006223643 4.562296885805489 -0.4280000000000006 -1.095821323121847;-0.9745248538288132 -0.2242795337741061 4.345135008218595 0.6381065521132488 0.6402736909528776 3.124572192692517 -0.3970000000000007 -0.944519344228438;-0.8752729948852115 0.4836291807001234 -1.809801868485534 0.766056003726194 0.1535790879283013 1.848692622394201 -0.3660000000000008 -0.6868176497586456;-0.3287691698739039 0.9444103096326427 -0.3481211148592699 0.9196611426437695 -0.8324092478934511 0.7811068949610624 -0.3350000000000009 -0.2522052762575623;0.3857309928146961 0.9226112947402003 0.4180861376982327 1.104066299558882 -0.7011793522572116 0.8603238710107152 0.395999999999999 0.295685695121196;0.9031281420232035 0.429371120460746 2.103374211693795 1.325447316733928 0.2045721657287735 1.948053803459289 0.4269999999999989 0.7142371072082242;0.9590397438752254 -0.2832715475788948 -3.385584440343838 1.591218380761268 0.671923544108318 3.238806536125145 0.4579999999999989 0.960287125408073;0.5248957705046662 -0.8511665113867631 -0.6166781275845542 1.910280328237885 0.9891693772867272 4.688679363008101 0.4889999999999988 1.105450664470906;-0.1774624248408588 -0.9841275769785148 0.1803246133857025 2.293318740264182 1.229640551074513 6.272299783294916 0.5199999999999987 1.197581487124564;-0.7891398624376249 -0.6142135439014076 1.284797234240566 2.75316180913525 1.423349269070901 7.972717294048167 0.5509999999999986 1.260269563320833;-0.9975781311806621 0.0695548142841146 -14.34233045473742 3.305209962400476 1.585554971970768 9.777634611300131 0.5820000000000003 1.305358407937358;-0.6962682606757702 0.7177816584279217 -0.9700279360728303 3.967951632665802 1.725085335960062 11.67763641413527 0.6129999999999984 1.339220423943954;-0.03917527985268357 0.9992323540841058 -0.03920537569922017 4.763582446586949 1.847509484332547 13.66523357754553 0.6440000000000001 1.365528850828101;0.6379357079667926 0.7700896262779464 0.8283915095053418 5.718748570074236 1.956567443529301 15.73429686407852 0.6749999999999983 1.386530627458918;0.9890706845529296 0.1474421274873609 6.708195964126435 6.865439104797742 2.054892668758423 17.87969772438413 0.006000000000000005 1.403670203287257;0.8348047052872938 -0.5505461870090416 -1.516320928172342 8.242057422901201 2.144409658028169 20.09706829560522 0.03699999999999815 1.417915436518856;0.2539654764136531 -0.9672132840227052 -0.2625744296618773 9.894707319584059 2.22656760657013 22.38263430807863 0.06799999999999984 1.429937820293123;-0.456646474002964 -0.8896482438473423 0.5132887938137958 11.87873705759352 2.302485087993712 24.7330948016107 0.09899999999999798 1.440217191583032;-0.9339186155951426 -0.3574856912449118 2.612464326454172 14.26059301462768 2.373043556642607 27.14553310823511 0.1299999999999997 1.449105212905457;-0.9339717187695556 0.3573469302213776 -2.613627373798782 17.1200450134424 2.438949967514562 29.61734941932039 0.1609999999999978 1.456865304919005;-0.4567786485645405 0.8895803877197114 -0.5134765276642566 20.5528578623381 2.50077999894429 32.14620867476039 0.1919999999999995 1.463698584994692;0.2538217697730808 0.9672510063004645 0.2624156171663203 24.67399857756189 2.559008669543054 34.72999959240803 0.2230000000000012 1.469761196346261;0.8347228986031066 0.5506702121484581 1.515830855179922 29.62148669947875 2.614032518996088 37.36680196731086 0.2539999999999993 1.475176176008225;0.9890925798692402 -0.1472951745564354 -6.715037222691056 35.56101665197141 2.666185997003511 40.05486022271383 0.285000000000001 1.480041763544319;0.6380501170905181 -0.7699948363987749 -0.8286420725555055 42.69150695073115 2.715753785487242 42.79256176390601 0.3159999999999992 1.484437333327862;-0.0390268183453787 -0.999238163527513 0.03905657306723166 51.25176210684316 2.762980207960671 45.57841907503032 0.3470000000000009 1.488427705441031;-0.6961616084890753 -0.7178850986515206 0.9697396001069655 61.52847033691923 2.808076515169335 48.41105477055596 0.377999999999999 1.492066328577736;-0.9975677860546729 -0.06970302881495487 14.31168491548596 73.86580492801588 2.851226597444262 51.28918900628263 0.4090000000000007 1.495397664240136;-0.7892311105835744 0.6140962905660786 -1.285191138112974 88.67695081296056 2.892591514634478 54.21162879447853 0.4399999999999988 1.498458996256302;-0.1776086397628815 0.9841011996139315 -0.1804780238379532 106.4579423881932 2.932313125684336 57.17725887038691 0.4710000000000005 1.501281820719329;0.5247693025378553 0.8512444884484909 0.6164730693226794 127.8042760111621 2.970517024412927 60.18503383376989 0.5019999999999987 1.503892925457657;0.9589976461835884 0.2834140339050574 3.383733800933968 153.430853540044 3.007314934797058 63.23397134680828 0.5330000000000004 1.506315236927016;0.903191925924306 -0.4292369333423476 -2.104180362326708 184.1959248372131 3.04280668093992 66.32314621366427 0.5640000000000021 1.508568490883821;0.3858680656484945 -0.9225539745254416 -0.4182606940119505 221.1298310856444 3.077081819250314 69.45168520094001 0.5949999999999966 1.510669768132712;-0.3286288503625375 -0.9444591461304173 0.3479545427761237 265.4695115496212 3.110221000038689 72.6187624846888 0.6259999999999983 1.512633925953524;-0.8752011299571435 -0.4837592191594278 1.809166823689436 318.6999294324049 3.142297110635826 75.82359563040566 0.657 1.514473948136531;-0.9745581654331449 0.2241347411437661 -4.348090619329901 382.6038042083587 3.173376240796835 79.06544202888992 0.6880000000000017 1.516201230976411;-0.5759299345015204 0.8174990584368121 -0.7045022603485193 459.3213159959481 3.203518502547159 82.34359572402776 0.01900000000000346 1.517825818477267;0.1169902453743605 0.9931330638374934 0.1177991647184789 551.4217815078382 3.232778730037192 85.65738457913336 0.04999999999999805 1.519356596979704;0.7501300852189768 0.6612902957471631 1.134343101725752 661.9897020497976 3.261207079881639 89.00616773707071 0.08099999999999974 1.520801457142232;0.9999641937303378 -0.008462343483659681 -118.1663443065403 794.7280653688696 3.288849548495711 92.38933333638039 0.1120000000000014 1.5221674294867;0.7388309192004144 -0.6738908463790487 -1.096365862765909 954.0823609933365 3.315748419829673 95.806296451384 0.1430000000000031 1.52346079840426;0.1001656253633863 -0.9949707772068292 -0.1006719269128488 1145.389462414566 3.341942654444841 99.25649722898284 0.1739999999999977 1.52468719850931;-0.5896828686157363 -0.8076348893287835 0.7301354565128003 1375.05636226671 3.367468228918028 102.739399198806 0.2049999999999994 1.525851696447734;-0.9782118612666795 -0.2076091387130599 4.711795768387068 1650.774746455456 3.392358432994951 106.2544877366484 0.2360000000000011 1.526958860656743;-0.8668886012616938 0.498501908725076 -1.738987526605004 1981.778593455587 3.41664413065118 109.8012686638928 0.2670000000000028 1.528012821095644;-0.3125976802621865 0.9498856195851687 -0.3290898123067736 2379.153425936404 3.440353990196677 113.3792669679304 0.2979999999999974 1.529017320589356;0.4014261788063243 0.915891381643562 0.4382901584748699 2856.207571742444 3.463514687727017 116.9880256305553 0.3289999999999991 1.529975759126488;0.9103270091154247 0.4138897636750218 2.199443158565757 3428.917867988284 3.486151087542319 120.6271045529746 0.3600000000000043 1.530891232214096",
+    "wasm": "OK 13.894 ms 0.9103884927925044 -0.4137545071548974 -2.200310756860667 0.071200887197699 2.367342340209324 26.94191680960156 -0.0690000000000015 -1.448409833642493;0.4015622530549403 -0.9158317295887056 -0.4384672861632338 0.08547767912395386 2.296365793180129 24.5345469688009 -0.03800000000000159 -1.439416799022533;-0.3124565474344306 -0.9499320533413721 0.3289251545259151 0.1026171711615096 2.219964064305709 22.18938539591202 -0.007000000000001672 -1.429006883375731;-0.8668145267086975 -0.4986307013078685 1.738389803185228 0.1231933754532603 2.137238640406053 19.90937799882317 -0.6760000000000017 -1.416819502049688;-0.978242696024237 0.207463798469112 -4.715245277695431 0.1478954017518319 2.047047473868832 17.69786147420496 -0.6450000000000018 -1.402361674351185;-0.5898028565643053 0.8075472682069982 -0.7303632614272202 0.1775505361295537 1.947908151717986 15.55865450294238 -0.614000000000001 -1.384941932778374;0.1000177963472393 0.9949856483456644 0.1005218482432748 0.2131519472984661 1.83784757342081 13.49618123955389 -0.5830000000000011 -1.363560947945421;0.738730787626965 0.6740006108395185 1.096038750924603 0.2558919484420837 1.714158223204503 11.51564329589581 -0.5520000000000012 -1.336722545567767;0.9999629253996823 0.008610913198344568 116.1273958250936 0.3072019285181413 1.572981375423485 9.623267534595895 -0.5210000000000012 -1.302090448677478;0.7502283282299196 -0.6611788377748793 -1.134682910836539 0.3688002903562429 1.408544970054711 7.82667836841411 -0.4900000000000013 -1.255827883934401;0.1171377989551965 -0.9931156710353191 -0.1179498042086888 0.4427500010268232 1.211643310630156 6.135487649514333 -0.4590000000000005 -1.191242582366043;-0.575808468117567 -0.8175846182775828 0.7042799671679623 0.5315276818787179 0.9662231006223643 4.562296885805489 -0.4280000000000006 -1.095821323121847;-0.9745248538288132 -0.2242795337741061 4.345135008218595 0.6381065521132488 0.6402736909528776 3.124572192692517 -0.3970000000000007 -0.944519344228438;-0.8752729948852115 0.4836291807001234 -1.809801868485534 0.766056003726194 0.1535790879283013 1.848692622394201 -0.3660000000000008 -0.6868176497586456;-0.3287691698739039 0.9444103096326427 -0.3481211148592699 0.9196611426437695 -0.8324092478934511 0.7811068949610624 -0.3350000000000009 -0.2522052762575623;0.3857309928146961 0.9226112947402003 0.4180861376982327 1.104066299558882 -0.7011793522572116 0.8603238710107152 0.395999999999999 0.295685695121196;0.9031281420232035 0.429371120460746 2.103374211693795 1.325447316733928 0.2045721657287735 1.948053803459289 0.4269999999999989 0.7142371072082242;0.9590397438752254 -0.2832715475788948 -3.385584440343838 1.591218380761268 0.671923544108318 3.238806536125145 0.4579999999999989 0.960287125408073;0.5248957705046662 -0.8511665113867631 -0.6166781275845542 1.910280328237885 0.9891693772867272 4.688679363008101 0.4889999999999988 1.105450664470906;-0.1774624248408588 -0.9841275769785148 0.1803246133857025 2.293318740264182 1.229640551074513 6.272299783294916 0.5199999999999987 1.197581487124564;-0.7891398624376249 -0.6142135439014076 1.284797234240566 2.75316180913525 1.423349269070901 7.972717294048167 0.5509999999999986 1.260269563320833;-0.9975781311806621 0.0695548142841146 -14.34233045473742 3.305209962400476 1.585554971970768 9.777634611300131 0.5820000000000003 1.305358407937358;-0.6962682606757702 0.7177816584279217 -0.9700279360728302 3.967951632665802 1.725085335960062 11.67763641413527 0.6129999999999984 1.339220423943954;-0.03917527985268357 0.9992323540841058 -0.03920537569922017 4.763582446586949 1.847509484332547 13.66523357754553 0.6440000000000001 1.365528850828101;0.6379357079667926 0.7700896262779464 0.8283915095053418 5.718748570074236 1.956567443529301 15.73429686407852 0.6749999999999983 1.386530627458918;0.9890706845529296 0.1474421274873609 6.708195964126435 6.865439104797742 2.054892668758423 17.87969772438413 0.006000000000000005 1.403670203287257;0.8348047052872938 -0.5505461870090416 -1.516320928172342 8.242057422901201 2.144409658028169 20.09706829560522 0.03699999999999815 1.417915436518856;0.2539654764136531 -0.9672132840227052 -0.2625744296618773 9.894707319584059 2.22656760657013 22.38263430807863 0.06799999999999984 1.429937820293123;-0.456646474002964 -0.8896482438473423 0.5132887938137958 11.87873705759352 2.302485087993712 24.7330948016107 0.09899999999999798 1.440217191583032;-0.9339186155951426 -0.3574856912449118 2.612464326454172 14.26059301462768 2.373043556642607 27.14553310823511 0.1299999999999997 1.449105212905457;-0.9339717187695556 0.3573469302213776 -2.613627373798782 17.1200450134424 2.438949967514562 29.61734941932039 0.1609999999999978 1.456865304919005;-0.4567786485645405 0.8895803877197114 -0.5134765276642566 20.5528578623381 2.50077999894429 32.14620867476039 0.1919999999999995 1.463698584994692;0.2538217697730808 0.9672510063004645 0.2624156171663204 24.67399857756189 2.559008669543054 34.72999959240803 0.2230000000000012 1.469761196346261;0.8347228986031066 0.5506702121484581 1.515830855179922 29.62148669947875 2.614032518996088 37.36680196731086 0.2539999999999993 1.475176176008225;0.9890925798692402 -0.1472951745564354 -6.715037222691056 35.56101665197141 2.666185997003511 40.05486022271383 0.285000000000001 1.480041763544319;0.6380501170905181 -0.7699948363987749 -0.8286420725555054 42.69150695073115 2.715753785487242 42.79256176390601 0.3159999999999992 1.484437333327862;-0.0390268183453787 -0.999238163527513 0.03905657306723166 51.25176210684316 2.762980207960671 45.57841907503032 0.3470000000000009 1.488427705441032;-0.6961616084890753 -0.7178850986515206 0.9697396001069657 61.52847033691923 2.808076515169335 48.41105477055596 0.377999999999999 1.492066328577736;-0.9975677860546729 -0.06970302881495487 14.31168491548596 73.86580492801588 2.851226597444262 51.28918900628263 0.4090000000000007 1.495397664240136;-0.7892311105835744 0.6140962905660786 -1.285191138112974 88.67695081296056 2.892591514634478 54.21162879447853 0.4399999999999988 1.498458996256302;-0.1776086397628815 0.9841011996139315 -0.1804780238379533 106.4579423881932 2.932313125684336 57.17725887038691 0.4710000000000005 1.501281820719329;0.5247693025378553 0.8512444884484909 0.6164730693226794 127.8042760111621 2.970517024412927 60.18503383376989 0.5019999999999987 1.503892925457657;0.9589976461835884 0.2834140339050574 3.383733800933968 153.430853540044 3.007314934797058 63.23397134680828 0.5330000000000004 1.506315236927016;0.903191925924306 -0.4292369333423476 -2.104180362326708 184.1959248372131 3.04280668093992 66.32314621366427 0.5640000000000021 1.508568490883821;0.3858680656484945 -0.9225539745254416 -0.4182606940119505 221.1298310856444 3.077081819250314 69.45168520094001 0.5949999999999966 1.510669768132712;-0.3286288503625375 -0.9444591461304173 0.3479545427761236 265.4695115496212 3.110221000038689 72.6187624846888 0.6259999999999983 1.512633925953524;-0.8752011299571435 -0.4837592191594278 1.809166823689436 318.6999294324049 3.142297110635826 75.82359563040566 0.657 1.514473948136531;-0.9745581654331449 0.2241347411437661 -4.348090619329901 382.6038042083587 3.173376240796835 79.06544202888992 0.6880000000000017 1.516201230976411;-0.5759299345015204 0.8174990584368121 -0.7045022603485193 459.3213159959481 3.203518502547159 82.34359572402776 0.01900000000000346 1.517825818477267;0.1169902453743605 0.9931330638374934 0.1177991647184789 551.4217815078382 3.232778730037192 85.65738457913336 0.04999999999999805 1.519356596979704;0.7501300852189768 0.6612902957471631 1.134343101725752 661.9897020497976 3.261207079881639 89.00616773707071 0.08099999999999974 1.520801457142232;0.9999641937303378 -0.008462343483659681 -118.1663443065403 794.7280653688696 3.288849548495711 92.38933333638039 0.1120000000000014 1.5221674294867;0.7388309192004144 -0.6738908463790487 -1.096365862765909 954.0823609933365 3.315748419829673 95.806296451384 0.1430000000000031 1.52346079840426;0.1001656253633863 -0.9949707772068292 -0.1006719269128488 1145.389462414566 3.341942654444841 99.25649722898284 0.1739999999999977 1.52468719850931;-0.5896828686157363 -0.8076348893287835 0.7301354565128003 1375.05636226671 3.367468228918028 102.739399198806 0.2049999999999994 1.525851696447734;-0.9782118612666795 -0.2076091387130599 4.711795768387068 1650.774746455456 3.392358432994951 106.2544877366484 0.2360000000000011 1.526958860656743;-0.8668886012616938 0.498501908725076 -1.738987526605005 1981.778593455587 3.41664413065118 109.8012686638928 0.2670000000000028 1.528012821095644;-0.3125976802621865 0.9498856195851687 -0.3290898123067736 2379.153425936404 3.440353990196677 113.3792669679304 0.2979999999999974 1.529017320589356;0.4014261788063243 0.915891381643562 0.4382901584748699 2856.207571742444 3.463514687727017 116.9880256305553 0.3289999999999991 1.529975759126488;0.9103270091154247 0.4138897636750218 2.199443158565757 3428.917867988284 3.486151087542319 120.6271045529746 0.3600000000000043 1.530891232214096",
+    "cmd": "> exec local o = {}; for k = 1, 60 do local x = k * 0.731 - 11.3; o[#o + 1] = string.format('%.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g', math.sin(x), math.cos(x), math.tan(x), math.exp(x / 4), math.log(math.abs(x) + 0.1), (math.abs(x) + 0.5) ^ 1.37, math.fmod(x, 0.7), math.atan2(x, 1.3)) end; return table.concat(o, ';')"
+   },
+   "wasm32": "DIFF",
+   "wasm32_ms": null,
+   "wasm32_first_diff": {
+    "line": 5,
+    "native": "OK opened tests/anchors/blank.lua as blank (realistic-fast) in 330.3 ms",
+    "wasm": "OK opened tests/anchors/blank.lua as blank (realistic-fast) in 330.4 ms",
+    "cmd": "> load tests/anchors/blank.lua"
+   }
+  },
+  {
+   "name": "platform: legal mode, Ndless clfast, on.save after close + reopen",
+   "native_ms": 10120,
+   "wasm64": "same",
+   "wasm64_ms": 10120,
+   "wasm32": "DIFF",
+   "wasm32_ms": 10120,
+   "wasm32_first_diff": {
+    "line": 53,
+    "native": "OK last_ms=0.0 cmd_ms=0.0 total_ms=10120.0 heap_kb=62 peak_kb=62 draws=6 frames=22 mode=simulation timer=off",
+    "wasm": "OK last_ms=0.0 cmd_ms=0.0 total_ms=10120.0 heap_kb=56 peak_kb=56 draws=6 frames=22 mode=simulation timer=off",
+    "cmd": "> stats"
+   }
+  },
+  {
+   "name": "exec charges and repaint",
+   "native_ms": 3534.4,
+   "wasm64": "DIFF",
+   "wasm64_ms": 3534.4,
+   "wasm64_first_diff": {
+    "line": 15,
+    "native": "OK 29.128 ms 2001000",
+    "wasm": "OK 29.121 ms 2001000",
+    "cmd": "> exec local t = {}; for i = 1, 2000 do t[{}] = i end; local n = 0; for k, v in pairs(t) do n = n + v end; return n"
+   },
+   "wasm32": "DIFF",
+   "wasm32_ms": 3534.2,
+   "wasm32_first_diff": {
+    "line": 13,
+    "native": "OK 153.104 ms 13893",
+    "wasm": "OK 153.019 ms 13893",
+    "cmd": "> exec local t = {}; for i = 1, 3000 do t[i] = tostring(i) .. 'x' end; local s = table.concat(t); return #s"
+   }
+  }
+ ],
+ "bits": [
+  64,
+  32
+ ]
+}

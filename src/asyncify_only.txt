@@ -1,0 +1,4 @@
+main
+__main_argc_argv
+__original_main
+web_getline

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nspemu web: TI-Nspire CX II Lua apps in the browser</title>
+<meta name="description" content="nspemu in the browser: run TI-Nspire CX II Lua apps with the handheld's API, timing model and font metrics, compiled to WebAssembly.">
+<style>
+  :root { --bg:#15181d; --panel:#1b1f26; --panel2:#20252d; --border:#2c333d; --text:#d9dee6; --muted:#808a99;
+          --sec:#9aa5b4; --accent:#59a5c4; --good:#6cbf8f; --warn:#d6a648; --bad:#d47272; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  header { padding:12px 18px; border-bottom:1px solid var(--border); display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; color:#fff; font-weight:500; }
+  label { color:var(--muted); font-size:12px; margin-right:6px; }
+  select, button, input[type=file] { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:3px; padding:5px 9px; font:inherit; }
+  button { cursor:pointer; }
+  button:hover, select:hover { border-color:var(--accent); }
+  button.primary { border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:0.5; cursor:default; }
+  main { display:flex; gap:22px; padding:18px; align-items:flex-start; flex-wrap:wrap; }
+  .calc { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:14px; }
+  canvas.screen { display:block; background:#fff; border:2px solid #0d0f12; image-rendering:pixelated; image-rendering:crisp-edges; outline:none; }
+  canvas.screen:focus { border-color:var(--accent); }
+  .stats { margin-top:10px; font-size:12px; color:var(--sec); min-height:34px; max-width:640px; }
+  .stats b { color:var(--text); font-weight:500; }
+  .reply { color:var(--muted); font-size:12px; margin-top:4px; word-break:break-all; max-width:640px; min-height:16px; }
+  .busy { color:var(--warn); }
+  .crash { color:var(--bad); }
+  .pad { display:grid; gap:5px; margin-top:12px; }
+  .pad.hidden { display:none; }
+  .row { display:flex; gap:5px; flex-wrap:wrap; }
+  .k { min-width:40px; height:30px; padding:0 6px; background:var(--panel2); color:var(--text); border:1px solid var(--border);
+       border-radius:3px; cursor:pointer; font-size:13px; }
+  .k:active { background:#2a313b; }
+  .k.mod.on { border-color:var(--accent); color:var(--accent); }
+  .k.wide { min-width:88px; }
+  .gap { width:40px; flex:none; }
+  .side { flex:1; min-width:300px; max-width:520px; color:var(--sec); font-size:13px; }
+  .side h2 { font-size:14px; color:#fff; margin:16px 0 6px; font-weight:500; }
+  .side h2:first-child { margin-top:0; }
+  .side table { border-collapse:collapse; width:100%; }
+  .side td { border-bottom:1px solid var(--border); padding:3px 4px; vertical-align:top; }
+  .side td:first-child { color:var(--text); white-space:nowrap; }
+  textarea { width:100%; background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:3px; font:12px Menlo, Consolas, monospace; padding:6px; }
+  #src { height:140px; }
+  #ks { height:46px; }
+  pre.log { background:var(--panel2); border:1px solid var(--border); border-radius:3px; padding:6px; margin:0; max-height:160px; overflow:auto; font:12px Menlo, Consolas, monospace; white-space:pre-wrap; color:var(--text); }
+  .note { color:var(--muted); font-size:12px; }
+  a { color:var(--accent); }
+  @media print { body { background:#fff; color:#000; } .calc, select, button, .k, textarea, pre.log { background:#fff; color:#000; border-color:#999; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>nspemu web</h1>
+  <span><label for="file">Lua file</label><input type="file" id="file" accept=".lua,text/plain"></span>
+  <span><label for="mode">Mode</label><select id="mode">
+    <option value="simulation">simulation (host speed)</option>
+    <option value="realistic-fast">realistic-fast (device time, no waits)</option>
+    <option value="realistic-live">realistic-live (device time, paced to the wall clock)</option>
+  </select></span>
+  <button id="run" class="primary">Run</button>
+  <button id="stop">Stop</button>
+  <button id="reset">Reset</button>
+  <span><label for="scale">Scale</label><select id="scale"><option>1</option><option selected>2</option><option>3</option></select></span>
+</header>
+<main>
+  <div class="calc">
+    <canvas id="screen" class="screen" width="318" height="212" tabindex="0" aria-label="calculator screen"></canvas>
+    <div class="stats" id="stats">loading the core...</div>
+    <div class="reply" id="reply"></div>
+    <div><label><input type="checkbox" id="padon" checked> keypad</label>
+         <label><input type="checkbox" id="restore" checked> restore the saved on.save state</label></div>
+    <div class="pad" id="pad"></div>
+  </div>
+  <div class="side">
+    <h2>Script</h2>
+    <div class="note" id="srcname">examples/demo.lua</div>
+    <textarea id="src" spellcheck="false" aria-label="Lua source"></textarea>
+    <button id="usesrc">Run this script</button>
+    <button id="demo">Demo</button>
+    <h2>Keyboard</h2>
+    <table>
+      <tr><td>letters, digits, symbols</td><td>typed (shift = capital)</td></tr>
+      <tr><td>Enter, Esc, Tab, Shift+Tab</td><td>enter, esc, tab, backtab</td></tr>
+      <tr><td>arrows</td><td>arrow keys</td></tr>
+      <tr><td>Backspace</td><td>del</td></tr>
+      <tr><td>Delete</td><td>clear (ctrl+del)</td></tr>
+      <tr><td>Ctrl+M</td><td>ctrl+menu (on.contextMenu)</td></tr>
+      <tr><td>Ctrl+C / X / V</td><td>copy / cut / paste</td></tr>
+    </table>
+    <p class="note">Click the screen first so that it has the keyboard focus.</p>
+    <h2>Key string</h2>
+    <textarea id="ks" placeholder="3hello{enter}  ({enter} {esc} {tab} {up} {bs} {menu} {minus} ...)" spellcheck="false"></textarea>
+    <button id="sendks">Send keys</button>
+    <h2>App log</h2>
+    <pre class="log" id="log"></pre>
+    <h2>About</h2>
+    <p class="note">The emulator core (a patched Lua 5.1.5 with a 396 MHz cycle clock and the TI-Nspire Lua API) runs here,
+    compiled to WebAssembly. The screen is the core's 318x212 framebuffer. Text widths and line breaks come from the
+    handheld's measured font metrics; the glyph shapes are Liberation Sans and Liberation Serif (SIL Open Font License),
+    not the handheld's fonts. TI-Nspire is a trademark of Texas Instruments; this project is not affiliated with Texas Instruments.</p>
+    <p class="note" id="corebuild"></p>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
