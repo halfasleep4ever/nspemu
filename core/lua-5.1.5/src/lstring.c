@@ -86,6 +86,15 @@ TString *luaS_newlstr (lua_State *L, const char *str, size_t l) {
        o != NULL;
        o = o->gch.next) {
     TString *ts = rawgco2ts(o);
+    if (nsp_charge_on && !nsp_in_host) {  /* nspemu v0.8: the interning walk (chain nodes, memcmp bytes) */
+      nsp_misc(NSPM_STRCHAIN, 1);
+      if (ts->tsv.len == l) {
+        const char *a = str, *b = getstr(ts);
+        size_t k = 0;
+        while (k < l && a[k] == b[k]) k++;
+        nsp_misc(NSPM_STRCHAIN_BYTE, (nsp_u64)(k < l ? k + 1 : l));
+      }
+    }
     if (ts->tsv.len == l && (memcmp(str, getstr(ts), l) == 0)) {
       /* string may be dead */
       if (isdead(G(L), o)) changewhite(o);

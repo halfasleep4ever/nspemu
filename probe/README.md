@@ -22,6 +22,7 @@ On the calculator, enter shows the next page and esc the previous one.
 | PD | Timer diagnostic, 20 cases: P1's exact stage-1 sequence; handlers of 50 to 2000 ms followed by a paint (at once, or 3 or 10 ticks later); long paints; timer.start inside on.timer; long handlers without a paint; starts in on.paint | about 1 min | 3 |
 | P7a | v0.3: table growth by final size (array part 16 to 65,536, hash part 16 to 32,768, string keys, `t[#t + 1]`, `table.insert`), the same writes without a resize, and lookups in large hash tables (1,024 to 100,000 string and number keys; 50 constant keys and 512 keys read through a key array) | about 3 min (its main chunk makes 100,000 key strings first: about 5 s) | about 4 |
 | P7b | v0.3: `table.sort` of 100 / 1,000 / 10,000 numbers with and without a Lua comparator, records by a field, strings; `..` in loops against `table.concat`; closures in loops; pcall, xpcall and errors; gsub with a Lua function | about 2 min | about 3 |
+| P11 | v0.8: new 40-character strings by the same 3-piece concat that do / do not share a Lua 5.1 hash (`sh`, `skz`, `ska`, collector stopped); `collectgarbage('collect')` against `collectgarbage('step')` and P10's new-table case (collector default / stopped); at heap 0 and 6 MB | about 1 min (nspemu: 38 to 56 s) | about 3 |
 
 P2 runs are 2 s each, the median of 5; P3 and P4 runs are 0.5 s each (the 1 ms counter step is then under 0.2%).
 Every bench case also runs an empty loop of the same kind, so the fit can subtract the loop.

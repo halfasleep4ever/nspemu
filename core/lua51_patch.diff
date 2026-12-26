@@ -112,7 +112,7 @@ diff -ruN core/lua-5.1.5.orig/src/lfunc.c core/lua-5.1.5/src/lfunc.c
  
 diff -ruN core/lua-5.1.5.orig/src/lgc.c core/lua-5.1.5/src/lgc.c
 --- core/lua-5.1.5.orig/src/lgc.c	2026-12-24 21:25:26
-+++ core/lua-5.1.5/src/lgc.c	2026-12-25 00:55:27
++++ core/lua-5.1.5/src/lgc.c	2026-12-25 20:36:14
 @@ -21,6 +21,7 @@
  #include "lstring.h"
  #include "ltable.h"
@@ -121,7 +121,73 @@ diff -ruN core/lua-5.1.5.orig/src/lgc.c core/lua-5.1.5/src/lgc.c
  
  
  #define GCSTEPSIZE	1024u
-@@ -376,6 +377,7 @@
+@@ -68,6 +69,7 @@
+ 
+ static void reallymarkobject (global_State *g, GCObject *o) {
+   lua_assert(iswhite(o) && !isdead(g, o));
++  nsp_misc(NSPM_GC_MARKOBJ, 1);  /* nspemu v0.8b */
+   white2gray(o);
+   switch (o->gch.tt) {
+     case LUA_TSTRING: {
+@@ -274,6 +276,10 @@
+ ** traverse one gray object, turning it to black.
+ ** Returns `quantity' traversed.
+ */
++/* nspemu v0.9: the sizes of the handheld's 32-bit Lua 5.1 (ARM EABI, clang -target armv7-none-eabi on the stock
++ * headers; docs/CALIBRATION.md): TValue 16, Node 32, Table 32, LClosure 24 + 4 per upvalue after the first, CClosure 40 +
++ * 16 per upvalue after the first, lua_State 120, CallInfo 24, Proto 76, LocVar 12, pointers 4 */
++#define D32(host, dev) (nsp_gcacct ? (l_mem)(dev) : (l_mem)(host))
+ static l_mem propagatemark (global_State *g) {
+   GCObject *o = g->gray;
+   lua_assert(isgray(o));
+@@ -284,15 +290,15 @@
+       g->gray = h->gclist;
+       if (traversetable(g, h))  /* table is weak? */
+         black2gray(o);  /* keep it gray */
+-      return sizeof(Table) + sizeof(TValue) * h->sizearray +
+-                             sizeof(Node) * sizenode(h);
++      return D32(sizeof(Table) + sizeof(TValue) * h->sizearray + sizeof(Node) * sizenode(h),
++                 32 + 16 * h->sizearray + 32 * sizenode(h));
+     }
+     case LUA_TFUNCTION: {
+       Closure *cl = gco2cl(o);
+       g->gray = cl->c.gclist;
+       traverseclosure(g, cl);
+-      return (cl->c.isC) ? sizeCclosure(cl->c.nupvalues) :
+-                           sizeLclosure(cl->l.nupvalues);
++      return (cl->c.isC) ? D32(sizeCclosure(cl->c.nupvalues), 40 + 16 * (cl->c.nupvalues - 1)) :
++                           D32(sizeLclosure(cl->l.nupvalues), 24 + 4 * (cl->l.nupvalues - 1));
+     }
+     case LUA_TTHREAD: {
+       lua_State *th = gco2th(o);
+@@ -301,19 +307,21 @@
+       g->grayagain = o;
+       black2gray(o);
+       traversestack(g, th);
+-      return sizeof(lua_State) + sizeof(TValue) * th->stacksize +
+-                                 sizeof(CallInfo) * th->size_ci;
++      return D32(sizeof(lua_State) + sizeof(TValue) * th->stacksize + sizeof(CallInfo) * th->size_ci,
++                 120 + 16 * th->stacksize + 24 * th->size_ci);
+     }
+     case LUA_TPROTO: {
+       Proto *p = gco2p(o);
+       g->gray = p->gclist;
+       traverseproto(g, p);
+-      return sizeof(Proto) + sizeof(Instruction) * p->sizecode +
++      return D32(sizeof(Proto) + sizeof(Instruction) * p->sizecode +
+                              sizeof(Proto *) * p->sizep +
+-                             sizeof(TValue) * p->sizek + 
++                             sizeof(TValue) * p->sizek +
+                              sizeof(int) * p->sizelineinfo +
+                              sizeof(LocVar) * p->sizelocvars +
+-                             sizeof(TString *) * p->sizeupvalues;
++                             sizeof(TString *) * p->sizeupvalues,
++                 76 + 4 * p->sizecode + 4 * p->sizep + 16 * p->sizek + 4 * p->sizelineinfo + 12 * p->sizelocvars +
++                 4 * p->sizeupvalues);
+     }
+     default: lua_assert(0); return 0;
+   }
+@@ -376,6 +384,7 @@
  
  
  static void freeobj (lua_State *L, GCObject *o) {
@@ -129,7 +195,15 @@ diff -ruN core/lua-5.1.5.orig/src/lgc.c core/lua-5.1.5/src/lgc.c
    switch (o->gch.tt) {
      case LUA_TPROTO: luaF_freeproto(L, gco2p(o)); break;
      case LUA_TFUNCTION: luaF_freeclosure(L, gco2cl(o)); break;
-@@ -553,7 +555,13 @@
+@@ -409,6 +418,7 @@
+   global_State *g = G(L);
+   int deadmask = otherwhite(g);
+   while ((curr = *p) != NULL && count-- > 0) {
++    nsp_misc(NSPM_GC_SWEEPOBJ, 1);  /* nspemu v0.8b */
+     if (curr->gch.tt == LUA_TTHREAD)  /* sweep open upvalues of each thread */
+       sweepwholelist(L, &gco2th(curr)->openupval);
+     if ((curr->gch.marked ^ WHITEBITS) & deadmask) {  /* not dead? */
+@@ -553,7 +563,13 @@
  }
  
  
@@ -137,13 +211,45 @@ diff -ruN core/lua-5.1.5.orig/src/lgc.c core/lua-5.1.5/src/lgc.c
 +static l_mem singlestep_ (lua_State *L);
 +static l_mem singlestep (lua_State *L) {  /* nspemu: charge GC work units */
 +  l_mem w = singlestep_(L);
-+  if (w > 0) nsp_misc(NSPM_GC_UNIT, (nsp_u64)w);
++  if (w > 0) nsp_misc(nsp_gc_full ? NSPM_GC_FULL_UNIT : NSPM_GC_UNIT, (nsp_u64)w);  /* v0.8: full collects apart */
 +  return w;
 +}
 +static l_mem singlestep_ (lua_State *L) {
    global_State *g = G(L);
    /*lua_checkmemory(L);*/
    switch (g->gcstate) {
+@@ -607,7 +623,14 @@
+ }
+ 
+ 
+-void luaC_step (lua_State *L) {
++static void luaC_step_ (lua_State *L);
++void luaC_step (lua_State *L) {  /* nspemu v0.8: an incremental step is never a full collect */
++  int was = nsp_gc_full;
++  nsp_gc_full = 0;
++  luaC_step_(L);
++  nsp_gc_full = was;
++}
++static void luaC_step_ (lua_State *L) {
+   global_State *g = G(L);
+   l_mem lim = (GCSTEPSIZE/100) * g->gcstepmul;
+   if (lim == 0)
+@@ -632,7 +655,14 @@
+ }
+ 
+ 
+-void luaC_fullgc (lua_State *L) {
++static void luaC_fullgc_ (lua_State *L);
++void luaC_fullgc (lua_State *L) {  /* nspemu v0.8: its GC units are NSPM_GC_FULL_UNIT */
++  int was = nsp_gc_full;
++  nsp_gc_full = 1;
++  luaC_fullgc_(L);
++  nsp_gc_full = was;
++}
++static void luaC_fullgc_ (lua_State *L) {
+   global_State *g = G(L);
+   if (g->gcstate <= GCSpropagate) {
+     /* reset sweep marks to sweep all elements (returning them to white) */
 diff -ruN core/lua-5.1.5.orig/src/llex.c core/lua-5.1.5/src/llex.c
 --- core/lua-5.1.5.orig/src/llex.c	2026-12-24 21:25:26
 +++ core/lua-5.1.5/src/llex.c	2026-12-25 08:12:17
@@ -178,10 +284,31 @@ diff -ruN core/lua-5.1.5.orig/src/lmathlib.c core/lua-5.1.5/src/lmathlib.c
    lua_setfield(L, -2, "huge");
  #if defined(LUA_COMPAT_MOD)
    lua_getfield(L, -1, "fmod");
+diff -ruN core/lua-5.1.5.orig/src/lmem.c core/lua-5.1.5/src/lmem.c
+--- core/lua-5.1.5.orig/src/lmem.c	2026-12-24 21:25:26
++++ core/lua-5.1.5/src/lmem.c	2026-12-25 20:36:14
+@@ -17,6 +17,7 @@
+ #include "lmem.h"
+ #include "lobject.h"
+ #include "lstate.h"
++#include "lnspemu.h"
+ 
+ 
+ 
+@@ -80,7 +81,8 @@
+   if (block == NULL && nsize > 0)
+     luaD_throw(L, LUA_ERRMEM);
+   lua_assert((nsize == 0) == (block == NULL));
+-  g->totalbytes = (g->totalbytes - osize) + nsize;
++  if (nsp_gcacct >= 2) g->totalbytes = (lu_mem)((long long)g->totalbytes + nsp_gcdelta);  /* nspemu v0.9 */
++  else g->totalbytes = (g->totalbytes - osize) + nsize;
+   return block;
+ }
+ 
 diff -ruN core/lua-5.1.5.orig/src/lnspemu.c core/lua-5.1.5/src/lnspemu.c
 --- core/lua-5.1.5.orig/src/lnspemu.c	1969-12-31 18:00:00
-+++ core/lua-5.1.5/src/lnspemu.c	2026-12-25 08:26:35
-@@ -0,0 +1,158 @@
++++ core/lua-5.1.5/src/lnspemu.c	2026-12-25 20:36:14
+@@ -0,0 +1,161 @@
 +/* lnspemu.c -- nspemu patch: the cycle counter and the cost tables (see lnspemu.h) */
 +#include <stdio.h>
 +#include <stdlib.h>
@@ -208,6 +335,9 @@ diff -ruN core/lua-5.1.5.orig/src/lnspemu.c core/lua-5.1.5/src/lnspemu.c
 +  }
 +}
 +int nsp_in_host;
++int nsp_gc_full;  /* v0.8 */
++int nsp_gcacct;  /* v0.9 */
++long long nsp_gcdelta;  /* v0.9 */
 +
 +/* v0.4: the data-cache model (lnspemu.h). Default 16 KB: 32-byte lines, 128 sets, 4 ways. Each set keeps its
 + * lines in MRU order; nsp_cacc checks the MRU line inline, nsp_cacc_miss does the rest. */
@@ -342,8 +472,8 @@ diff -ruN core/lua-5.1.5.orig/src/lnspemu.c core/lua-5.1.5/src/lnspemu.c
 +}
 diff -ruN core/lua-5.1.5.orig/src/lnspemu.h core/lua-5.1.5/src/lnspemu.h
 --- core/lua-5.1.5.orig/src/lnspemu.h	1969-12-31 18:00:00
-+++ core/lua-5.1.5/src/lnspemu.h	2026-12-25 08:12:17
-@@ -0,0 +1,91 @@
++++ core/lua-5.1.5/src/lnspemu.h	2026-12-25 20:36:14
+@@ -0,0 +1,104 @@
 +/*
 +** lnspemu.h -- nspemu patch: device cycle counting for the TI-Nspire CX II emulator.
 +** One 64-bit cycle counter (396 MHz device clock). The VM adds a per-opcode cost from a
@@ -391,6 +521,12 @@ diff -ruN core/lua-5.1.5.orig/src/lnspemu.h core/lua-5.1.5/src/lnspemu.h
 +  NSPM_STACKSLOT,       /* v0.4: per slot of a Lua stack reallocation (ldo.c luaD_reallocstack) */
 +  NSPM_CMISS,           /* v0.4: a bytecode fetch that misses the modeled data cache (nsp_cacc) */
 +  NSPM_DMISS,           /* v0.4: a VM data access (table header + slot, upvalue, constant, closure) that misses it */
++  NSPM_STRCHAIN,        /* v0.8: per string-table chain node luaS_newlstr visits (lstring.c: interning walk) */
++  NSPM_STRCHAIN_BYTE,   /* v0.8: per byte its memcmp compares (equal-length nodes: up to the first difference) */
++  NSPM_GC_FULL_UNIT,    /* v0.8: per GC work unit done inside luaC_fullgc (collectgarbage("collect")); GC_UNIT
++                         * then counts only incremental steps (luaC_step) */
++  NSPM_GC_MARKOBJ,      /* v0.8b: per object the collector marks (lgc.c reallymarkobject; strings too: 0 GC units) */
++  NSPM_GC_SWEEPOBJ,     /* v0.8b: per object a sweep visits, live or dead (lgc.c sweeplist; strings too) */
 +  NSPM_N
 +};
 +/* v0.2: operand kinds of a number operation (soft float costs depend on them: P2a) */
@@ -417,6 +553,13 @@ diff -ruN core/lua-5.1.5.orig/src/lnspemu.h core/lua-5.1.5/src/lnspemu.h
 +extern int nsp_hl_bits[2];  /* v0.3: the node-count edges (log2) of HLOOK_L and HLOOK_XL */
 +void nsp_hlook (int lsizenode);
 +extern int nsp_in_host;
++/* v0.9: GC accounting (setting gcacct, read at each new state): 0 = the host's 64-bit sizes (v0.8 and before);
++ * 1 = GC work units from the handheld's 32-bit sizes (lgc.c propagatemark); 2 = 1 + the collector's byte count
++ * (g->totalbytes: the pacing) in the device sizes of emu_alloc.c (host blocks keep their Mac size).
++ * nsp_gcdelta: the change of the counted bytes of the last allocator call (emu_alloc.c sets it). */
++extern int nsp_gcacct;
++extern long long nsp_gcdelta;
++extern int nsp_gc_full;  /* v0.8: 1 while luaC_fullgc runs (its units go to NSPM_GC_FULL_UNIT) */
 +/* v0.4: a model of the handheld's data cache (bytecode is data to the interpreter): 2^nsp_c_sets sets of
 + * nsp_c_ways lines of 2^nsp_c_line bytes, LRU. App VM accesses go through it; misses are counted (and charged)
 + * as NSPM_CMISS (bytecode) / NSPM_DMISS (data). Host code and C library work do not touch it. */
@@ -467,7 +610,7 @@ diff -ruN core/lua-5.1.5.orig/src/lobject.h core/lua-5.1.5/src/lobject.h
  
 diff -ruN core/lua-5.1.5.orig/src/lstring.c core/lua-5.1.5/src/lstring.c
 --- core/lua-5.1.5.orig/src/lstring.c	2026-12-24 21:25:26
-+++ core/lua-5.1.5/src/lstring.c	2026-12-25 00:55:27
++++ core/lua-5.1.5/src/lstring.c	2026-12-25 17:27:03
 @@ -16,6 +16,7 @@
  #include "lobject.h"
  #include "lstate.h"
@@ -486,6 +629,22 @@ diff -ruN core/lua-5.1.5.orig/src/lstring.c core/lua-5.1.5/src/lstring.c
    ts->tsv.len = l;
    ts->tsv.hash = h;
    ts->tsv.marked = luaC_white(G(L));
+@@ -83,6 +86,15 @@
+        o != NULL;
+        o = o->gch.next) {
+     TString *ts = rawgco2ts(o);
++    if (nsp_charge_on && !nsp_in_host) {  /* nspemu v0.8: the interning walk (chain nodes, memcmp bytes) */
++      nsp_misc(NSPM_STRCHAIN, 1);
++      if (ts->tsv.len == l) {
++        const char *a = str, *b = getstr(ts);
++        size_t k = 0;
++        while (k < l && a[k] == b[k]) k++;
++        nsp_misc(NSPM_STRCHAIN_BYTE, (nsp_u64)(k < l ? k + 1 : l));
++      }
++    }
+     if (ts->tsv.len == l && (memcmp(str, getstr(ts), l) == 0)) {
+       /* string may be dead */
+       if (isdead(G(L), o)) changewhite(o);
 diff -ruN core/lua-5.1.5.orig/src/lstrlib.c core/lua-5.1.5/src/lstrlib.c
 --- core/lua-5.1.5.orig/src/lstrlib.c	2026-12-24 21:25:26
 +++ core/lua-5.1.5/src/lstrlib.c	2026-12-25 08:12:17

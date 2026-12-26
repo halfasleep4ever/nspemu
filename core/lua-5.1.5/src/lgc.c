@@ -69,6 +69,7 @@ static void removeentry (Node *n) {
 
 static void reallymarkobject (global_State *g, GCObject *o) {
   lua_assert(iswhite(o) && !isdead(g, o));
+  nsp_misc(NSPM_GC_MARKOBJ, 1);  /* nspemu v0.8b */
   white2gray(o);
   switch (o->gch.tt) {
     case LUA_TSTRING: {
@@ -275,6 +276,10 @@ static void traversestack (global_State *g, lua_State *l) {
 ** traverse one gray object, turning it to black.
 ** Returns `quantity' traversed.
 */
+/* nspemu v0.9: the sizes of the handheld's 32-bit Lua 5.1 (ARM EABI, clang -target armv7-none-eabi on the stock
+ * headers; docs/CALIBRATION.md): TValue 16, Node 32, Table 32, LClosure 24 + 4 per upvalue after the first, CClosure 40 +
+ * 16 per upvalue after the first, lua_State 120, CallInfo 24, Proto 76, LocVar 12, pointers 4 */
+#define D32(host, dev) (nsp_gcacct ? (l_mem)(dev) : (l_mem)(host))
 static l_mem propagatemark (global_State *g) {
   GCObject *o = g->gray;
   lua_assert(isgray(o));
@@ -285,15 +290,15 @@ static l_mem propagatemark (global_State *g) {
       g->gray = h->gclist;
       if (traversetable(g, h))  /* table is weak? */
         black2gray(o);  /* keep it gray */
-      return sizeof(Table) + sizeof(TValue) * h->sizearray +
-                             sizeof(Node) * sizenode(h);
+      return D32(sizeof(Table) + sizeof(TValue) * h->sizearray + sizeof(Node) * sizenode(h),
+                 32 + 16 * h->sizearray + 32 * sizenode(h));
     }
     case LUA_TFUNCTION: {
       Closure *cl = gco2cl(o);
       g->gray = cl->c.gclist;
       traverseclosure(g, cl);
-      return (cl->c.isC) ? sizeCclosure(cl->c.nupvalues) :
-                           sizeLclosure(cl->l.nupvalues);
+      return (cl->c.isC) ? D32(sizeCclosure(cl->c.nupvalues), 40 + 16 * (cl->c.nupvalues - 1)) :
+                           D32(sizeLclosure(cl->l.nupvalues), 24 + 4 * (cl->l.nupvalues - 1));
     }
     case LUA_TTHREAD: {
       lua_State *th = gco2th(o);
@@ -302,19 +307,21 @@ static l_mem propagatemark (global_State *g) {
       g->grayagain = o;
       black2gray(o);
       traversestack(g, th);
-      return sizeof(lua_State) + sizeof(TValue) * th->stacksize +
-                                 sizeof(CallInfo) * th->size_ci;
+      return D32(sizeof(lua_State) + sizeof(TValue) * th->stacksize + sizeof(CallInfo) * th->size_ci,
+                 120 + 16 * th->stacksize + 24 * th->size_ci);
     }
     case LUA_TPROTO: {
       Proto *p = gco2p(o);
       g->gray = p->gclist;
       traverseproto(g, p);
-      return sizeof(Proto) + sizeof(Instruction) * p->sizecode +
+      return D32(sizeof(Proto) + sizeof(Instruction) * p->sizecode +
                              sizeof(Proto *) * p->sizep +
-                             sizeof(TValue) * p->sizek + 
+                             sizeof(TValue) * p->sizek +
                              sizeof(int) * p->sizelineinfo +
                              sizeof(LocVar) * p->sizelocvars +
-                             sizeof(TString *) * p->sizeupvalues;
+                             sizeof(TString *) * p->sizeupvalues,
+                 76 + 4 * p->sizecode + 4 * p->sizep + 16 * p->sizek + 4 * p->sizelineinfo + 12 * p->sizelocvars +
+                 4 * p->sizeupvalues);
     }
     default: lua_assert(0); return 0;
   }
@@ -411,6 +418,7 @@ static GCObject **sweeplist (lua_State *L, GCObject **p, lu_mem count) {
   global_State *g = G(L);
   int deadmask = otherwhite(g);
   while ((curr = *p) != NULL && count-- > 0) {
+    nsp_misc(NSPM_GC_SWEEPOBJ, 1);  /* nspemu v0.8b */
     if (curr->gch.tt == LUA_TTHREAD)  /* sweep open upvalues of each thread */
       sweepwholelist(L, &gco2th(curr)->openupval);
     if ((curr->gch.marked ^ WHITEBITS) & deadmask) {  /* not dead? */
@@ -558,7 +566,7 @@ static void atomic (lua_State *L) {
 static l_mem singlestep_ (lua_State *L);
 static l_mem singlestep (lua_State *L) {  /* nspemu: charge GC work units */
   l_mem w = singlestep_(L);
-  if (w > 0) nsp_misc(NSPM_GC_UNIT, (nsp_u64)w);
+  if (w > 0) nsp_misc(nsp_gc_full ? NSPM_GC_FULL_UNIT : NSPM_GC_UNIT, (nsp_u64)w);  /* v0.8: full collects apart */
   return w;
 }
 static l_mem singlestep_ (lua_State *L) {
@@ -615,7 +623,14 @@ static l_mem singlestep_ (lua_State *L) {
 }
 
 
-void luaC_step (lua_State *L) {
+static void luaC_step_ (lua_State *L);
+void luaC_step (lua_State *L) {  /* nspemu v0.8: an incremental step is never a full collect */
+  int was = nsp_gc_full;
+  nsp_gc_full = 0;
+  luaC_step_(L);
+  nsp_gc_full = was;
+}
+static void luaC_step_ (lua_State *L) {
   global_State *g = G(L);
   l_mem lim = (GCSTEPSIZE/100) * g->gcstepmul;
   if (lim == 0)
@@ -640,7 +655,14 @@ void luaC_step (lua_State *L) {
 }
 
 
-void luaC_fullgc (lua_State *L) {
+static void luaC_fullgc_ (lua_State *L);
+void luaC_fullgc (lua_State *L) {  /* nspemu v0.8: its GC units are NSPM_GC_FULL_UNIT */
+  int was = nsp_gc_full;
+  nsp_gc_full = 1;
+  luaC_fullgc_(L);
+  nsp_gc_full = was;
+}
+static void luaC_fullgc_ (lua_State *L) {
   global_State *g = G(L);
   if (g->gcstate <= GCSpropagate) {
     /* reset sweep marks to sweep all elements (returning them to white) */

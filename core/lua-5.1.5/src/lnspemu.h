@@ -45,6 +45,12 @@ enum {
   NSPM_STACKSLOT,       /* v0.4: per slot of a Lua stack reallocation (ldo.c luaD_reallocstack) */
   NSPM_CMISS,           /* v0.4: a bytecode fetch that misses the modeled data cache (nsp_cacc) */
   NSPM_DMISS,           /* v0.4: a VM data access (table header + slot, upvalue, constant, closure) that misses it */
+  NSPM_STRCHAIN,        /* v0.8: per string-table chain node luaS_newlstr visits (lstring.c: interning walk) */
+  NSPM_STRCHAIN_BYTE,   /* v0.8: per byte its memcmp compares (equal-length nodes: up to the first difference) */
+  NSPM_GC_FULL_UNIT,    /* v0.8: per GC work unit done inside luaC_fullgc (collectgarbage("collect")); GC_UNIT
+                         * then counts only incremental steps (luaC_step) */
+  NSPM_GC_MARKOBJ,      /* v0.8b: per object the collector marks (lgc.c reallymarkobject; strings too: 0 GC units) */
+  NSPM_GC_SWEEPOBJ,     /* v0.8b: per object a sweep visits, live or dead (lgc.c sweeplist; strings too) */
   NSPM_N
 };
 /* v0.2: operand kinds of a number operation (soft float costs depend on them: P2a) */
@@ -71,6 +77,13 @@ extern int nsp_akind;
 extern int nsp_hl_bits[2];  /* v0.3: the node-count edges (log2) of HLOOK_L and HLOOK_XL */
 void nsp_hlook (int lsizenode);
 extern int nsp_in_host;
+/* v0.9: GC accounting (setting gcacct, read at each new state): 0 = the host's 64-bit sizes (v0.8 and before);
+ * 1 = GC work units from the handheld's 32-bit sizes (lgc.c propagatemark); 2 = 1 + the collector's byte count
+ * (g->totalbytes: the pacing) in the device sizes of emu_alloc.c (host blocks keep their Mac size).
+ * nsp_gcdelta: the change of the counted bytes of the last allocator call (emu_alloc.c sets it). */
+extern int nsp_gcacct;
+extern long long nsp_gcdelta;
+extern int nsp_gc_full;  /* v0.8: 1 while luaC_fullgc runs (its units go to NSPM_GC_FULL_UNIT) */
 /* v0.4: a model of the handheld's data cache (bytecode is data to the interpreter): 2^nsp_c_sets sets of
  * nsp_c_ways lines of 2^nsp_c_line bytes, LRU. App VM accesses go through it; misses are counted (and charged)
  * as NSPM_CMISS (bytecode) / NSPM_DMISS (data). Host code and C library work do not touch it. */

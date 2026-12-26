@@ -38,6 +38,9 @@ BENCH = {
     # v0.5: the same short cases (field reads and writes, new strings, concat, format, tables, closures, drawString)
     # on a resident app-like heap of about 0, 2, 4 and 6 MB, the collector at its default and stopped
     "P10": ("2.2", "P10 ", 500, 5, True),
+    # v0.8: string interning (new strings that do / do not share a Lua 5.1 hash) and full collects against
+    # incremental GC steps, at heap 0 and 6 MB; 250 ms runs so the probe stays near 1 minute
+    "P11": ("2.7", "P11 ", 250, 5, False),
 }
 HAND = {  # probe -> (apiLevel, tag, file in lib/)
     "P1": ("9.9", "P1  ", "p1_info.lua"),
@@ -46,6 +49,7 @@ HAND = {  # probe -> (apiLevel, tag, file in lib/)
     "PC": ("2.7", "PC  ", "pc_clock.lua"),
     "PK": ("2.7", "PK  ", "pk_keys.lua"),
     "PD": ("2.7", "PD  ", "pd_timer.lua"),
+    "PG": ("2.7", "PG  ", "pg_gc.lua"),     # v0.8: the collector settings (pause, stepmul), steps per cycle
 }
 
 def lua_case(c, out_lines):

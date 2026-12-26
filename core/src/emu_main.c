@@ -81,6 +81,8 @@ static int new_state(char *err, size_t errn) {
   close_state();
   emu_arena_reset();
   nmods = 0;
+  { const char *ga = get_setting("gcacct");          /* v0.9: GC accounting, fixed for the life of a state */
+    nsp_gcacct = (ga && !strcmp(ga, "32")) ? 2 : (ga && !strcmp(ga, "32u")) ? 1 : 0; }
   nsp_in_host = 1;                                   /* the state and its libraries belong to the host */
   L = lua_newstate(emu_alloc, NULL);
   if (!L) { snprintf(err, errn, "cannot create a Lua state"); return 0; }

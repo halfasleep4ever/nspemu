@@ -318,7 +318,7 @@ static const char *nx_names[NSPX_N] = {"ADD", "SUB", "MUL", "DIV", "MOD", "POW",
   "FORLOOP", "FORPREP", "CONCAT_BYTE", "NEWTABLE_SLOT"};
 static const char *misc_names[NSPM_N] = {"REHASH_ELEM", "NUM2STR", "STR2NUM", "GC_UNIT", "NEWSTR", "NEWSTR_BYTE",
   "STRCMP_BYTE", "GC_FREE", "REHASH", "REHASH_ASLOT", "REHASH_HSLOT", "HLOOK_L", "HLOOK_XL", "CCALL", "UPVAL", "UPCLOSE",
-  "CALLSLOT", "VARARG", "VARARG_ARG", "MTHOP", "STACKSLOT", "CMISS", "DMISS"};
+  "CALLSLOT", "VARARG", "VARARG_ARG", "MTHOP", "STACKSLOT", "CMISS", "DMISS", "STRCHAIN", "STRCHAIN_BYTE", "GC_FULL_UNIT", "GC_MARKOBJ", "GC_SWEEPOBJ"};
 static const char *kind_names[NSPK_N] = {"whole", "frac", "zero"};
 static const char *key_names[NSPT_N] = {"arr", "hnum", "str", "other"};
 

@@ -680,4 +680,75 @@ for H in P10_HEAPS:
     P10 += p10_cases(H)
 P10.append(empty("empty_10_end"))
 
-PROBES = {"P2a": P2A, "P2b": P2B, "P2c": P2C, "P3": P3, "P4": P4, "P7a": P7A, "P7b": P7B, "P8": P8, "P9": P9, "P10": P10}
+# ---------------------------------------------------------------- v0.8: P11: string interning and full collects
+# (a) Lua 5.1 hashes only every (len >> 5) + 1-th character of a string, from the end. A 40-character string has
+# step 2: the odd positions (0-based) are hashed, the even ones skipped. Each case builds new 40-character strings
+# with one 3-piece concat (the same ops in every case): a fixed 32-character text SP and two 4-character pieces
+# from SA (1,296 pieces, they vary at hashed positions) and SB or SH (32 pieces each). SB pieces vary only at
+# skipped positions, so the 32 strings with the same SA piece share one hash: interning walks their chain and
+# memcmp compares each one. SH pieces vary at hashed positions: (almost) no shared hash.
+#   sh  = SP .. SA[a] .. SH[b]   no collisions (the control)
+#   skz = SP .. SA[a] .. SB[b]   collisions; memcmp runs 37 to 39 bytes per chain node (the shared 36 bytes first)
+#   ska = SB[b] .. SP .. SA[a]   collisions; memcmp stops after 1 to 3 bytes (SB is first)
+# b runs fastest, so string k meets about (k mod 32) earlier strings of its hash: the chain length per new string
+# does not depend on n. The collector is stopped (every string stays in the table until timeit's full collect);
+# nmax keeps a run under 1,296 x 32 distinct strings, so no string is ever found (no interning hit).
+# (b) full collect against incremental GC on the same heap: collectgarbage('collect') per call; collectgarbage('step')
+# per call (one luaC_step, about 2,000 work units, no allocation); and P10's new-table case, the collector at its
+# default and stopped. At heap 0 and 6 MB (P10's records, HEAP_GROW).
+PRELUDE["P11"] = PRELUDE["P10"] + """
+-- the string pieces (v0.8): SP 32 characters; SA[1..1296] 'x' c1 'x' c2 (hashed positions 1 and 3 at an even
+-- offset); SB[1..32] d1 'y' d2 'y' (skipped positions 0 and 2); SH[1..32] 'y' d1 'y' d2 (hashed positions)
+SP = "Resistance R1 = 4.7k ohm, series"
+SA, SB, SH = {}, {}, {}
+do
+  local AL = "0123456789abcdefghijklmnopqrstuvwxyz"
+  for i = 0, 1295 do
+    local u, v = i % 36 + 1, math.floor(i / 36) + 1
+    SA[i + 1] = "x" .. AL:sub(u, u) .. "x" .. AL:sub(v, v)
+  end
+  for b = 0, 31 do
+    local d1, d2 = tostring(math.floor(b / 10)), tostring(b % 10)
+    SB[b + 1] = d1 .. "y" .. d2 .. "y"
+    SH[b + 1] = "y" .. d1 .. "y" .. d2
+  end
+end"""
+P11_K = 32            # SB / SH pieces: the strings per hash class in the colliding cases
+P11_NSTR = 1296 * P11_K
+P11_R = 4
+def p11_cases(H):
+    hid = "h%d" % H
+    nrec = int(round(H * 1024 / HEAP_REC_KB))
+    grow = 'P.put("heap.%s", string.format("%%.0f,%%d", HEAP_GROW(%d), HEAPN))' % (hid, nrec)
+    out = [case("heap_" + hid, "", R=0, outer=grow,
+                note="empty loop at heap level %d MB (%d records); its mk grows the heap" % (H, nrec))]
+    stop = "collectgarbage('stop')\n    "
+    nmax = P11_NSTR // P11_R - 64
+    step = "b = b + 1; if b > %d then b = 1; a = a + 1 end; " % P11_K
+    for cid, expr, piece, what in (
+            ("sh", "P .. A[a] .. B[b]", "SH", "no shared hash (control)"),
+            ("skz", "P .. A[a] .. B[b]", "SB", "32 strings per hash, memcmp about 38 bytes a node"),
+            ("ska", "B[b] .. P .. A[a]", "SB", "32 strings per hash, memcmp 1 to 3 bytes a node")):
+        out.append(case("%s_%s" % (cid, hid), step + "c = " + expr, R=P11_R,
+                        inner=stop + "local P, A, B, a, b, c = SP, SA, %s, 1, 0" % piece,
+                        nmax=nmax, cn=(1, 3000),
+                        note="a new 40-character string by a 3-piece concat, %s, heap %d MB, the collector stopped"
+                             % (what, H)))
+    out.append(case("full_" + hid, "collectgarbage('collect')", R=1, cf={"collectgarbage:collect": (1, 0)}, cn=(1, 6),
+                    note="one full collect, heap %d MB" % H))
+    out.append(case("step_" + hid, "collectgarbage('step')", R=1, cf={"collectgarbage:step": (1, 0)}, cn=(1, 400),
+                    note="one incremental step (luaC_step, no allocation), heap %d MB" % H))
+    for g in ("d", "s"):
+        st = "collectgarbage('stop')\n    " if g == "s" else "collectgarbage('restart')\n    "
+        out.append(case("tab_%s_%s" % (hid, g), "c = {x = j, y = 2}", R=5, inner=st + "local j, c = 1",
+                        nmax=max(64, int(P10_GARB_KB * 1024 / P10_ITER_B["tab"])) if g == "s" else None, cn=(1, 3000),
+                        note="a new table with 2 fields, heap %d MB, the collector %s" % (H, "stopped" if g == "s" else
+                             "at its default, a cycle from the start")))
+    return out
+P11 = []
+for H in (0, 6):
+    P11 += p11_cases(H)
+P11.append(empty("empty_11_end"))
+
+PROBES = {"P2a": P2A, "P2b": P2B, "P2c": P2C, "P3": P3, "P4": P4, "P7a": P7A, "P7b": P7B, "P8": P8, "P9": P9, "P10": P10,
+          "P11": P11}

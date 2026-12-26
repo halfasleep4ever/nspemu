@@ -9,6 +9,8 @@
 #   PD = the timer diagnostic, polled every 4 s). v0.3: P7a P7b (micro probes), AC AT (app-timing probes,
 #   from apps/tns/). v0.4: P8 (call frames, varargs, metatable steps, code and data footprint), P9 (drawing as the apps draw).
 #   v0.5: P10 (short app-like cases on a resident heap of about 0, 2, 4, 6 MB, the collector at its default and stopped).
+#   v0.8: PG (the collector settings and steps per cycle, a few seconds; one page in big text + a code page).
+#   v0.8: P11 (new strings that do / do not share a Lua 5.1 hash; full collects against incremental steps; heap 0 and 6 MB).
 # Shots: results/shots/PROBE_<time>/.
 # USB tool: NSP_TOOL = a command (for example "python3 /path/to/tool.py") with these subcommands:
 #   send FILE.tns        copy a document to the top of My Documents
@@ -24,7 +26,7 @@ TNS=$HERE/tns/$probe.tns
 [[ -f $TNS ]] || TNS=$HERE/apps/tns/$probe.tns     # v0.3: the app-timing probes (apps/build_apps.py)
 [[ -f $TNS ]] || { echo "no $TNS (run gen/build.py)"; exit 1; }
 typeset -A EST   # estimated seconds on the handheld until the first result page
-EST=(P1 60 P2a 400 P2b 380 P2c 330 P3 320 P4 200 P5 360 P6 30 PK 20 PC 0 PD 30 P7a 240 P7b 180 AC 90 AT 40 P8 180 P9 100 P10 270)
+EST=(P1 60 P2a 400 P2b 380 P2c 330 P3 320 P4 200 P5 360 P6 30 PK 20 PC 0 PD 30 P7a 240 P7b 180 AC 90 AT 40 P8 180 P9 100 P10 270 P11 60 PG 10)
 # While it waits, the driver presses tab (the wake key) after every poll shot that shows no result page.
 # A probe whose timer has had no tick for 3 s records stall.<n> and restarts its timer; otherwise tab is ignored.
 POLL=20; [[ $probe == PD ]] && POLL=4

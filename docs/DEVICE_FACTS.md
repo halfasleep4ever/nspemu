@@ -114,6 +114,13 @@ nspemu does not reproduce the stall.
   whole heap.
 - A full collect resets the threshold, so `collectgarbage("stop")` holds only until the next
   `collectgarbage("collect")` (as in stock Lua 5.1).
+[P11, PG]
+
+- The string hash is the stock Lua 5.1 one: a string of 32 bytes or more is hashed on every
+  `(len >> 5) + 1`-th character only. New 40-character strings that differ only in skipped characters cost
+  2.2 to 2.5x those that differ in hashed ones (the same opcodes), mostly for the bytes memcmp compares.
+- `setpause` and `setstepmul` read 200 and 200. One incremental cycle of a 1 MB heap takes 592 calls of
+  `collectgarbage("step", 0)`, in 30 to 40 ms; a full collect of the same heap takes about 45 ms.
 - nspemu's default device heap cap in the realistic modes is 24,576 KB. `set heapcap 27700` is closer to
   the measured limit.
 
@@ -240,7 +247,8 @@ every mode.
 - Why large apps run about 2x slower than their benchmark classes predict. P8 and P9 ruled out code
   footprint and call frames as the main cause. P10 found two parts: the collector costs more per unit of
   work on a large heap, and long concats, `string.format` and `drawString` of new strings cost more than
-  the micro probes priced (see "Memory" and docs/CALIBRATION.md).
+  the micro probes priced (see "Memory" and docs/CALIBRATION.md). P11 and PG then priced string interning and
+  the collector per object; refits with them still miss app A held out.
 - The CPU clock on battery against USB (one forum post says 288 MHz on USB and 396 MHz on battery). The
   probe PC is built for it but has not run.
 - The event order on close, key repeat, and the window size in split views.

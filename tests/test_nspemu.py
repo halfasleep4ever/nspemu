@@ -13,6 +13,8 @@
                invalidate, the libraries, the number text, keys while busy, the stall option, memory,
                how tonumber and text + 0 read 58 measured texts (PN, PN2), and the PN3 / PN4 screens
                (math.huge, the inf text, the overflow edge, literals) in both modes
+  counters     the string-interning chain counts, full collects apart from incremental steps, and
+               the gcacct setting (32-bit GC accounting; the default is the 64-bit count)
   app          only with NSPEMU_APP=/path/to/app.lua: the app opens, runs and repaints without an
                error in both main modes, and twice gives the same screen (NSPEMU_APP_KEYS = keys to
                type, optional)
@@ -318,6 +320,59 @@ def t_device():
         t_pn34(mode)
 
 
+# v0.8 / v0.9: the string-interning counters, full collects apart, and the gcacct setting. The same 3-piece
+# concat makes 40-character strings that share a Lua 5.1 hash (the pieces differ only at skipped positions)
+# or do not.
+STRBUILD = ("local SP, A, B = 'Resistance R1 = 4.7k ohm, series', {}, {} "
+            "for i = 0, 63 do A[i + 1] = 'x' .. string.char(48 + i %% 8) .. 'x' .. string.char(48 + math.floor(i / 8)) end "
+            "for b = 0, 31 do B[b + 1] = %s end collectgarbage('stop') "
+            "local a, b, c = 1, 0 for k = 1, 2000 do b = b + 1; if b > 32 then b = 1; a = a + 1 end; c = SP .. A[a] .. B[b] end "
+            "collectgarbage('restart'); return 0")
+PIECE_SKIP = "math.floor(b / 10) .. 'y' .. b % 10 .. 'y'"
+PIECE_HASH = "'y' .. math.floor(b / 10) .. 'y' .. b % 10"
+BLANK = os.path.join(HERE, "anchors", "blank.lua")
+
+
+def t_counters():
+    def build(c, piece):
+        c.must("exec collectgarbage('collect')")
+        c.must("reset-counts")
+        c.must("exec " + STRBUILD % piece)
+        return c.counts()["misc"]
+    c = Core()
+    c.must("mode simulation"); c.must("set simclock frozen"); c.must("set restore off")
+    c.must("load " + BLANK)
+    build(c, PIECE_SKIP); build(c, PIECE_HASH)
+    sk, sh = build(c, PIECE_SKIP), build(c, PIECE_HASH)
+    check(abs(sk["NEWSTR"] - sh["NEWSTR"]) <= 0.005 * sh["NEWSTR"] and sk["STRCHAIN"] > 10 * max(1, sh["STRCHAIN"])
+          and sk["STRCHAIN_BYTE"] > 20 * max(1, sh["STRCHAIN_BYTE"]),
+          "counters: shared-hash strings walk the interning chain (STRCHAIN, STRCHAIN_BYTE)",
+          "skip %s nodes %s bytes, hashed %s nodes %s bytes" % (sk["STRCHAIN"], sk["STRCHAIN_BYTE"], sh["STRCHAIN"], sh["STRCHAIN_BYTE"]))
+    c.must("exec KEEP = {} for k = 1, 20000 do KEEP[k] = {k, 'r' .. k} end")
+    c.must("reset-counts"); c.must("exec collectgarbage('collect')")
+    full = c.counts()["misc"]
+    c.must("reset-counts"); c.must("exec for k = 1, 50 do collectgarbage('step') end")
+    step = c.counts()["misc"]
+    check(full["GC_FULL_UNIT"] > 100000 and full["GC_UNIT"] == 0 and step["GC_UNIT"] > 0 and step["GC_FULL_UNIT"] == 0,
+          "counters: a full collect counts GC_FULL_UNIT, incremental steps GC_UNIT",
+          "full %s/%s step %s/%s" % (full["GC_FULL_UNIT"], full["GC_UNIT"], step["GC_FULL_UNIT"], step["GC_UNIT"]))
+    c.close()
+    fu = {}
+    for ga in ("default", "64", "32"):
+        c = Core()
+        if ga != "default":
+            c.must("set gcacct " + ga)
+        c.must("mode simulation"); c.must("set simclock frozen"); c.must("set restore off")
+        c.must("load " + BLANK)
+        c.must("exec KEEP = {} for k = 1, 8000 do KEEP[k] = {k, k + 1, 's' .. k} end collectgarbage('collect')")
+        c.must("reset-counts"); c.must("exec collectgarbage('collect')")
+        fu[ga] = c.counts()["misc"]["GC_FULL_UNIT"]
+        c.close()
+    check(fu["default"] == fu["64"] and fu["32"] < 0.9 * fu["64"],
+          "counters: gcacct 32 counts fewer GC units (32-bit sizes); the default is the 64-bit count",
+          "full-collect units default %s / 64 %s / 32 %s" % (fu["default"], fu["64"], fu["32"]))
+
+
 def t_app():
     app = os.environ.get("NSPEMU_APP")
     if not app:
@@ -346,7 +401,7 @@ def t_app():
 
 
 def main():
-    groups = sys.argv[1:] or ["determinism", "stub", "platform", "timing", "device", "app"]
+    groups = sys.argv[1:] or ["determinism", "stub", "platform", "timing", "device", "counters", "app"]
     for g in groups:
         print("== " + g, flush=True)
         globals()["t_" + g]()

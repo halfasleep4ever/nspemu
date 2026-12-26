@@ -20,10 +20,11 @@ from nspclient import Core  # noqa: E402
 import cases as CASES  # noqa: E402
 
 BENCH = {"P2a": "P2a ", "P2b": "P2b ", "P2c": "P2c ", "P3": "P3  ", "P4": "P4  ", "P7a": "P7a ", "P7b": "P7b ",
-         "P8": "P8  ", "P9": "P9  ", "P10": "P10 "}
+         "P8": "P8  ", "P9": "P9  ", "P10": "P10 ", "P11": "P11 "}
 GCM = ["fillRect", "drawRect", "drawLine", "drawArc", "fillArc", "fillPolygon", "drawPolyLine", "drawString",
        "getStringWidth", "getStringHeight", "setColorRGB", "setFont", "setPen", "clipRect", "drawImage"]
 OUT = os.path.join(ROOT, "mixes_v03")
+SETS = []     # v0.9: --set key=value (core settings, applied before each load)
 AT_N = None   # --at-n RESULTS.json: count each case at the n of that handheld run (P10: a run on a large heap covers
               # part of one collector cycle, so the counts per iteration depend on n)
 
@@ -70,6 +71,8 @@ def counts(c, code):
 def bench(probe):
     c = Core()
     c.must("mode simulation"); c.must("set simclock frozen"); c.must("set restore off")
+    for k, v in SETS:
+        c.must("set %s %s" % (k, v))
     c.must("load " + os.path.join(NSPEMU, "tests", "anchors", "blank.lua"))
     c.must("execfile " + os.path.join(ROOT, "src", probe + ".lua"))
     c.must('exec GCN = {} for _, m in ipairs({%s}) do GCN[m] = cursor.hide end' % ", ".join('"%s"' % m for m in GCM))
@@ -98,6 +101,8 @@ def bench(probe):
 def p5():
     c = Core()
     c.must("mode simulation"); c.must("set simclock frozen"); c.must("set restore off")
+    for k, v in SETS:
+        c.must("set %s %s" % (k, v))
     c.must("load " + os.path.join(NSPEMU, "tests", "anchors", "blank.lua"))
     c.must("execfile " + os.path.join(ROOT, "src", "P5.lua"))
     mix = {"probe": "P5", "tag": "P5  ", "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)", "cases": {}}
@@ -119,6 +124,9 @@ def main():
     global AT_N
     if "--at-n" in a:
         i = a.index("--at-n"); AT_N = json.load(open(a[i + 1]))["kv"]; a = a[:i] + a[i + 2:]
+    global SETS
+    while "--set" in a:   # v0.9: core settings before each load (e.g. --set gcacct=32)
+        i = a.index("--set"); SETS.append(a[i + 1].split("=", 1)); a = a[:i] + a[i + 2:]
     if "--dir" in a:
         i = a.index("--dir"); OUT = os.path.join(ROOT, a[i + 1]); a = a[:i] + a[i + 2:]
     only = a or list(BENCH) + ["P5"]

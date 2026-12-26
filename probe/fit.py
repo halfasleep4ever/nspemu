@@ -379,12 +379,14 @@ def selftest():
 #   key:get:K / key:set:K   GETTABLE / SETTABLE extra by key kind (arr, hnum, str, other) -> cfunc vm.get:K
 #   vm.newstr:call / :unit, vm.strcmp:unit, vm.gcfree:call, vm.concat:unit, vm.newtable:unit,
 #   vm.rehash:unit, vm.num2str:call, vm.str2num:call, gc:unit, alloc:call, alloc:byte
+#   (v0.8: misc|GC_FULL_UNIT, the full-collect units the core now counts apart, still goes to gc:unit here, so a
+#   remix with the v0.8 core fits as before; misc|STRCHAIN / STRCHAIN_BYTE are not columns yet)
 #   cf:F:call / cf:F:unit   C functions as the core counts them (its own unit rules and variants)
 #   dr:G:call / :pixel / :glyph   drawing, from gen/cases.py (+ px.<id>), with the v0.2 variants
 NUMK = ["ADD", "SUB", "MUL", "DIV", "MOD", "POW", "UNM", "EQ", "LT", "LE"]
 MISC = {"misc|NEWSTR": "vm.newstr:call", "misc|NEWSTR_BYTE": "vm.newstr:unit", "misc|STRCMP_BYTE": "vm.strcmp:unit",
         "misc|GC_FREE": "vm.gcfree:call", "misc|REHASH_ELEM": "vm.rehash:unit", "misc|NUM2STR": "vm.num2str:call",
-        "misc|STR2NUM": "vm.str2num:call", "misc|GC_UNIT": "gc:unit", "nx|CONCAT_BYTE": "vm.concat:unit",
+        "misc|STR2NUM": "vm.str2num:call", "misc|GC_UNIT": "gc:unit", "misc|GC_FULL_UNIT": "gc:unit", "nx|CONCAT_BYTE": "vm.concat:unit",
         "nx|NEWTABLE_SLOT": "vm.newtable:unit", "alloc|calls": "alloc:call", "alloc|bytes": "alloc:byte"}
 # P4 variants (v0.2): diagonal thin lines, partial arcs (the emulator picks the same, api/nspire_api.lua)
 DR_VARIANT = {"line_d64": "drawLine:diag", "line_d200": "drawLine:diag", "line_dashed_d64": "drawLine:diag",

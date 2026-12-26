@@ -10,6 +10,9 @@ library call, allocation and draw call adds the cycles that a cost table gives i
 come from benchmarks run on a real TI-Nspire CX II CAS, so you can see on the Mac whether a handler that
 feels instant on a laptop takes 3 seconds on the calculator.
 
+A browser version runs the same emulator in a web page, with nothing to install:
+https://halfasleep4ever.github.io/nspemu/
+
 TI-Nspire is a trademark of Texas Instruments. This project is not affiliated with Texas Instruments.
 
 ## Modes
@@ -129,6 +132,9 @@ Settings (`set <key> <value>`):
 - `fonts device|stub`: the measured metrics (default) or the reference stub's estimates.
 - `timerstall off|on|<0..1>`, `stall_ms <ms>`, `stallseed <n>`: the timer-stall race (see Device rules).
 - `restore on|off`: off = do not restore a saved on.save state (the tests use it).
+- `gcacct 64|32u|32`: how the collector counts its work, read at each `load`. `64` (the default) counts the
+  Mac's 64-bit object sizes, as every version before 0.9. `32u` counts GC work units at the handheld's 32-bit
+  sizes. `32` also paces the collector by device bytes. See docs/CALIBRATION.md, v0.9.
 
 ## Running your own app
 
@@ -197,8 +203,14 @@ Version 0.6 reads number text as the handheld does in every mode (`tonumber`, st
 probes PN to PN4), makes `math.huge` the largest double and prints inf as `∞`.
 Version 0.7 makes `costs/device_fit_v07.json` the default: the v0.4 rows plus P10, with the GC price per unit
 and the `string.format` price per format byte held at their P10 values. Held out, it predicts the two apps
-within 16 and 28 percent (v0.4: 18 and 32). `costs/device_fit_v04.json` stays in the repository and is the
+within 16 and 28 percent (v0.4: 18 and 32). On the current code the same runs give 16 and 32 percent (v0.4:
+18 and 33), so on app B the two tables are close to a tie (see docs/CALIBRATION.md). `costs/device_fit_v04.json` stays in the repository and is the
 fallback when the v0.7 table is missing.
+Version 0.8 adds counters for string interning (the chain nodes and bytes compared when a new string meets
+others with the same hash), full collects apart from incremental steps, and the objects the collector marks
+and sweeps, with the probes P11 and PG. Version 0.9 adds the `gcacct` setting (32-bit GC accounting). Two
+refits with these counters predicted app B better held out, but not app A, so v0.7 stays the default. Their
+prices are 0 or unchanged in the v0.4 and v0.7 tables, so those tables predict exactly as before.
 `docs/CALIBRATION.md` has the tables. `costs/device_v0.json` is the first cut: prior costs scaled to 7 whole-workload anchors by
 `tools/fit_v0.py`. `docs/CALIBRATION.md` describes the probes, the screenshot code that brings the
 results back, the fitter and the table format. `docs/DEVICE_FACTS.md` lists what the probes measured.
@@ -240,6 +252,11 @@ results back, the fitter and the table format. `docs/DEVICE_FACTS.md` lists what
 - A small model of the handheld's data cache (16 KB, 4 ways, 32-byte lines, LRU) sees every bytecode fetch
   and the VM's table, upvalue, constant and closure accesses of app code. Each miss is charged. Large apps
   touch much more code than a benchmark loop, and this class carries most of their extra time.
+- String interning: each chain node a new string visits and each byte its memcmp compares can be charged
+  (`vm.strchain`). Lua 5.1 hashes only some characters of a string of 32 or more bytes, so new strings that
+  differ only in the skipped characters share a hash and walk a long chain.
+- GC work is counted per work unit, with full collects (`gc_full_per_unit`) apart from incremental steps
+  (`gc_per_unit`), and per object marked or swept (`vm.gcmark`, `vm.gcsweep`).
 - realistic-live sleeps so the virtual clock follows the wall clock; after a stall over 40 ms it resyncs.
 
 ## Device rules

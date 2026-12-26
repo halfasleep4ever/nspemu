@@ -135,6 +135,7 @@ void *emu_alloc(void *ud, void *ptr, size_t osize, size_t nsize) {
   /* v0.2: a block that host (emulator) code allocates is not on the handheld: it counts 0 device bytes and
    * the heap cap does not apply to it (the screen-text records of a long paint, the API layer's tables) */
   if (nsize == 0) {
+    nsp_gcdelta = host ? -(long long)osize : -(long long)od;   /* v0.9: gcacct 2 counts device bytes */
     if (ptr) a_put(oldh, osize + HDR);
     emu_mac_bytes -= osize; emu_dev_bytes -= od; emu_heap_bytes -= oh;
     return NULL;
@@ -145,11 +146,12 @@ void *emu_alloc(void *ud, void *ptr, size_t osize, size_t nsize) {
   if (ptr && cls(osize + HDR) == cls(nsize + HDR)) np = (char *)oldh;   /* same class: in place */
   else {
     np = (char *)a_get(nsize + HDR);
-    if (!np) { if (nsize <= osize) return ptr; return NULL; }
+    if (!np) { if (nsize <= osize) { nsp_gcdelta = host ? (long long)nsize - (long long)osize : 0; return ptr; } return NULL; }
     if (ptr) { memcpy(np + HDR, ptr, osize < nsize ? osize : nsize); a_put(oldh, osize + HDR); }
   }
   nh_ = (Hdr *)np;
   nh_->dev = (unsigned)nd; nh_->kind = (unsigned)kind | (host ? HOSTBIT : 0);
+  nsp_gcdelta = host ? (long long)nsize - (long long)osize : (long long)nd - (long long)od;   /* v0.9 */
   emu_mac_bytes += nsize - osize; emu_dev_bytes += nd - od; emu_heap_bytes += nh - oh;
   if (emu_mac_bytes > emu_mac_peak) emu_mac_peak = emu_mac_bytes;
   if (emu_dev_bytes > emu_dev_peak) emu_dev_peak = emu_dev_bytes;

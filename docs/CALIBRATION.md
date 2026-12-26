@@ -31,6 +31,8 @@ a screenshot. On the calculator, enter shows the next page and esc the previous 
 | P8 | call frames (functions with 2 to 160 stack slots), vararg calls, `__index` / `__newindex` chains, the code footprint (N distinct functions against one) and the data footprint | about 3 min |
 | P9 | drawing as large apps draw: a different string in each call against the same one, font changes, colored text on a fill, widths of different strings | about 2 min |
 | P10 | short app-like cases (field reads and writes, new strings, concat, `string.format`, new tables, closures, `drawString` of a new string) on a resident heap of about 0, 2, 4 and 6 MB, the collector at its default and stopped | about 4.5 min |
+| P11 | new 40-character strings made by the same 3-piece concat that do or do not share a Lua 5.1 hash; full collects against incremental steps and new tables, at heap 0 and 6 MB | about 70 s |
+| PG | the collector settings (`setpause`, `setstepmul`), the count at open, the steps of one incremental cycle and the time of a full collect on a 1 MB heap | a few seconds |
 
 P2 runs are 2 s each, the median of 5. P3 and P4 runs are 0.5 s each, so the 10 ms counter step stays
 under 2%. Every bench case also runs an empty loop of the same shape, so the fit can subtract the loop. A
@@ -275,6 +277,107 @@ How far to trust it:
 - `vm.cmiss`, the `drawString` call price and `RETURN` are still proxies for the large-app effect, not
   hardware costs.
 
+### v0.8: string interning and full collects (P11, PG)
+
+New core counters. Old tables price them at 0 or as before, so the v0.4 and v0.7 tables predict exactly
+what they did:
+
+- `vm.strchain`: per string-table chain node that interning walks (`call`) and per byte its memcmp compares
+  (`per_unit`).
+- `gc_full_per_unit`: per GC work unit inside a full collect. A table without it uses `gc_per_unit`, which
+  now prices the incremental steps only.
+- `vm.gcmark` and `vm.gcsweep`: per object the collector marks, and per object a sweep visits.
+
+P11 builds 40-character strings by one 3-piece concat, with the same opcodes in every case. A string of 40
+bytes has hash step 2: the odd positions are hashed, the even ones skipped. In `sk` cases the pieces differ
+only at skipped positions, so 32 strings share each hash. In `sh` they differ at hashed positions. On the
+handheld:
+
+| case (microseconds per iteration, 4 new strings) | heap 0 MB | heap 6 MB |
+|---|---|---|
+| `sh`: no shared hash | 49.6 | 50.9 |
+| `ska`: shared hash, memcmp stops after 1 to 3 bytes | 58.0 | 60.4 |
+| `skz`: shared hash, memcmp runs about 37 bytes into each node | 124.0 | 111.4 |
+
+So the handheld's Lua uses the stock 5.1 string hash, and colliding strings cost 2.2 to 2.5x. Most of the
+cost is the compared bytes. The differences alone give about 35 cycles per chain node and about 9 per
+compared byte. The refits below put 94 to 153 cycles on a node and 7 to 9 on a byte, because other rows
+share those classes. With these prices the old misses are fixed: the P10 3-piece concat goes from -41 to
+about -6 percent, P2c `concat_new64` from -72 to -25 percent.
+
+PG reads the collector's settings and times it on a fresh 1 MB heap:
+
+- `setpause` and `setstepmul` return 200 and 200: the stock values.
+- `collectgarbage("count")` at open: 114.0 KB (nspemu 115.2).
+- One incremental cycle takes 592 calls of `collectgarbage("step", 0)`. nspemu needs 787, because its core
+  counts the work of each object at 64-bit sizes (see v0.9).
+- One cycle takes 30 to 40 ms and one full collect about 45 ms. Per unit of work (32-bit units) that is about
+  9.8 and 10.6 cycles. On the same heap, incremental and full collection cost the same per unit within the
+  10 ms counter step.
+
+The P11 GC cases cost about 13 to 16 cycles a unit for incremental work and for a full collect on the 6 MB
+heap of small objects, but only 6 to 7.6 for full collects on small heaps or on heaps of long arrays (P5).
+So the price per unit depends on what the heap holds, not on the kind of collect. A price per marked object
+(about 400 to 700 cycles) explains it with one column.
+
+Refit candidate cv8 (`probe/apps/crossval_v08.py`): the v0.7 rows plus the 17 P11 rows, with the chain
+classes, `gc_full_per_unit` and `vm.gcmark` as free columns. Held out (full nspemu runs, the same core
+build):
+
+| table | app A, held out | app B, held out |
+|---|---|---|
+| `device_fit_v07` | 16.2% | 31.7% |
+| cv8 | 19.0% | 24.8% |
+
+It loses on app A (one key handler -9 to -21 percent, the background load -18 to -23), so it is not the
+default.
+
+### v0.9: GC work counted at the handheld's 32-bit sizes
+
+Lua 5.1 counts the collector's work in bytes of the objects it traverses. The handheld is a 32-bit ARM, so
+its objects are smaller than those of the Mac's 64-bit build (`clang -target armv7-none-eabi` on the
+stock headers):
+
+| object | 64-bit | 32-bit |
+|---|---|---|
+| Table | 64 | 32 |
+| hash node | 40 | 32 |
+| array slot (TValue) | 16 | 16 |
+| Lua closure, 1 upvalue (+ per extra upvalue) | 48 (+8) | 24 (+4) |
+| C closure, 1 upvalue (+ per extra) | 56 (+16) | 40 (+16) |
+| function prototype (stock) | 120 | 76 |
+| thread state / call info | 184 / 40 | 120 / 24 |
+| pointer | 8 | 4 |
+
+`set gcacct 32` counts the units at the 32-bit sizes and paces the collector by device bytes. PG then needs
+645 steps per cycle (handheld 592, 64-bit count 787): the 32-bit count explains about 73 percent of the step
+gap. The rest is probably the emulator's own Lua layer, which the collector traverses too (not checked).
+The 32-bit count does not remove the price difference between heaps described in v0.8.
+
+Refit candidate cv9: the cv8 setup on rows counted with `gcacct 32`, held-out runs with `gcacct 32`:
+app A 17.2 percent, app B 26.4 percent, against 16.2 and 31.7 percent for v0.7 on the same build. It loses
+on app A, so v0.7 stays the default and `gcacct` stays 64.
+
+### How stable the held-out numbers are
+
+A held-out run repeats exactly on one build. The v0.4 and v0.7 held-out tables, run again on the current
+code (mean absolute error over the timed groups, each app predicted by a table fitted without it):
+
+| table, app | v0.7 section (earlier code) | current code | current code, `gcacct 32u` | current code, core without the v0.8 counters |
+|---|---|---|---|---|
+| `device_fit_v04`, app A | 17.7% | 18.3% | 17.8% | 18.1% |
+| `device_fit_v07`, app A | 15.8% | 16.2% | 16.3% | 16.2% |
+| `device_fit_v04`, app B | 32.3% | 32.9% | 29.6% | 32.9% |
+| `device_fit_v07`, app B | 27.7% | 31.7% | 30.3% | 31.7% |
+
+- v0.7 beats v0.4 on app A in every run, by 1.5 to 2.1 points.
+- On app B the margin is small: 1.2 points on the current code, and v0.4 is 0.7 points ahead with
+  `gcacct 32u`. On the app B groups of 100 ms or more the two tables tie (35.5 against 35.2 percent).
+- The app B figure for v0.7 in the v0.7 section (27.7 percent) does not repeat on the current code: 31.7
+  percent, with or without the v0.8 core counters. One short group (110 ms, a few counter steps) accounts
+  for most of the change. The cause was not found.
+- So read the held-out numbers as about plus or minus 2 points, and differences under that as ties.
+
 ### Timing anchors
 
 The anchors are whole workloads timed on the handheld. `tests/anchors/run_anchors.py predict TABLE`
@@ -323,7 +426,8 @@ A cost table is one JSON object:
 | `draw` | `{gc method: {"call", "per_pixel", "per_glyph"}}`, plus `frame` (per paint; per_pixel = the painted area) |
 | `alloc` | `{"per_call", "per_byte"}` per allocation (Mac `lua_Alloc` calls with nsize > 0, and bytes of growth) |
 | `cache` | optional: `{"kb", "ways", "line"}`, the geometry of the data-cache model (default 16, 4, 32) |
-| `gc_per_unit` | cycles per `lgc.c` singlestep work unit |
+| `gc_per_unit` | cycles per `lgc.c` singlestep work unit of an incremental step |
+| `gc_full_per_unit` | optional: cycles per work unit inside a full collect (default: `gc_per_unit`) |
 | `load` | `{"fixed_cycles", "per_source_byte"}` for opening the document |
 | `notes` | how the table was made |
 
@@ -334,7 +438,9 @@ for VM work: `vm.concat` (per result byte), `vm.newtable` and `vm.rehash` (per s
 add `vm.resize` (per resize + per array slot), `vm.resize:hash` (per hash node), `vm.hlook:L` / `:XL`,
 `vm.ccall`, `vm.upval`, `vm.upclose`, `vm.callslot` (per stack slot a Lua call clears), `vm.vararg` (per
 vararg call + per argument), `vm.mthop` (per metatable step), `vm.stackslot` (per slot of a stack
-reallocation), `vm.cmiss` and `vm.dmiss` (per data-cache-model miss). Extra keys
+reallocation), `vm.cmiss` and `vm.dmiss` (per data-cache-model miss). v0.8 adds `vm.strchain` (per
+interning chain node + per compared byte), `vm.gcmark` (per object marked) and `vm.gcsweep` (per object a
+sweep visits); a table without them charges 0 for them. Extra keys
 such as `string.format:%d`, `drawLine:dashed` or `drawString:24` hold variants.
 
 Drawing pixels: fillRect w x h; drawRect 2(w + h); drawLine max(|dx|, |dy|) + 1; drawArc pi x d x
@@ -342,4 +448,4 @@ angle / 360; fillArc pi x d^2 / 4 x angle / 360; fillPolygon its area; drawPolyL
 w x h; drawString its width x height.
 
 Allocation and GC counts are those of a 64-bit Lua 5.1.5 on the Mac, the counts the emulator itself sees,
-not device sizes.
+not device sizes. With `set gcacct 32`, GC work units use the handheld's 32-bit sizes (v0.9).

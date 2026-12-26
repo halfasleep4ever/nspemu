@@ -1,0 +1,45 @@
+{
+ "complete": true,
+ "errors": [],
+ "kv": {
+  "api": "2.7",
+  "count0": "114.0",
+  "count_end": "1079.7",
+  "cycle_ms": "40,30,40",
+  "cycle_steps": "592,592,592",
+  "full5_ms": "220,230,220",
+  "heap_kb": "1078.9",
+  "pause": "200",
+  "probe": "PG  ",
+  "stalls": "0",
+  "stepmul": "200",
+  "tabs_ok": "0",
+  "total_ms": "1780",
+  "ver": "1",
+  "version": "Lua 5.1"
+ },
+ "missing": [],
+ "npages": 2,
+ "pages_found": [
+  1,
+  2
+ ],
+ "payload_bytes": 204,
+ "probe": "PG",
+ "shots": [
+  {
+   "errors": [],
+   "file": "probe/results/shots/PG_20261225_203314/page_1.png",
+   "pages": [
+    1
+   ]
+  },
+  {
+   "errors": [],
+   "file": "probe/results/shots/PG_20261225_203314/page_2.png",
+   "pages": [
+    2
+   ]
+  }
+ ]
+}

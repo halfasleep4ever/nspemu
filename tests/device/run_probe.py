@@ -14,7 +14,11 @@ from nspclient import Core  # noqa: E402
 
 
 def device(probe):
+    # (12-25) only the handheld's own runs, <P>_<YYYYmmdd>_<HHMMSS>.json: the emulator's files
+    # (<P>_emu_v07.json and the like) sort after them by name and were read as the handheld before
     for p in sorted(glob.glob(os.path.join(ROOT, "probe", "results", probe + "_*.json")), reverse=True):
+        if not re.match(re.escape(probe) + r"_\d{8}_\d{6}\.json$", os.path.basename(p)):
+            continue
         d = json.load(open(p))
         if d.get("complete"):
             return p, d["kv"]

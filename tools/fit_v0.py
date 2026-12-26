@@ -112,7 +112,7 @@ def predict(t, r):
     cyc += cf["vm.rehash"]["per_unit"] * m.get("REHASH_ELEM", 0)
     cyc += cf["vm.num2str"]["call"] * m.get("NUM2STR", 0) + cf["vm.str2num"]["call"] * m.get("STR2NUM", 0)
     cyc += t["alloc"]["per_call"] * c["alloc"]["calls"] + t["alloc"]["per_byte"] * c["alloc"]["bytes"]
-    cyc += t["gc_per_unit"] * m.get("GC_UNIT", 0)
+    cyc += t["gc_per_unit"] * (m.get("GC_UNIT", 0) + m.get("GC_FULL_UNIT", 0))  # v0.8: full collects counted apart
     for name, v in (c.get("draw") or {}).items():
         e = t["draw"].get(name)
         if e:

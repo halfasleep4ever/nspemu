@@ -1,0 +1,506 @@
+{
+ "cases": {
+  "call0": {
+   "R": 20,
+   "body": "f()",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 40.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 20.0,
+    "op|RETURN": 20.0
+   },
+   "px": false
+  },
+  "call3": {
+   "R": 20,
+   "body": "f(a, b, c)",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 20.0,
+    "op|MOVE": 60.0,
+    "op|RETURN": 20.0
+   },
+   "px": false
+  },
+  "call_local": {
+   "R": 20,
+   "body": "f()",
+   "dr": {},
+   "kind": null,
+   "note": "callee in a register: MOVE + CALL + RETURN",
+   "nsp": {
+    "misc|CALLSLOT": 40.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 20.0,
+    "op|RETURN": 20.0
+   },
+   "px": false
+  },
+  "call_ret1": {
+   "R": 20,
+   "body": "c = g(a)",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 20.0,
+    "op|MOVE": 40.0,
+    "op|RETURN": 20.0
+   },
+   "px": false
+  },
+  "call_vararg": {
+   "R": 20,
+   "body": "f(a, b)",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 40.0,
+    "misc|DMISS": 0.001,
+    "misc|VARARG": 20.0,
+    "misc|VARARG_ARG": 40.0,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 20.0,
+    "op|MOVE": 40.0,
+    "op|RETURN": 20.0,
+    "op|VARARG": 20.0
+   },
+   "px": false
+  },
+  "close": {
+   "R": 10,
+   "body": "do local x = a; c = function() return x end end",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 880.0,
+    "alloc|calls": 20.0,
+    "misc|DMISS": 0.002,
+    "misc|GC_FREE": 19.089,
+    "misc|GC_MARKOBJ": 3.842,
+    "misc|GC_SWEEPOBJ": 23.975,
+    "misc|GC_UNIT": 772.16,
+    "misc|UPCLOSE": 10.0,
+    "misc|UPVAL": 10.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSE": 10.0,
+    "op|CLOSURE": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0
+   },
+   "px": false
+  },
+  "closure0": {
+   "R": 20,
+   "body": "c = function() end",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 800.0,
+    "alloc|calls": 20.0,
+    "misc|DMISS": 0.001,
+    "misc|GC_FREE": 16.531,
+    "misc|GC_MARKOBJ": 3.838,
+    "misc|GC_SWEEPOBJ": 20.458,
+    "misc|GC_UNIT": 736.944,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 20.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "closure_up": {
+   "R": 20,
+   "body": "c = function() return a end",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 960.0,
+    "alloc|calls": 20.0,
+    "misc|GC_FREE": 17.447,
+    "misc|GC_MARKOBJ": 3.84,
+    "misc|GC_SWEEPOBJ": 22.291,
+    "misc|GC_UNIT": 755.36,
+    "misc|UPVAL": 20.0,
+    "nx|FORLOOP": 1.0,
+    "op|CLOSURE": 20.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "concat1": {
+   "R": 20,
+   "body": "c = s .. s",
+   "dr": {},
+   "kind": null,
+   "note": "interned result (no new string)",
+   "nsp": {
+    "misc|STRCHAIN": 20.0,
+    "misc|STRCHAIN_BYTE": 40.0,
+    "nx|CONCAT_BYTE": 40.0,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 40.0
+   },
+   "px": false
+  },
+  "concat1k": {
+   "R": 10,
+   "body": "c = s .. s",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|STRCHAIN": 10.0,
+    "misc|STRCHAIN_BYTE": 10240.0,
+    "nx|CONCAT_BYTE": 10240.0,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 10.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 20.0
+   },
+   "px": false
+  },
+  "concat3_8": {
+   "R": 20,
+   "body": "c = s .. s .. s",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|STRCHAIN": 20.0,
+    "misc|STRCHAIN_BYTE": 480.0,
+    "nx|CONCAT_BYTE": 480.0,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 60.0
+   },
+   "px": false
+  },
+  "concat64": {
+   "R": 20,
+   "body": "c = s .. s",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|STRCHAIN": 20.0,
+    "misc|STRCHAIN_BYTE": 1280.0,
+    "nx|CONCAT_BYTE": 1280.0,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 40.0
+   },
+   "px": false
+  },
+  "concat_new1k": {
+   "R": 1,
+   "body": "c = s .. i",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 1081.232,
+    "alloc|calls": 2.003,
+    "misc|GC_FREE": 1.643,
+    "misc|GC_MARKOBJ": 3.846,
+    "misc|GC_SWEEPOBJ": 6.092,
+    "misc|GC_UNIT": 617.424,
+    "misc|NEWSTR": 2.0,
+    "misc|NEWSTR_BYTE": 1030.202,
+    "misc|NUM2STR": 1.0,
+    "misc|STRCHAIN": 16.482,
+    "misc|STRCHAIN_BYTE": 16136.33,
+    "nx|CONCAT_BYTE": 1027.101,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 2.0
+   },
+   "px": false
+  },
+  "concat_new64": {
+   "R": 1,
+   "body": "c = s .. i",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 120.202,
+    "alloc|calls": 2.0,
+    "misc|NEWSTR": 2.0,
+    "misc|NEWSTR_BYTE": 70.202,
+    "misc|NUM2STR": 1.0,
+    "misc|STRCHAIN": 41.436,
+    "misc|STRCHAIN_BYTE": 2638.258,
+    "nx|CONCAT_BYTE": 67.101,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 2.0
+   },
+   "px": false
+  },
+  "concat_num": {
+   "R": 1,
+   "body": "c = s .. i",
+   "dr": {},
+   "kind": null,
+   "note": "number to string + a new string",
+   "nsp": {
+    "alloc|bytes": 89.97,
+    "alloc|calls": 2.001,
+    "misc|NEWSTR": 2.0,
+    "misc|NEWSTR_BYTE": 7.202,
+    "misc|NUM2STR": 1.0,
+    "misc|STRCHAIN": 1.478,
+    "misc|STRCHAIN_BYTE": 0.422,
+    "nx|CONCAT_BYTE": 4.101,
+    "nx|FORLOOP": 1.0,
+    "op|CONCAT": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 2.0
+   },
+   "px": false
+  },
+  "empty_2c": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "misc|CMISS": -0.002,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "empty_2c_end": {
+   "R": 0,
+   "body": "",
+   "dr": {},
+   "kind": null,
+   "note": "empty loop (FORLOOP only): the baseline",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "eq_str": {
+   "R": 50,
+   "body": "if a == b then end",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|EQ": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "eq_tab": {
+   "R": 50,
+   "body": "if a == b then end",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "nx|FORLOOP": 1.0,
+    "op|EQ": 50.0,
+    "op|FORLOOP": 1.0
+   },
+   "px": false
+  },
+  "lt_str": {
+   "R": 50,
+   "body": "if a < b then end",
+   "dr": {},
+   "kind": null,
+   "note": "string compare (strcoll)",
+   "nsp": {
+    "misc|DMISS": 0.002,
+    "misc|STRCMP_BYTE": 150.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LT": 50.0
+   },
+   "px": false
+  },
+  "lt_str64": {
+   "R": 20,
+   "body": "if a < b then end",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|DMISS": -0.001,
+    "misc|STRCMP_BYTE": 1280.0,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|LT": 20.0
+   },
+   "px": false
+  },
+  "newtable0": {
+   "R": 20,
+   "body": "c = {}",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 1280.0,
+    "alloc|calls": 20.0,
+    "misc|DMISS": 0.002,
+    "misc|GC_FREE": 19.682,
+    "misc|GC_MARKOBJ": 5.763,
+    "misc|GC_SWEEPOBJ": 26.771,
+    "misc|GC_UNIT": 1067.12,
+    "nx|FORLOOP": 1.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 20.0,
+    "op|NEWTABLE": 20.0
+   },
+   "px": false
+  },
+  "newtable16": {
+   "R": 5,
+   "body": "c = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 1600.0,
+    "alloc|calls": 10.0,
+    "misc|DMISS": 0.002,
+    "misc|GC_FREE": 5.273,
+    "misc|GC_MARKOBJ": 7.684,
+    "misc|GC_SWEEPOBJ": 14.209,
+    "misc|GC_UNIT": 1209.408,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 80.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 80.0,
+    "op|MOVE": 5.0,
+    "op|NEWTABLE": 5.0,
+    "op|SETLIST": 5.0
+   },
+   "px": false
+  },
+  "newtable4": {
+   "R": 10,
+   "body": "c = {1, 2, 3, 4}",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 1280.0,
+    "alloc|calls": 20.0,
+    "misc|DMISS": 0.002,
+    "misc|GC_FREE": 9.849,
+    "misc|GC_MARKOBJ": 5.763,
+    "misc|GC_SWEEPOBJ": 16.698,
+    "misc|GC_UNIT": 966.704,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 40.0,
+    "op|FORLOOP": 1.0,
+    "op|LOADK": 40.0,
+    "op|MOVE": 10.0,
+    "op|NEWTABLE": 10.0,
+    "op|SETLIST": 10.0
+   },
+   "px": false
+  },
+  "newtable_h4": {
+   "R": 10,
+   "body": "c = {x = 1, y = 2, z = 3, w = 4}",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "alloc|bytes": 2240.0,
+    "alloc|calls": 20.0,
+    "key|set|str": 40.0,
+    "misc|DMISS": 49.912,
+    "misc|GC_FREE": 9.405,
+    "misc|GC_MARKOBJ": 10.542,
+    "misc|GC_SWEEPOBJ": 20.65,
+    "misc|GC_UNIT": 1641.608,
+    "nx|FORLOOP": 1.0,
+    "nx|NEWTABLE_SLOT": 40.0,
+    "op|FORLOOP": 1.0,
+    "op|MOVE": 10.0,
+    "op|NEWTABLE": 10.0,
+    "op|SETTABLE": 40.0
+   },
+   "px": false
+  },
+  "self_call": {
+   "R": 20,
+   "body": "o:m()",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 20.0,
+    "misc|DMISS": 0.001,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|RETURN": 20.0,
+    "op|SELF": 20.0
+   },
+   "px": false
+  },
+  "tailcall": {
+   "R": 20,
+   "body": "h()",
+   "dr": {},
+   "kind": null,
+   "note": "",
+   "nsp": {
+    "misc|CALLSLOT": 80.0,
+    "misc|DMISS": 0.002,
+    "nx|FORLOOP": 1.0,
+    "op|CALL": 20.0,
+    "op|FORLOOP": 1.0,
+    "op|GETUPVAL": 40.0,
+    "op|RETURN": 20.0,
+    "op|TAILCALL": 20.0
+   },
+   "px": false
+  }
+ },
+ "counted_by": "nspemu v0.3 (probe/gen/remix_nspemu.py)",
+ "probe": "P2c",
+ "tag": "P2c "
+}

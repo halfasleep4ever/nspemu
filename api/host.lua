@@ -121,7 +121,8 @@ local function apply_costs(mode)
     spec.op = c.opcode_cycles or {}
     spec.nx = {}
     for k, v in pairs(c.number_op_extra or {}) do spec.nx[k] = v end
-    spec.misc = {GC_UNIT = c.gc_per_unit or 0}
+    -- v0.8: full collects (luaC_fullgc) have their own count; a table without gc_full_per_unit prices them as gc_per_unit
+    spec.misc = {GC_UNIT = c.gc_per_unit or 0, GC_FULL_UNIT = c.gc_full_per_unit or c.gc_per_unit or 0}
     spec.cf = {}
     spec.kx, spec.key = {}, {get = {}, set = {}}
     for k, v in pairs(c.cfunc or {}) do
@@ -152,6 +153,11 @@ local function apply_costs(mode)
       elseif k == "vm.dmiss" then spec.misc.DMISS = v.call or 0
       elseif k == "vm.num2str" then spec.misc.NUM2STR = v.call or 0
       elseif k == "vm.str2num" then spec.misc.STR2NUM = v.call or 0
+      -- v0.8: the string-interning walk (a table without it charges 0): per chain node + per memcmp byte
+      elseif k == "vm.strchain" then spec.misc.STRCHAIN = v.call or 0; spec.misc.STRCHAIN_BYTE = v.per_unit or 0
+      -- v0.8b: per object the collector marks / a sweep visits (a table without them charges 0)
+      elseif k == "vm.gcmark" then spec.misc.GC_MARKOBJ = v.call or 0
+      elseif k == "vm.gcsweep" then spec.misc.GC_SWEEPOBJ = v.call or 0
       else spec.cf[k] = v end
     end
     -- v0.2 variants that a table may not have: they cost what their base entry costs

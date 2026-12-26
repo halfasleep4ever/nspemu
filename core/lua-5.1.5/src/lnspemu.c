@@ -24,6 +24,9 @@ void nsp_hlook (int lsizenode) {
   }
 }
 int nsp_in_host;
+int nsp_gc_full;  /* v0.8 */
+int nsp_gcacct;  /* v0.9 */
+long long nsp_gcdelta;  /* v0.9 */
 
 /* v0.4: the data-cache model (lnspemu.h). Default 16 KB: 32-byte lines, 128 sets, 4 ways. Each set keeps its
  * lines in MRU order; nsp_cacc checks the MRU line inline, nsp_cacc_miss does the rest. */

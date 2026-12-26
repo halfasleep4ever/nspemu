@@ -17,6 +17,7 @@
 #include "lmem.h"
 #include "lobject.h"
 #include "lstate.h"
+#include "lnspemu.h"
 
 
 
@@ -80,7 +81,8 @@ void *luaM_realloc_ (lua_State *L, void *block, size_t osize, size_t nsize) {
   if (block == NULL && nsize > 0)
     luaD_throw(L, LUA_ERRMEM);
   lua_assert((nsize == 0) == (block == NULL));
-  g->totalbytes = (g->totalbytes - osize) + nsize;
+  if (nsp_gcacct >= 2) g->totalbytes = (lu_mem)((long long)g->totalbytes + nsp_gcdelta);  /* nspemu v0.9 */
+  else g->totalbytes = (g->totalbytes - osize) + nsize;
   return block;
 }
 
